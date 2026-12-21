@@ -14,6 +14,7 @@ namespace PlaneRaper
         [Header("Player weapon")]
         [Min(0.01f)] public float fireIntervalSeconds = 0.2f;
         [Min(0f)] public float bulletSpeed = 20f; // world units per second
+        [Min(1)] public int bulletDamage = 1;
 
         [Header("Tactical slow-motion")]
         [Range(0.05f, 1f)] public float slowMoTimeScale = 0.25f;

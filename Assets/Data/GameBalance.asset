@@ -17,6 +17,7 @@ MonoBehaviour:
   invulnerabilitySeconds: 0.8
   fireIntervalSeconds: 0.2
   bulletSpeed: 20
+  bulletDamage: 1
   slowMoTimeScale: 0.25
   slowMoMaxSeconds: 1.5
   slowMoTransitionSeconds: 0.1
