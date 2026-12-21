@@ -4,16 +4,21 @@ using UnityEngine;
 namespace PlaneRaper
 {
     // Straight upward bullet. Hands itself back to its pool when it hits an enemy or leaves the top of the screen.
+    [RequireComponent(typeof(SpriteRenderer))]
     public class Bullet : MonoBehaviour
     {
+        SpriteRenderer sprite;
         float speed;
         int damage;
         float maxY;
         Action<Bullet> release;
         bool active;
 
-        public void Launch(Vector3 position, float speed, int damage, float maxY, Action<Bullet> release)
+        void Awake() => sprite = GetComponent<SpriteRenderer>();
+
+        public void Launch(Sprite look, Vector3 position, float speed, int damage, float maxY, Action<Bullet> release)
         {
+            sprite.sprite = look;
             transform.position = position;
             this.speed = speed;
             this.damage = damage;

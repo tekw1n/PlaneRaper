@@ -64,7 +64,7 @@
 * Oyuncu düşman mermisi veya düşman gövdesiyle çarpıştığında **1 can** kaybeder.
 * Hasar sonrasında oyuncuya kısa bir dokunulmazlık süresi verilir. Başlangıç dengeleme hedefi **0.8 saniyedir**; bu sırada gemi kontrollü biçimde yanıp söner.
 * Başlangıç canı, maksimum can ve hasar sonrası dokunulmazlık süresi merkezi bir dengeleme ayarından değiştirilebilir olmalıdır. İlk prototip için başlangıç canı **3**, maksimum can **5** olarak denenebilir.
-* Hasar almak aktif kombo zincirini sıfırlar ve hasarsız seri katkısını keser. Fever barının tamamen sıfırlanıp sıfırlanmayacağı prototip testleriyle kararlaştırılır; başlangıç önerisi mevcut barın korunması, fakat seri bonusunun kaybolmasıdır.
+* Hasar almak aktif kombo zincirini sıfırlar ve hasarsız seri katkısını keser. MVP'de hasar Fever barını sıfırlamaz: mevcut doluluk korunur, yalnızca komboya bağlı ek dolum kaybolur. Bu karar oynanış testlerinde yeniden değerlendirilir.
 * Can sıfıra ulaştığında maç sona erer ve Game Over ekranı açılır. Ölümden sonra ağır çekim tetiklenmez; yanlışlıkla yeniden başlatmayı önlemek için **0.5 saniye** (gerçek zaman) dokunuş kabul edilmez.
 
 ---
@@ -123,6 +123,7 @@ Yüksek kombo, oyuncuyu daha fazla risk almaya teşvik etmeli; ancak tek bir hat
 
 * Hasar almadan düşman yok etmek, Near Miss yapmak ve kombo zincirini korumak ekran kenarındaki **Fever Barı**nı doldurur.
 * MVP'de bar yalnızca düşman yok etme ve kombo ile dolar; Near Miss katkısı bu mekanik eklendiğinde devreye girer.
+* **Başlangıç dolum değerleri:** Bar 100 puanda dolar. Her öldürme 2 puan, kombo `x10` ve üzerindeyse 3 puan verir. Hatasız oynayan bir test botunda ilk Fever yaklaşık 20. saniyede, sonrakiler yaklaşık 25 saniyede bir gelir.
 * Bar %100 olduğunda otomatik olarak **6 saniyelik Fever Modu** tetiklenir. Süre oyun zamanıyla akar.
 * Fever başlangıcında:
   * Kısa bir `0.06 sn` hitstop ve kontrollü ekran sarsıntısı gerçekleşir.
@@ -130,8 +131,9 @@ Yüksek kombo, oyuncuyu daha fazla risk almaya teşvik etmeli; ancak tek bir hat
   * Atış hızı ikiye katlanır ve mermiler delici lazer/enerji görünümü alır.
   * Bu sürede kazanılan skor ve kredi **2 katına** çıkar.
   * Müzik daha enerjik katmana geçer.
+* 2 kat çarpanı kombo bonusundan sonra uygulanır ve `x50` Cosmic bonusunu da kapsar. Fever'ı başlatan öldürme normal ödül verir.
 * Fever aktifken bar yeniden dolmaz veya sonraki Fever için ayrı bir dolum biriktirmez; bu karar ilk dengeleme sürümünde sabit tutulur.
-* Fever dokunulmazlığı görsel olarak net anlaşılmalı ve oyuncunun normal can sistemiyle karıştırılmamalıdır.
+* Fever dokunulmazlığı görsel olarak net anlaşılmalı ve oyuncunun normal can sistemiyle karıştırılmamalıdır. Gemi camgöbeği bir enerji kalkanıyla çevrilir; hasar sonrası yanıp sönme bu sırada kapalıdır. Kalkan son 1.2 saniyede titreyerek korumanın bittiğini haber verir.
 
 ### 3.6. Zincirleme Patlama (Chain Reaction)
 

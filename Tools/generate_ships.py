@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the placeholder ship, hit-flash and explosion frames into Assets/Art. Needs Pillow.
+"""Draws the placeholder ship, hit-flash, shot, explosion and Fever sprites into Assets/Art. Needs Pillow.
 
 Ships are symmetric: polygon points are (distance from the centre line, distance from the nose).
 Each panel gets a dark outline, a dithered five-tone ramp and a lit upper edge.
@@ -251,6 +251,55 @@ def draw_explosion(frame, count, size=48):
     return img
 
 
+def draw_aura(frame, size=88):
+    """Energy shell around the ship: soft dithered glow, a bright rim and arcs that run around it (GDD 3.5)."""
+    img = Image.new("RGBA", (size, size))
+    px, c, ramp = img.load(), size / 2 - 0.5, RAMPS["cyan"]
+    for y in range(size):
+        for x in range(size):
+            a = math.atan2(y - c, x - c)
+            r = 38 + 0.7 * math.sin(6 * a + frame * math.tau / FRAMES) + (0, 0.7, 1.2, 0.7)[frame]
+            d = math.hypot(x - c, y - c) / r
+            arc = (a / math.tau * 3 - frame / FRAMES) % 1 < 0.3
+            if 0.94 < d <= 1:
+                px[x, y] = ((255, 255, 255) if arc else ramp[3]) + (255,)
+            elif 0.9 < d <= 1.05:
+                px[x, y] = ramp[3 if arc else 2] + (220,)
+            elif d <= 0.9 and max(0, d - 0.45) * 1.7 > (BAYER[y % 4][x % 4] + 0.5) / 16:
+                px[x, y] = ramp[2] + (110,)
+    return img
+
+
+def draw_laser(w=8, h=28):
+    """Fever shot: long white core in a cyan sheath. Never magenta, that is the enemy's colour."""
+    img = Image.new("RGBA", (w, h))
+    px, ramp = img.load(), RAMPS["cyan"]
+    for y in range(h):
+        half = min(w / 2, 1 + y * 0.8, 1 + (h - 1 - y) * 0.35)
+        for x in range(w):
+            d = abs(x - (w - 1) / 2)
+            if d < half:
+                px[x, y] = ((255, 255, 255) if d < 1 or (d < 2 and y < h * 0.6) else ramp[3] if d < 3 else ramp[2]) + (255,)
+    return img
+
+
+def draw_bar(fill, w=240, h=10):
+    """Fever bar in 10 segments. The fill is white, HudView tints it."""
+    img = Image.new("RGBA", (w, h))
+    draw = ImageDraw.Draw(img)
+    if not fill:
+        draw.rectangle((1, 0, w - 2, h - 1), fill=RAMPS["steel"][2] + (255,))
+        draw.rectangle((0, 1, w - 1, h - 2), fill=RAMPS["steel"][2] + (255,))
+        draw.rectangle((2, 2, w - 3, h - 3), fill=OUTLINE + (255,))
+        return img
+    for i in range(10):
+        x0, x1 = 2 + round(i * (w - 4) / 10), 2 + round((i + 1) * (w - 4) / 10) - 2
+        draw.rectangle((x0, 2, x1, h - 3), fill=(205, 205, 205, 255))
+        draw.rectangle((x0, 2, x1, 3), fill=(255, 255, 255, 255))
+        draw.rectangle((x0, h - 3, x1, h - 3), fill=(140, 140, 140, 255))
+    return img
+
+
 def main(out):
     out.mkdir(parents=True, exist_ok=True)
     for name, ship in SHIPS.items():
@@ -267,6 +316,11 @@ def main(out):
         draw_orb(16, (6.6, 7.2, 7.8, 7.2)[i]).save(out / f"EnemyBullet_{i}.png")
     for i in range(7):
         draw_explosion(i, 7).save(out / f"Explosion_{i}.png")
+    for i in range(FRAMES):
+        draw_aura(i).save(out / f"FeverAura_{i}.png")
+    draw_laser().save(out / "FeverBullet.png")
+    draw_bar(fill=False).save(out / "FeverBar.png")
+    draw_bar(fill=True).save(out / "FeverBarFill.png")
 
 
 if __name__ == "__main__":

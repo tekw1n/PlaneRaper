@@ -51,7 +51,11 @@ namespace PlaneRaper
         };
         [Min(1)] public int cosmicCombo = 50;
         [Min(0)] public int cosmicScoreBonus = 2000; // once per combo chain
-        [Min(0f)] public float feverDurationSeconds = 6f;
+        [Min(0f)] public float feverDurationSeconds = 6f; // game time
+        [Min(1)] public int feverPointsPerKill = 2; // the bar is full at 100
+        [Min(0)] public int feverMaxComboPoints = 1; // extra points per kill, one for every 10 combo up to this cap
+        [Min(1)] public int feverRewardMultiplier = 2; // score and credits
+        [Min(1f)] public float feverFireRateMultiplier = 2f;
 
         void OnValidate() => maxHealth = Mathf.Max(maxHealth, startHealth);
     }

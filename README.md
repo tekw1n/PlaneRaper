@@ -14,7 +14,8 @@ MVP (GDD 10.5):
 - [x] Wave patterns and difficulty ramp
 - [x] Shooter enemy and enemy bullets
 - [x] Combo, score and credits with a minimal HUD
-- [ ] Fever, reactor chain explosions
+- [x] Fever
+- [ ] Reactor chain explosions
 - [ ] HUD, game over screen and placeholder SFX
 - [ ] Playtest on an Android device
 

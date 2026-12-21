@@ -9,6 +9,9 @@ namespace PlaneRaper
     {
         [SerializeField] GameBalanceSO balance;
         [SerializeField] Bullet bulletPrefab;
+        [SerializeField] FeverController fever;
+        [SerializeField] Sprite bulletSprite;
+        [SerializeField] Sprite feverBulletSprite;
 
         ObjectPool<Bullet> pool;
         Camera cam;
@@ -30,9 +33,9 @@ namespace PlaneRaper
             var pointer = Pointer.current;
             if (pointer == null || !pointer.press.isPressed || Time.time < nextFireTime) return;
 
-            nextFireTime = Time.time + balance.fireIntervalSeconds;
+            nextFireTime = Time.time + balance.fireIntervalSeconds / (fever.IsActive ? balance.feverFireRateMultiplier : 1f);
             float maxY = cam.transform.position.y + cam.orthographicSize; // the top edge, so enemies cannot die before they are visible
-            pool.Get().Launch(transform.position, balance.bulletSpeed, balance.bulletDamage, maxY, pool.Release);
+            pool.Get().Launch(fever.IsActive ? feverBulletSprite : bulletSprite, transform.position, balance.bulletSpeed, balance.bulletDamage, maxY, pool.Release);
         }
     }
 }

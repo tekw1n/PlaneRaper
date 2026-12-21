@@ -17,15 +17,18 @@ namespace PlaneRaper
         public float ComboTimeNormalized => Combo > 0 ? comboLeft / balance.comboWindowSeconds : 0f;
 
         // The kill counts first, so the kill that reaches a threshold already earns its bonus. Credits get no combo bonus.
-        public void AddKill(int score, int credits)
+        /// <param name="multiplier">Fever factor (GDD 3.5), applied last to everything this kill earns.</param>
+        /// <returns>False when the run is over and the kill does not count.</returns>
+        public bool AddKill(int score, int credits, int multiplier = 1)
         {
-            if (ended) return;
+            if (ended) return false;
 
             Combo++;
             comboLeft = balance.comboWindowSeconds;
-            Score += score * (100 + ScoreBonusPercent(Combo)) / 100;
-            if (Combo == balance.cosmicCombo) Score += balance.cosmicScoreBonus;
-            Credits += credits;
+            Score += multiplier * (score * (100 + ScoreBonusPercent(Combo)) / 100);
+            if (Combo == balance.cosmicCombo) Score += multiplier * balance.cosmicScoreBonus;
+            Credits += multiplier * credits;
+            return true;
         }
 
         public void BreakCombo()

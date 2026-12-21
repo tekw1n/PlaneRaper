@@ -9,6 +9,7 @@ namespace PlaneRaper
         const float BlinkInterval = 0.08f; // seconds per blink phase while invulnerable
 
         [SerializeField] GameBalanceSO balance;
+        [SerializeField] FeverController fever;
 
         HealthState health;
         SpriteRenderer sprite;
@@ -24,7 +25,7 @@ namespace PlaneRaper
 
         public void TakeDamage(int amount)
         {
-            if (!health.TryDamage(amount)) return;
+            if (fever.IsActive || !health.TryDamage(amount)) return;
             Damaged?.Invoke();
             if (health.IsDead) Died?.Invoke();
         }
@@ -32,7 +33,8 @@ namespace PlaneRaper
         void Update()
         {
             health.Tick(Time.deltaTime); // game time: invulnerability stretches with slow-motion
-            sprite.enabled = !health.IsInvulnerable || (int)(Time.time / BlinkInterval) % 2 == 0;
+            // Fever has its own look, so a hit right before it must not keep blinking (GDD 3.5).
+            sprite.enabled = fever.IsActive || !health.IsInvulnerable || (int)(Time.time / BlinkInterval) % 2 == 0;
         }
     }
 }

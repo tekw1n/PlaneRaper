@@ -40,3 +40,7 @@ MonoBehaviour:
   cosmicCombo: 50
   cosmicScoreBonus: 2000
   feverDurationSeconds: 6
+  feverPointsPerKill: 2
+  feverMaxComboPoints: 1
+  feverRewardMultiplier: 2
+  feverFireRateMultiplier: 2
