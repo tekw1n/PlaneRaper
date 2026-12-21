@@ -237,6 +237,8 @@ Uzay arka planı yalnızca dekor olarak kalmamalı; belirli aralıklarla oyuncun
 * Düşman dalgaları `WavePatternSO` verileriyle tanımlanır.
 * Her dalga kalıbı spawn noktalarını, düşman türlerini, giriş zamanlarını, hareket rotalarını ve dalga içi gecikmeleri içerir.
 * Aynı kalıp art arda sürekli tekrarlanmamalıdır. Rastgelelik, adil ve okunabilir desenler arasından seçim yapacak şekilde sınırlandırılır.
+* Maçın ilk saniyelerinde en az dört kalıp açıktır; oyun tek düze başlamaz.
+* Sağ yarıda doğan Weaver sinüsün ters yönüyle başlar; ikili dizilimler ortaya doğru kapanır.
 * İki dalga arasındaki boşluk kombo süresinden (2.5 saniye) kısa tutulur; aksi halde kombo oyuncunun hatası olmadan düşer.
 * Belirli süre veya skor eşiklerinde mini-boss / boss karşılaşmaları başlatılır.
 * Sektör geçişlerinde dalga kalıpları ve düşman kombinasyonları değişir.
