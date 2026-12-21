@@ -10,9 +10,10 @@ namespace PlaneRaper
 
         SlowMoTimer slowMo;
         bool paused;
+        bool runEnded;
 
         public bool IsPaused => paused;
-        public bool IsSlowMoActive => slowMo.IsActive;
+        public bool IsSlowMoActive => !runEnded && slowMo.IsActive;
         public float SlowMoCooldownNormalized => slowMo.CooldownNormalized;
 
         void Awake() => slowMo = new SlowMoTimer(balance.slowMoMaxSeconds, balance.slowMoCooldownSeconds);
@@ -24,6 +25,9 @@ namespace PlaneRaper
             else slowMo.Disarm();
         }
 
+        // GDD 2.3: slow-motion only exists during a run. Time eases back to normal after death.
+        public void EndRun() => runEnded = true;
+
         void Update()
         {
             if (paused) return; // cooldown and slow-motion do not advance while paused
@@ -32,7 +36,7 @@ namespace PlaneRaper
             var pointer = Pointer.current;
             slowMo.Tick(pointer != null && pointer.press.isPressed, dt);
 
-            float target = slowMo.IsActive ? balance.slowMoTimeScale : 1f;
+            float target = IsSlowMoActive ? balance.slowMoTimeScale : 1f;
             float speed = (1f - balance.slowMoTimeScale) / balance.slowMoTransitionSeconds;
             Time.timeScale = Mathf.MoveTowards(Time.timeScale, target, speed * dt);
         }

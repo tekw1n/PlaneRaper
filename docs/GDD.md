@@ -1,6 +1,6 @@
 # Oyun Tasarım Dokümanı (GDD) — Kod Adı: *StarBlast 16-Bit*
 
-> **Sürüm:** 2.0  
+> **Sürüm:** 2.1  
 > **Doküman durumu:** Geliştirme için tasarım taslağı  
 > **Temel hedef:** Tek elle oynanan, kısa sürede öğrenilebilen; refleks, taktiksel kararlar ve tatmin edici zincirleme reaksiyonlar üzerine kurulu dikey arcade space shooter.
 
@@ -12,7 +12,7 @@
 
 * **Tür:** Dikey (Portrait) Arcade Space Shooter (Endless High-Score)
 * **Platform:** Mobil (Android / iOS) — Tek elle oynanış odaklı
-* **Motor ve Altyapı:** Unity (Universal 2D / URP), 9:16 dikey ekran (1080x1920 referans)
+* **Motor ve Altyapı:** Unity (Universal 2D / URP), 9:16 dikey ekran (1080x1920 referans; piksel sanatı 360x640 referans, 32 PPU)
 * **Görsel Stil:** 16-Bit Retro Pixel Art (SNES / Sega Genesis dönemi estetiği)
 * **Gelir Modeli:** Tamamen ücretsiz, reklamsız ve mikro ödemesiz; saf oyun içi ilerleme ve tatmin odaklı
 * **Oyun Yapısı:** Sonsuz hayatta kalma / yüksek skor odaklı ana mod; isteğe bağlı eşit başlangıç koşullu mücadele modu
@@ -48,7 +48,7 @@
 
 * Parmak ekrana temas ettiği sürece gemi otomatik olarak ateş eder.
 * Ekstra ateş tuşu bulunmaz; oyuncu tüm odağını kaçmaya, konum almaya ve güçlendirme toplamaya verir.
-* Oyuncu parmağını kaldırdığında otomatik ateş durur ve Tactical Slow-Motion devreye girer.
+* Oyuncu parmağını kaldırdığında otomatik ateş durur ve Tactical Slow-Motion devreye girer. Ağır çekim bekleme süresindeyse yalnızca ateş durur.
 
 ### 2.3. Refleks Ağır Çekim (Tactical Slow-Motion)
 
@@ -65,7 +65,7 @@
 * Hasar sonrasında oyuncuya kısa bir dokunulmazlık süresi verilir. Başlangıç dengeleme hedefi **0.8 saniyedir**; bu sırada gemi kontrollü biçimde yanıp söner.
 * Başlangıç canı, maksimum can ve hasar sonrası dokunulmazlık süresi merkezi bir dengeleme ayarından değiştirilebilir olmalıdır. İlk prototip için başlangıç canı **3**, maksimum can **5** olarak denenebilir.
 * Hasar almak aktif kombo zincirini sıfırlar ve hasarsız seri katkısını keser. Fever barının tamamen sıfırlanıp sıfırlanmayacağı prototip testleriyle kararlaştırılır; başlangıç önerisi mevcut barın korunması, fakat seri bonusunun kaybolmasıdır.
-* Can sıfıra ulaştığında maç sona erer ve Game Over ekranı açılır.
+* Can sıfıra ulaştığında maç sona erer ve Game Over ekranı açılır. Ölümden sonra ağır çekim tetiklenmez; yanlışlıkla yeniden başlatmayı önlemek için **0.5 saniye** (gerçek zaman) dokunuş kabul edilmez.
 
 ---
 
@@ -91,7 +91,7 @@ Zorluk ayarları `DifficultyProfile` / `DifficultyDirector` üzerinden merkezi o
 ### 3.3. Kombo ve Ses Tırmanışı
 
 * Arka arkaya düşman yok ettikçe kombo sayacı artar (`x2`, `x3`, ... `x50+`).
-* Başlangıç kombo zamanlayıcısı hedefi **2.5 saniyedir**. Bu süre içinde yeni bir düşman yok edilmezse kombo sıfırlanır.
+* Başlangıç kombo zamanlayıcısı hedefi **2.5 saniyedir**. Bu süre içinde yeni bir düşman yok edilmezse kombo sıfırlanır. Zamanlayıcı oyun zamanıyla akar; böylece ağır çekim kombo süresini tüketmez.
 * Her kombo artışında patlama ses efektinin perdesi (pitch) kademeli olarak yükselir. Sesin rahatsız edici tizliğe çıkmaması için üst pitch sınırı ve birkaç farklı ses varyasyonu bulunur.
 * Belirli eşiklerde ekranın üst kısmında piksel fontlu parlak metinler belirir:
   * `x10` — `GREAT!`
@@ -119,7 +119,8 @@ Yüksek kombo, oyuncuyu daha fazla risk almaya teşvik etmeli; ancak tek bir hat
 ### 3.5. Fever / Overdrive Modu
 
 * Hasar almadan düşman yok etmek, Near Miss yapmak ve kombo zincirini korumak ekran kenarındaki **Fever Barı**nı doldurur.
-* Bar %100 olduğunda otomatik olarak **6 saniyelik Fever Modu** tetiklenir.
+* MVP'de bar yalnızca düşman yok etme ve kombo ile dolar; Near Miss katkısı bu mekanik eklendiğinde devreye girer.
+* Bar %100 olduğunda otomatik olarak **6 saniyelik Fever Modu** tetiklenir. Süre oyun zamanıyla akar.
 * Fever başlangıcında:
   * Kısa bir `0.06 sn` hitstop ve kontrollü ekran sarsıntısı gerçekleşir.
   * Gemi geçici olarak dokunulmaz olur.
@@ -183,6 +184,20 @@ Düşmanlar tek tek rastgele gelmek yerine belirli **Dalga Kalıpları (Formatio
 | **Reaktör (Chain Bomb)** | Yavaş süzülme, nabız gibi parlayan çekirdek | Düşük | Alan patlaması ve zincirleme reaksiyon başlatır |
 | **Filo Lideri (Mini-Boss)** | Ekran üstünde yatay devriye veya belirlenmiş rota | Çok yüksek | Belirli skor / süre aralıklarında gelir; farklı mermi desenleri kullanır |
 
+#### Başlangıç skor ve kredi değerleri
+
+Kombo, Fever ve diğer bonuslar uygulanmadan önceki taban değerlerdir; oynanış testlerinde ayarlanır.
+
+| Düşman | Skor | Kredi |
+| :--- | :--- | :--- |
+| Scout | 100 | 1 |
+| Weaver | 150 | 2 |
+| Striker | 200 | 2 |
+| Shooter | 300 | 3 |
+| Reaktör | 250 | 3 |
+| Tank | 600 | 8 |
+| Mini-Boss | 5000 | 50 |
+
 ### 4.2. Boss Karşılaşmaları
 
 Mini-Boss'lar standart düşmanlardan daha büyük ve dayanıklı olmanın ötesinde, ayrı saldırı desenleri ve aşamaları bulunan özel karşılaşmalar sunmalıdır.
@@ -222,6 +237,7 @@ Uzay arka planı yalnızca dekor olarak kalmamalı; belirli aralıklarla oyuncun
 * Düşman dalgaları `WavePatternSO` verileriyle tanımlanır.
 * Her dalga kalıbı spawn noktalarını, düşman türlerini, giriş zamanlarını, hareket rotalarını ve dalga içi gecikmeleri içerir.
 * Aynı kalıp art arda sürekli tekrarlanmamalıdır. Rastgelelik, adil ve okunabilir desenler arasından seçim yapacak şekilde sınırlandırılır.
+* İki dalga arasındaki boşluk kombo süresinden (2.5 saniye) kısa tutulur; aksi halde kombo oyuncunun hatası olmadan düşer.
 * Belirli süre veya skor eşiklerinde mini-boss / boss karşılaşmaları başlatılır.
 * Sektör geçişlerinde dalga kalıpları ve düşman kombinasyonları değişir.
 
@@ -408,7 +424,7 @@ Sonsuz modda belirli süre veya skor eşiklerinde yeni sektörlere geçilir. Sek
   3. *Ön-arka katman:* Arada bir ekrandan süzülen büyük gezegenler.
 * **Sektör görselleri:** Her sektörün renk kimliği farklı olmalı; oyuncu gemisi, düşmanlar ve mermiler her arka plandan ayrışmalıdır.
 * **Okunabilirlik kuralı:** Arka plandaki gezegen ve nebulaların doygunluğu / parlaklığı yaklaşık %30–40 kısılır. Ön plandaki gemi, düşman ve özellikle parlak mermiler anında seçilebilmelidir.
-* **Piksel tutarlılığı:** Sprite'lar `Filter Mode: Point (no filter)` ve uygun sıkıştırmasız / kayıpsız içe aktarma ayarlarıyla net görünür. Unity Pixel Perfect Camera kullanılır.
+* **Piksel tutarlılığı:** Sprite'lar `Filter Mode: Point (no filter)` ve uygun sıkıştırmasız / kayıpsız içe aktarma ayarlarıyla net görünür. Unity Pixel Perfect Camera kullanılır. Referans çözünürlük 360x640, birim başına 32 pikseldir; bu genişlik 720, 1080 ve 1440 piksellik ekranlara tam bölündüğü için oyun alanı bu ekranlarda aynı genişlikte kalır.
 * **Efekt bütçesi:** Aynı anda çok sayıda patlama, mermi ve parçacık oluştuğunda mobil cihazlarda performans korunur. Görsel efektler oynanabilirliği engellememelidir.
 
 ### 8.2. Ses ve Müzik Tasarımı
@@ -556,12 +572,14 @@ Bu tablo kesin sınıf listesi değildir; üretim sırasında sorumluluklar test
 * Otomatik ateş ve Tactical Slow-Motion.
 * Can, hasar ve Game Over.
 * En az üç temel düşman tipi ve birkaç dalga kalıbı.
+* Nişancı (Shooter) ve düşman mermisi. Ağır çekim ve kaçış hissi, mermi olmadan doğrulanamaz.
 * Kombo, Fever ve bir standart Reaktör.
 * Basit skor ve kredi hesabı.
 * Placeholder görseller ve temel ses efektleri.
 
 **MVP sonrasına bırakılabilecekler:**
 
+* Near Miss (MVP sonrasının ilk işi).
 * Çoklu sektörler ve çevresel tehlikeler.
 * Gelişmiş boss aşamaları.
 * Birden fazla Weapon Evolution tarifi.
@@ -588,6 +606,9 @@ Aşağıdaki konular GDD'de başlangıç önerisi olarak yer alır; kesinleştir
 10. **Sektör geçişleri:** Oyuncu ne sıklıkta yeni görsel / oynanış temasına geçmeli?
 11. **Boss aralığı:** Boss karşılaşmaları oyuncuyu akıştan koparmadan ne sıklıkta gelmeli?
 12. **Challenge Mode:** İlk sürümde gerekli mi, yoksa ana mod doğrulandıktan sonra mı geliştirilmelidir?
+13. **Ağır çekimde kontrol:** Ekrana dokunmak ağır çekimi bitirdiği için oyuncu bu sırada gemiyi hareket ettiremez. Yalnızca durumu okuma fırsatı vermesi yeterli mi, yoksa dokunuştan sonra kısa bir süre devam mı etmeli?
+14. **Plasma Storm tarifi:** Üç bileşenin aynı anda aktif olması mı gerekir, yoksa maç içinde toplanmış olmaları yeterli mi? Güçlendirmeler 6 saniye sürdüğü için ilk seçenek çok nadir gerçekleşebilir.
+15. **Çarpan üst sınırı:** Kombo, Fever, Çifte Kredi, gemi pasifi ve seviye bonusları birlikte çalıştığında toplam skor ve kredi çarpanı en fazla kaç olmalı?
 
 ---
 

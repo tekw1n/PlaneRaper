@@ -31,7 +31,7 @@ namespace PlaneRaper
             if (pointer == null || !pointer.press.isPressed || Time.time < nextFireTime) return;
 
             nextFireTime = Time.time + balance.fireIntervalSeconds;
-            float maxY = cam.transform.position.y + cam.orthographicSize + 1f; // one unit past the top edge
+            float maxY = cam.transform.position.y + cam.orthographicSize; // the top edge, so enemies cannot die before they are visible
             pool.Get().Launch(transform.position, balance.bulletSpeed, balance.bulletDamage, maxY, pool.Release);
         }
     }

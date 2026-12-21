@@ -32,9 +32,5 @@ namespace PlaneRaper
             health.Tick(Time.deltaTime); // game time: invulnerability stretches with slow-motion
             sprite.enabled = !health.IsInvulnerable || (int)(Time.time / BlinkInterval) % 2 == 0;
         }
-
-        // Placeholder trigger until enemies exist: Inspector gear menu in Play mode.
-        [ContextMenu("Take 1 Damage")]
-        void DebugDamage() => TakeDamage(1);
     }
 }
