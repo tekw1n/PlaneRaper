@@ -19,6 +19,7 @@ MonoBehaviour:
   bulletSpeed: 20
   slowMoTimeScale: 0.25
   slowMoMaxSeconds: 1.5
+  slowMoTransitionSeconds: 0.1
   slowMoCooldownSeconds: 4
   comboWindowSeconds: 2.5
   feverDurationSeconds: 6
