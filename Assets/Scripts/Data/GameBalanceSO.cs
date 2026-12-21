@@ -18,6 +18,7 @@ namespace PlaneRaper
         [Header("Tactical slow-motion")]
         [Range(0.05f, 1f)] public float slowMoTimeScale = 0.25f;
         [Min(0f)] public float slowMoMaxSeconds = 1.5f; // real time, not scaled
+        [Min(0.01f)] public float slowMoTransitionSeconds = 0.1f; // real time to ease into / out of slow-motion
         [Min(0f)] public float slowMoCooldownSeconds = 4f;
 
         [Header("Combo / Fever")]
