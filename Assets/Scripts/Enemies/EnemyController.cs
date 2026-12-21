@@ -25,6 +25,8 @@ namespace PlaneRaper
         Action<EnemyController> release;
         bool active;
 
+        public EnemyDataSO Data => data;
+
         // Raised on a kill only, not when the enemy leaves the screen.
         public event Action<EnemyController> Killed;
         public event Action<EnemyController> Fired;

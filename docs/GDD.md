@@ -109,12 +109,15 @@ Yüksek kombo, oyuncuyu daha fazla risk almaya teşvik etmeli; ancak tek bir hat
 | `x10` | Skor kazancına +%5 bonus |
 | `x20` | Skor kazancına +%10 bonus |
 | `x30` | Skor kazancına +%15 bonus |
-| `x50` | Özel `Cosmic` görsel/işitsel efekt ve ek skor ödülü |
+| `x50` | Özel `Cosmic` görsel/işitsel efekt ve zincir başına bir kez +2000 skor |
 | `x75+` | Geçici üst seviye kombo efekti; ek bonusun üst sınırı korunur |
 
 * Kombo çarpanlarının birbirine eklenerek kontrolsüz büyümesi engellenir; toplam skor bonusu için bir üst sınır bulunur.
 * Hasar almak aktif komboyu sıfırlar.
 * Kombo ödülleri skor odaklıdır. Kredi bonusları daha düşük oranlı ve sınırlı olmalıdır.
+* Eşik bonusları toplanmaz; ulaşılan en yüksek basamak geçerlidir ve üst sınır +%15'tir. Eşiğe ulaştıran düşman da bonusu alır.
+* MVP'de kombo krediyi artırmaz. Ekrandan kaçan düşman ödül vermez ama komboyu da bozmaz.
+* Dokunulmazken emilen vuruş komboyu bozmaz. Ölümden sonra havadaki mermilerin öldürdüğü düşman sayılmaz.
 
 ### 3.5. Fever / Overdrive Modu
 
@@ -473,7 +476,7 @@ Arayüz minimalist, tek elle ulaşılabilir ve yalnızca gerekli bilgileri göst
 ### 9.2. Oyun İçi HUD
 
 * **Sol üst:** Can ikonları veya enerji barı.
-* **Orta üst:** Büyük ve net skor sayacı; hemen altında aktif kombo göstergesi.
+* **Orta üst:** Büyük ve net skor sayacı; hemen altında aktif kombo göstergesi (`x2`'den itibaren). Kombo süresi azaldıkça yazı solar.
 * **Sağ üst:** Toplanan kredi ve duraklatma butonu.
 * **Kenar / alt çizgi:** Fever doluluk barı ve ağır çekim cooldown göstergesi.
 * **Geçici bildirim alanı:** Near Miss, kombo eşikleri, silah evrimi ve sektör geçişleri için kısa bildirimler.

@@ -30,4 +30,13 @@ MonoBehaviour:
   enemyBulletSpeed: 5
   maxEnemyBullets: 12
   comboWindowSeconds: 2.5
+  comboBonuses:
+  - combo: 10
+    scorePercent: 5
+  - combo: 20
+    scorePercent: 10
+  - combo: 30
+    scorePercent: 15
+  cosmicCombo: 50
+  cosmicScoreBonus: 2000
   feverDurationSeconds: 6

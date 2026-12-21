@@ -13,6 +13,7 @@ namespace PlaneRaper
         HealthState health;
         SpriteRenderer sprite;
 
+        public event Action Damaged; // landed hits only, not the ones ignored while invulnerable
         public event Action Died;
 
         void Awake()
@@ -24,6 +25,7 @@ namespace PlaneRaper
         public void TakeDamage(int amount)
         {
             if (!health.TryDamage(amount)) return;
+            Damaged?.Invoke();
             if (health.IsDead) Died?.Invoke();
         }
 

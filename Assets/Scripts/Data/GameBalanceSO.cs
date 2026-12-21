@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace PlaneRaper
@@ -6,6 +7,13 @@ namespace PlaneRaper
     [CreateAssetMenu(menuName = "PlaneRaper/Game Balance", fileName = "GameBalance")]
     public class GameBalanceSO : ScriptableObject
     {
+        [Serializable]
+        public struct ComboBonus
+        {
+            [Min(1)] public int combo;
+            [Min(0)] public int scorePercent;
+        }
+
         [Header("Health")]
         [Min(1)] public int startHealth = 3;
         [Min(1)] public int maxHealth = 5;
@@ -34,7 +42,15 @@ namespace PlaneRaper
         [Min(1)] public int maxEnemyBullets = 12; // shots over the cap are skipped
 
         [Header("Combo / Fever")]
-        [Min(0f)] public float comboWindowSeconds = 2.5f;
+        [Min(0.1f)] public float comboWindowSeconds = 2.5f;
+        public ComboBonus[] comboBonuses = // the highest reached step applies, so the last one is the cap
+        {
+            new ComboBonus { combo = 10, scorePercent = 5 },
+            new ComboBonus { combo = 20, scorePercent = 10 },
+            new ComboBonus { combo = 30, scorePercent = 15 },
+        };
+        [Min(1)] public int cosmicCombo = 50;
+        [Min(0)] public int cosmicScoreBonus = 2000; // once per combo chain
         [Min(0f)] public float feverDurationSeconds = 6f;
 
         void OnValidate() => maxHealth = Mathf.Max(maxHealth, startHealth);
