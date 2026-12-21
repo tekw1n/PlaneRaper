@@ -8,7 +8,9 @@ namespace PlaneRaper
     {
         public enum MovementType { Straight, Sine }
 
-        public Sprite sprite;
+        public Sprite[] frames; // engine loop
+        public Sprite hitSprite; // white silhouette
+        public Vector2 hitboxSize = Vector2.one; // world units; the frames include flames and empty rows
         [Min(1)] public int maxHealth = 1;
         [Min(0f)] public float speed = 5f; // world units per second, downward
         public MovementType movement;

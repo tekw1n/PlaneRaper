@@ -12,6 +12,7 @@ namespace PlaneRaper
 
         [SerializeField] HealthController player;
         [SerializeField] TimeController time;
+        [SerializeField] Explosion explosionPrefab;
 
         bool gameOver;
         float restartAllowedAt;
@@ -27,6 +28,7 @@ namespace PlaneRaper
             restartAllowedAt = Time.unscaledTime + RestartLockoutSeconds;
             time.EndRun();
             player.gameObject.SetActive(false);
+            Instantiate(explosionPrefab).Play(player.transform.position, explosion => Destroy(explosion.gameObject));
         }
 
         void Update()

@@ -12,7 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a019c09a959ca20c5b12671e302c81f6, type: 3}
   m_Name: Scout
   m_EditorClassIdentifier: PlaneRaper::PlaneRaper.EnemyDataSO
-  sprite: {fileID: 21300000, guid: e78db134a3f0b60db8f3c44a0c88a4dc, type: 3}
+  frames:
+  - {fileID: 21300000, guid: e78db134a3f0b60db8f3c44a0c88a4dc, type: 3}
+  - {fileID: 21300000, guid: fa55a9bb3173161d1b35fd95db4c03f1, type: 3}
+  - {fileID: 21300000, guid: 9ddde6678a5af6eaf8b2c8d0f6310049, type: 3}
+  - {fileID: 21300000, guid: 32490849ef12117408cabab217954afb, type: 3}
+  hitSprite: {fileID: 21300000, guid: a23e51f27e925c1e3b258779c3efa8a0, type: 3}
+  hitboxSize: {x: 0.8, y: 0.85}
   maxHealth: 1
   speed: 6
   movement: 0

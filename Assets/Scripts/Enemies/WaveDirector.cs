@@ -10,10 +10,12 @@ namespace PlaneRaper
 
         [SerializeField] GameBalanceSO balance;
         [SerializeField] EnemyController enemyPrefab;
+        [SerializeField] Explosion explosionPrefab;
         [SerializeField] WavePatternSO[] patterns;
         [SerializeField, Min(0f)] float edgePadding = 0.5f;
 
         ObjectPool<EnemyController> pool;
+        ObjectPool<Explosion> explosions;
         Camera cam;
         DifficultyDirector difficulty;
         float runSeconds; // own clock: Time.time does not reset when the scene reloads for a new run
@@ -27,12 +29,27 @@ namespace PlaneRaper
             cam = Camera.main;
             difficulty = new DifficultyDirector(balance);
             pool = new ObjectPool<EnemyController>(
-                () => Instantiate(enemyPrefab),
+                CreateEnemy,
                 enemy => enemy.gameObject.SetActive(true),
                 enemy => enemy.gameObject.SetActive(false),
                 enemy => Destroy(enemy.gameObject),
                 defaultCapacity: 16, maxSize: 64);
+            explosions = new ObjectPool<Explosion>(
+                () => Instantiate(explosionPrefab),
+                explosion => explosion.gameObject.SetActive(true),
+                explosion => explosion.gameObject.SetActive(false),
+                explosion => Destroy(explosion.gameObject),
+                defaultCapacity: 16, maxSize: 64);
         }
+
+        EnemyController CreateEnemy()
+        {
+            var enemy = Instantiate(enemyPrefab);
+            enemy.Killed += OnEnemyKilled; // once per pooled instance
+            return enemy;
+        }
+
+        void OnEnemyKilled(EnemyController enemy) => explosions.Get().Play(enemy.transform.position, explosions.Release);
 
         void Update()
         {

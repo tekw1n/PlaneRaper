@@ -424,7 +424,7 @@ Sonsuz modda belirli süre veya skor eşiklerinde yeni sektörlere geçilir. Sek
   3. *Ön-arka katman:* Arada bir ekrandan süzülen büyük gezegenler.
 * **Sektör görselleri:** Her sektörün renk kimliği farklı olmalı; oyuncu gemisi, düşmanlar ve mermiler her arka plandan ayrışmalıdır.
 * **Okunabilirlik kuralı:** Arka plandaki gezegen ve nebulaların doygunluğu / parlaklığı yaklaşık %30–40 kısılır. Ön plandaki gemi, düşman ve özellikle parlak mermiler anında seçilebilmelidir.
-* **Piksel tutarlılığı:** Sprite'lar `Filter Mode: Point (no filter)` ve uygun sıkıştırmasız / kayıpsız içe aktarma ayarlarıyla net görünür. Unity Pixel Perfect Camera kullanılır. Referans çözünürlük 360x640, birim başına 32 pikseldir; bu genişlik 720, 1080 ve 1440 piksellik ekranlara tam bölündüğü için oyun alanı bu ekranlarda aynı genişlikte kalır.
+* **Piksel tutarlılığı:** Sprite'lar `Filter Mode: Point (no filter)` ve uygun sıkıştırmasız / kayıpsız içe aktarma ayarlarıyla net görünür. Unity Pixel Perfect Camera kullanılır. Gemiler 34-50 piksel genişliğindedir; motor alevi 4 karelik döngüyle (kare başına 0.05 sn) canlanır, oyuncu gemisi yana giderken yatar. Referans çözünürlük 360x640, birim başına 32 pikseldir; bu genişlik 720, 1080 ve 1440 piksellik ekranlara tam bölündüğü için oyun alanı bu ekranlarda aynı genişlikte kalır.
 * **Efekt bütçesi:** Aynı anda çok sayıda patlama, mermi ve parçacık oluştuğunda mobil cihazlarda performans korunur. Görsel efektler oynanabilirliği engellememelidir.
 
 ### 8.2. Ses ve Müzik Tasarımı
