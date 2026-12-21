@@ -9,6 +9,8 @@ namespace PlaneRaper
         [SerializeField] GameBalanceSO balance;
 
         SlowMoTimer slowMo;
+        float scale = 1f; // eased value; a hitstop freezes time without losing it
+        float hitstopLeft;
         bool paused;
         bool runEnded;
 
@@ -21,9 +23,12 @@ namespace PlaneRaper
         public void SetPaused(bool value)
         {
             paused = value;
-            if (paused) Time.timeScale = 0f;
+            if (paused) Time.timeScale = scale = 0f;
             else slowMo.Disarm();
         }
+
+        /// <param name="seconds">Real time.</param>
+        public void Hitstop(float seconds) => hitstopLeft = seconds;
 
         // GDD 2.3: slow-motion only exists during a run. Time eases back to normal after death.
         public void EndRun() => runEnded = true;
@@ -38,7 +43,9 @@ namespace PlaneRaper
 
             float target = IsSlowMoActive ? balance.slowMoTimeScale : 1f;
             float speed = (1f - balance.slowMoTimeScale) / balance.slowMoTransitionSeconds;
-            Time.timeScale = Mathf.MoveTowards(Time.timeScale, target, speed * dt);
+            scale = Mathf.MoveTowards(scale, target, speed * dt);
+            hitstopLeft -= dt;
+            Time.timeScale = hitstopLeft > 0f ? 0f : scale;
         }
 
         void OnDestroy() => Time.timeScale = 1f;

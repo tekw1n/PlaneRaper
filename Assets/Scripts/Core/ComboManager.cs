@@ -8,6 +8,7 @@ namespace PlaneRaper
         [SerializeField] GameBalanceSO balance;
         [SerializeField] WaveDirector waves;
         [SerializeField] HealthController player;
+        [SerializeField] FeverController fever;
 
         public RunScore Run { get; private set; }
 
@@ -27,7 +28,11 @@ namespace PlaneRaper
             player.Died -= Run.End;
         }
 
-        void OnEnemyKilled(EnemyDataSO enemy) => Run.AddKill(enemy.score, enemy.credits);
+        void OnEnemyKilled(EnemyDataSO enemy)
+        {
+            int multiplier = fever.IsActive ? balance.feverRewardMultiplier : 1;
+            if (Run.AddKill(enemy.score, enemy.credits, multiplier)) fever.AddKill(Run.Combo);
+        }
 
         void Update() => Run.Tick(Time.deltaTime); // game time, so slow-motion does not eat the combo
     }

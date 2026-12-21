@@ -89,11 +89,24 @@ namespace PlaneRaper.Tests
         }
 
         [Test]
+        public void MultiplierDoublesScoreCreditsAndCosmicBonus()
+        {
+            run.AddKill(150, 3, 2);
+            Assert.AreEqual(300, run.Score);
+            Assert.AreEqual(6, run.Credits);
+
+            KillUntil(balance.cosmicCombo - 1);
+            int before = run.Score;
+            run.AddKill(100, 1, 2);
+            Assert.AreEqual(2 * (115 + balance.cosmicScoreBonus), run.Score - before);
+        }
+
+        [Test]
         public void NothingCountsAfterTheRunEnds()
         {
-            run.AddKill(100, 1);
+            Assert.IsTrue(run.AddKill(100, 1));
             run.End();
-            run.AddKill(100, 1);
+            Assert.IsFalse(run.AddKill(100, 1));
             Assert.AreEqual(100, run.Score);
             Assert.AreEqual(1, run.Credits);
         }

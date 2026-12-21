@@ -3,11 +3,12 @@ using UnityEngine.UI;
 
 namespace PlaneRaper
 {
-    // GDD 9.2: score, combo and credits at the top edge, plus short combo messages (GDD 3.3).
+    // GDD 9.2: score, combo and credits at the top edge, the Fever bar at the bottom, plus short messages (GDD 3.3, 3.5).
     public class HudView : MonoBehaviour
     {
         const float MessageSeconds = 1f;
         const float MessageBlinkSeconds = 0.1f;
+        const float FeverPulseSeconds = 0.12f;
         const float FadedAlpha = 0.35f; // combo text right before the combo runs out
 
         static readonly (int combo, string text)[] Messages =
@@ -16,15 +17,19 @@ namespace PlaneRaper
         };
 
         [SerializeField] ComboManager combo;
+        [SerializeField] FeverController fever;
         [SerializeField] Text scoreText;
         [SerializeField] Text comboText;
         [SerializeField] Text messageText;
         [SerializeField] Text creditsText;
+        [SerializeField] Image feverFill;
         [SerializeField] Color messageColor = Color.yellow;
+        [SerializeField] Color chargeColor = Color.cyan;
 
         int shownScore = -1;
         int shownCredits = -1;
         int shownCombo;
+        bool shownFever;
         float messageLeft;
 
         void Update()
@@ -33,6 +38,7 @@ namespace PlaneRaper
             if (run.Score != shownScore) scoreText.text = (shownScore = run.Score).ToString("D6");
             if (run.Credits != shownCredits) creditsText.text = "CR " + (shownCredits = run.Credits);
             if (run.Combo != shownCombo) ShowCombo(run.Combo);
+            ShowFever(); // after the combo, so FEVER! wins when one kill earns both messages
 
             var color = comboText.color;
             color.a = Mathf.Lerp(FadedAlpha, 1f, run.ComboTimeNormalized);
@@ -50,8 +56,22 @@ namespace PlaneRaper
 
             string message = MessageFor(shownCombo, count);
             shownCombo = count;
-            if (message == null) return;
-            messageText.text = message;
+            if (message != null) ShowMessage(message);
+        }
+
+        void ShowFever()
+        {
+            if (fever.IsActive && !shownFever) ShowMessage("FEVER!");
+            shownFever = fever.IsActive;
+
+            feverFill.fillAmount = fever.BarNormalized;
+            bool bright = (int)(fever.SecondsLeft / FeverPulseSeconds) % 2 == 1;
+            feverFill.color = !fever.IsActive ? chargeColor : bright ? Color.white : messageColor;
+        }
+
+        void ShowMessage(string text)
+        {
+            messageText.text = text;
             messageLeft = MessageSeconds;
         }
 
