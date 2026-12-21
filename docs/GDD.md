@@ -422,6 +422,8 @@ Sonsuz modda belirli süre veya skor eşiklerinde yeni sektörlere geçilir. Sek
   1. *En arka katman:* Sabit koyu uzay zemini ve çok yavaş akan uzak yıldızlar.
   2. *Orta katman:* Düşük parlaklıkta (opacity düşürülmüş) yavaş kayan nebula bulutları.
   3. *Ön-arka katman:* Arada bir ekrandan süzülen büyük gezegenler.
+  * Katmanlar aşağı doğru farklı hızlarda kayar ve oyun zamanını kullanır; ağır çekimde arka plan da yavaşlar.
+  * Arka plan canlıdır: yıldızlar yanıp söner, gezegenler kendi ekseninde döner ve seyrek olarak kayan yıldız geçer. Akış yavaş ve sakindir; dikkat oyunda kalmalıdır.
 * **Sektör görselleri:** Her sektörün renk kimliği farklı olmalı; oyuncu gemisi, düşmanlar ve mermiler her arka plandan ayrışmalıdır.
 * **Okunabilirlik kuralı:** Arka plandaki gezegen ve nebulaların doygunluğu / parlaklığı yaklaşık %30–40 kısılır. Ön plandaki gemi, düşman ve özellikle parlak mermiler anında seçilebilmelidir.
 * **Piksel tutarlılığı:** Sprite'lar `Filter Mode: Point (no filter)` ve uygun sıkıştırmasız / kayıpsız içe aktarma ayarlarıyla net görünür. Unity Pixel Perfect Camera kullanılır. Gemiler 34-50 piksel genişliğindedir; motor alevi 4 karelik döngüyle (kare başına 0.05 sn) canlanır, oyuncu gemisi yana giderken yatar. Referans çözünürlük 360x640, birim başına 32 pikseldir; bu genişlik 720, 1080 ve 1440 piksellik ekranlara tam bölündüğü için oyun alanı bu ekranlarda aynı genişlikte kalır.
