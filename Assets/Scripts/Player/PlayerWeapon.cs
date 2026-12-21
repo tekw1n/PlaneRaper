@@ -1,0 +1,38 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Pool;
+
+namespace PlaneRaper
+{
+    // GDD 2.2: fires automatically while the pointer is down, no fire button.
+    public class PlayerWeapon : MonoBehaviour
+    {
+        [SerializeField] GameBalanceSO balance;
+        [SerializeField] Bullet bulletPrefab;
+
+        ObjectPool<Bullet> pool;
+        Camera cam;
+        float nextFireTime;
+
+        void Awake()
+        {
+            cam = Camera.main;
+            pool = new ObjectPool<Bullet>(
+                () => Instantiate(bulletPrefab),
+                bullet => bullet.gameObject.SetActive(true),
+                bullet => bullet.gameObject.SetActive(false),
+                bullet => Destroy(bullet.gameObject),
+                defaultCapacity: 32, maxSize: 128);
+        }
+
+        void Update()
+        {
+            var pointer = Pointer.current;
+            if (pointer == null || !pointer.press.isPressed || Time.time < nextFireTime) return;
+
+            nextFireTime = Time.time + balance.fireIntervalSeconds;
+            float maxY = cam.transform.position.y + cam.orthographicSize + 1f; // one unit past the top edge
+            pool.Get().Launch(transform.position, balance.bulletSpeed, maxY, pool.Release);
+        }
+    }
+}
