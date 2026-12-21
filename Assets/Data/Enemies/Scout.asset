@@ -20,6 +20,8 @@ MonoBehaviour:
   hitSprite: {fileID: 21300000, guid: a23e51f27e925c1e3b258779c3efa8a0, type: 3}
   hitboxSize: {x: 0.8, y: 0.85}
   maxHealth: 1
+  score: 100
+  credits: 1
   speed: 6
   movement: 0
   sineAmplitude: 2

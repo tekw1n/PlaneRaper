@@ -1,0 +1,55 @@
+namespace PlaneRaper
+{
+    // GDD 3.3 / 3.4: score, credits and combo of one run. Pure logic, driven with game time by ComboManager.
+    public class RunScore
+    {
+        readonly GameBalanceSO balance;
+        float comboLeft;
+        bool ended;
+
+        public RunScore(GameBalanceSO balance) => this.balance = balance;
+
+        public int Score { get; private set; }
+        public int Credits { get; private set; }
+        public int Combo { get; private set; }
+
+        /// <summary>1 right after a kill, 0 without a combo.</summary>
+        public float ComboTimeNormalized => Combo > 0 ? comboLeft / balance.comboWindowSeconds : 0f;
+
+        // The kill counts first, so the kill that reaches a threshold already earns its bonus. Credits get no combo bonus.
+        public void AddKill(int score, int credits)
+        {
+            if (ended) return;
+
+            Combo++;
+            comboLeft = balance.comboWindowSeconds;
+            Score += score * (100 + ScoreBonusPercent(Combo)) / 100;
+            if (Combo == balance.cosmicCombo) Score += balance.cosmicScoreBonus;
+            Credits += credits;
+        }
+
+        public void BreakCombo()
+        {
+            Combo = 0;
+            comboLeft = 0f;
+        }
+
+        // Bullets still in flight after death must not score.
+        public void End() => ended = true;
+
+        public void Tick(float deltaTime)
+        {
+            comboLeft -= deltaTime;
+            if (comboLeft <= 0f) BreakCombo();
+        }
+
+        // The highest reached step wins; steps never add up.
+        int ScoreBonusPercent(int combo)
+        {
+            int percent = 0;
+            foreach (var step in balance.comboBonuses)
+                if (combo >= step.combo && step.scorePercent > percent) percent = step.scorePercent;
+            return percent;
+        }
+    }
+}

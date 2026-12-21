@@ -29,6 +29,8 @@ namespace PlaneRaper
         float waveSeconds;
         int nextEntry;
 
+        public event System.Action<EnemyDataSO> EnemyKilled;
+
         void Awake()
         {
             cam = Camera.main;
@@ -61,7 +63,11 @@ namespace PlaneRaper
             return enemy;
         }
 
-        void OnEnemyKilled(EnemyController enemy) => explosions.Get().Play(enemy.transform.position, explosions.Release);
+        void OnEnemyKilled(EnemyController enemy)
+        {
+            explosions.Get().Play(enemy.transform.position, explosions.Release);
+            EnemyKilled?.Invoke(enemy.Data);
+        }
 
         void OnEnemyFired(EnemyController enemy)
         {

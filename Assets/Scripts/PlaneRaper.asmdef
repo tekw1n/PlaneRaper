@@ -1,7 +1,7 @@
 {
     "name": "PlaneRaper",
     "rootNamespace": "PlaneRaper",
-    "references": ["Unity.InputSystem"],
+    "references": ["Unity.InputSystem", "UnityEngine.UI"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
