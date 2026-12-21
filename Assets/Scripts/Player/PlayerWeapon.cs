@@ -32,7 +32,7 @@ namespace PlaneRaper
 
             nextFireTime = Time.time + balance.fireIntervalSeconds;
             float maxY = cam.transform.position.y + cam.orthographicSize + 1f; // one unit past the top edge
-            pool.Get().Launch(transform.position, balance.bulletSpeed, maxY, pool.Release);
+            pool.Get().Launch(transform.position, balance.bulletSpeed, balance.bulletDamage, maxY, pool.Release);
         }
     }
 }
