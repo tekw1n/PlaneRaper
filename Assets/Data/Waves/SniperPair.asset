@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0f31c19230aa7fa89dbfc7776490d5e, type: 3}
+  m_Name: SniperPair
+  m_EditorClassIdentifier: PlaneRaper::PlaneRaper.WavePatternSO
+  minRunSeconds: 45
+  entries:
+  - enemy: {fileID: 11400000, guid: 2d136a96c3629cf0e90d110236cf42c5, type: 2}
+    x: -0.6
+    delay: 0
+  - enemy: {fileID: 11400000, guid: 2d136a96c3629cf0e90d110236cf42c5, type: 2}
+    x: 0.6
+    delay: 0
+  - enemy: {fileID: 11400000, guid: fbf4132fc01c5ff9ca4439c6ccbb31f6, type: 2}
+    x: 0
+    delay: 0.6

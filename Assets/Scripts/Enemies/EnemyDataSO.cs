@@ -6,7 +6,7 @@ namespace PlaneRaper
     [CreateAssetMenu(menuName = "PlaneRaper/Enemy Data", fileName = "Enemy")]
     public class EnemyDataSO : ScriptableObject
     {
-        public enum MovementType { Straight, Sine }
+        public enum MovementType { Straight, Sine, Hold }
 
         public Sprite[] frames; // engine loop
         public Sprite hitSprite; // white silhouette
@@ -16,5 +16,8 @@ namespace PlaneRaper
         public MovementType movement;
         [Min(0f)] public float sineAmplitude = 2f; // world units, Sine only
         [Min(0f)] public float sineFrequency = 2f; // radians per second, Sine only
+        public Sprite[] holdFrames; // charging loop, Hold only
+        [Min(0f)] public float holdSeconds = 1.8f; // pause in the upper third of the screen, Hold only
+        [Min(0)] public int shotsPerHold = 2; // Hold only
     }
 }

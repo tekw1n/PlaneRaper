@@ -27,6 +27,7 @@ RAMPS = {
     "green": [(14, 66, 44), (24, 110, 60), (52, 164, 78), (112, 212, 100), (194, 246, 150)],
     "teal": [(10, 58, 74), (16, 98, 112), (32, 148, 152), (82, 204, 192), (176, 246, 226)],
     "gold": [(120, 66, 10), (190, 116, 16), (244, 176, 36), (255, 218, 92), (255, 248, 190)],
+    "magenta": [(74, 8, 70), (138, 14, 112), (214, 34, 150), (255, 104, 190), (255, 206, 236)],
     "cyan": [(10, 78, 130), (20, 134, 190), (54, 194, 236), (140, 234, 255), (240, 255, 255)],
     "lime": [(44, 96, 10), (84, 156, 16), (142, 216, 32), (200, 250, 90), (246, 255, 200)],
 }
@@ -90,6 +91,18 @@ SHIPS = {
         ("gold", [(0, 8), (2, 9), (4, 14), (3, 19), (1, 22), (0, 22)]),
     ], vents=[(8, 22, 2), (8, 24, 2), (0, 26, 2), (0, 28, 2)],
         jets=[(0, 31, 3, 18, "lime"), (9, 31, 2, 11, "lime")]),
+    # Gun platform: a long barrel between two prongs. "charge" adds the muzzle glow frames.
+    "Shooter": dict(size=(46, 40), up=False, charge=True, panels=[
+        ("steel", [(8, 27), (13, 27), (14, 35), (9, 36)]),
+        ("steel", [(6, 14), (13, 12), (20, 17), (22, 26), (18, 35), (14, 29), (6, 30)]),
+        ("magenta", [(11, 15), (16, 16), (19, 22), (17, 30), (14, 26), (11, 25)]),
+        ("white", [(6, 3), (8, 3), (11, 11), (11, 20), (6, 22)]),
+        ("steel", [(0, 0), (3, 0), (4, 6), (3, 14), (0, 14)]),
+        ("white", [(0, 9), (4, 10), (8, 18), (8, 27), (5, 35), (0, 37)]),
+        ("steel", [(0, 28), (3, 28), (3, 35), (0, 37)]),
+        ("magenta", [(0, 13), (2, 14), (4, 19), (4, 24), (1, 28), (0, 28)]),
+    ], vents=[(0, 31, 2), (0, 33, 2), (6, 27, 2)],
+        jets=[(0, 37, 3, 16, "magenta"), (11, 35, 2, 10, "magenta")]),
 }
 FLAME_ROOM = 24  # empty rows on both ends, so the body stays centred on the pivot
 JET_LENGTH = [1.0, 0.82, 1.12, 0.9]
@@ -185,6 +198,27 @@ def draw_ship(ship, frame, bank=False):
     return img if ship["up"] else img.transpose(Image.FLIP_TOP_BOTTOM)
 
 
+def draw_orb(size, radius):
+    """Round energy shot: white core, saturated rim, dark outline. Unlike the player's golden darts."""
+    img = Image.new("RGBA", (size, size))
+    px, c = img.load(), size / 2 - 0.5
+    for y in range(size):
+        for x in range(size):
+            d = math.hypot(x - c, y - c) / radius
+            if d <= 1:
+                px[x, y] = (OUTLINE if d > 0.86 else RAMPS["magenta"][2 if d > 0.66 else 3 if d > 0.48 else 4]) + (255,)
+            if d <= 0.3:
+                px[x, y] = (255, 255, 255, 255)
+    return img
+
+
+def draw_charge(ship, frame):
+    img = draw_ship(ship, frame)
+    orb = draw_orb(12, (3.2, 4.2, 5.2, 4.2)[frame])
+    img.alpha_composite(orb, (img.width // 2 - 6, img.height - FLAME_ROOM - 7))
+    return img
+
+
 def silhouette(img):
     out = Image.new("RGBA", img.size)
     out.paste((255, 255, 255, 255), (0, 0), img.getchannel("A"))
@@ -226,6 +260,11 @@ def main(out):
                 draw_ship(ship, i, bank=True).save(out / f"{name}Bank_{i}.png")  # banks left; flip for right
         if name != "Player":
             silhouette(draw_ship(ship, 0)).save(out / f"{name}Hit.png")
+        if ship.get("charge"):
+            for i in range(FRAMES):
+                draw_charge(ship, i).save(out / f"{name}Charge_{i}.png")
+    for i in range(FRAMES):
+        draw_orb(16, (6.6, 7.2, 7.8, 7.2)[i]).save(out / f"EnemyBullet_{i}.png")
     for i in range(7):
         draw_explosion(i, 7).save(out / f"Explosion_{i}.png")
 

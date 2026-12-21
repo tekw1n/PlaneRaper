@@ -184,6 +184,15 @@ Düşmanlar tek tek rastgele gelmek yerine belirli **Dalga Kalıpları (Formatio
 | **Reaktör (Chain Bomb)** | Yavaş süzülme, nabız gibi parlayan çekirdek | Düşük | Alan patlaması ve zincirleme reaksiyon başlatır |
 | **Filo Lideri (Mini-Boss)** | Ekran üstünde yatay devriye veya belirlenmiş rota | Çok yüksek | Belirli skor / süre aralıklarında gelir; farklı mermi desenleri kullanır |
 
+#### Nişancı atış kuralları
+
+* Üst üçte birlik alanın ortasında `1.8 sn` durur, bu sürede iki mermi atar ve yoluna devam eder. Beklerken namlusu parlar; atış önceden okunur.
+* Mermi, atış anındaki oyuncu konumuna düz gider ve hedefi takip etmez. Hızı (5 birim/sn) zorlukla artmaz.
+* Ekranda en fazla 12 düşman mermisi bulunur; sınır dolunca atış atlanır.
+* Mermi yuvarlak ve pembedir; oyuncunun altın renkli mermisinden ayrılır ve patlamaların üstünde çizilir.
+* Dokunulmaz gemiye çarpan mermi can götürmez ama yok olur.
+* Nişancı 22. saniyeden itibaren tek, 45. saniyeden itibaren ikili gelebilir.
+
 #### Başlangıç skor ve kredi değerleri
 
 Kombo, Fever ve diğer bonuslar uygulanmadan önceki taban değerlerdir; oynanış testlerinde ayarlanır.
@@ -237,7 +246,7 @@ Uzay arka planı yalnızca dekor olarak kalmamalı; belirli aralıklarla oyuncun
 * Düşman dalgaları `WavePatternSO` verileriyle tanımlanır.
 * Her dalga kalıbı spawn noktalarını, düşman türlerini, giriş zamanlarını, hareket rotalarını ve dalga içi gecikmeleri içerir.
 * Aynı kalıp art arda sürekli tekrarlanmamalıdır. Rastgelelik, adil ve okunabilir desenler arasından seçim yapacak şekilde sınırlandırılır.
-* Maçın ilk saniyelerinde en az dört kalıp açıktır; oyun tek düze başlamaz.
+* Maçın ilk saniyelerinde en az dört kalıp açıktır; oyun tekdüze başlamaz.
 * Sağ yarıda doğan Weaver sinüsün ters yönüyle başlar; ikili dizilimler ortaya doğru kapanır.
 * İki dalga arasındaki boşluk kombo süresinden (2.5 saniye) kısa tutulur; aksi halde kombo oyuncunun hatası olmadan düşer.
 * Belirli süre veya skor eşiklerinde mini-boss / boss karşılaşmaları başlatılır.

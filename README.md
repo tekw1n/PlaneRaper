@@ -12,7 +12,7 @@ MVP (GDD 10.5):
 
 - [x] Core setup, drag movement, auto-fire, tactical slow-motion, health, basic enemies
 - [x] Wave patterns and difficulty ramp
-- [ ] Shooter enemy and enemy bullets
+- [x] Shooter enemy and enemy bullets
 - [ ] Combo and score, fever, reactor chain explosions
 - [ ] HUD, game over screen and placeholder SFX
 - [ ] Playtest on an Android device

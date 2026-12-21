@@ -7,15 +7,20 @@ namespace PlaneRaper
     public class WaveDirector : MonoBehaviour
     {
         const float OffscreenMargin = 1.5f; // world units outside the screen where enemies spawn and despawn
+        const float MuzzleOffset = 0.7f; // world units from an enemy's centre down to its nose
+        const float BulletMargin = 0.3f; // world units outside the screen, so enemy bullets do not vanish while still visible
 
         [SerializeField] GameBalanceSO balance;
         [SerializeField] EnemyController enemyPrefab;
         [SerializeField] Explosion explosionPrefab;
+        [SerializeField] EnemyBullet enemyBulletPrefab;
+        [SerializeField] Transform player;
         [SerializeField] WavePatternSO[] patterns;
         [SerializeField, Min(0f)] float edgePadding = 0.5f;
 
         ObjectPool<EnemyController> pool;
         ObjectPool<Explosion> explosions;
+        ObjectPool<EnemyBullet> enemyBullets;
         Camera cam;
         DifficultyDirector difficulty;
         float runSeconds; // own clock: Time.time does not reset when the scene reloads for a new run
@@ -40,16 +45,33 @@ namespace PlaneRaper
                 explosion => explosion.gameObject.SetActive(false),
                 explosion => Destroy(explosion.gameObject),
                 defaultCapacity: 16, maxSize: 64);
+            enemyBullets = new ObjectPool<EnemyBullet>(
+                () => Instantiate(enemyBulletPrefab),
+                bullet => bullet.gameObject.SetActive(true),
+                bullet => bullet.gameObject.SetActive(false),
+                bullet => Destroy(bullet.gameObject),
+                defaultCapacity: 16, maxSize: 64);
         }
 
         EnemyController CreateEnemy()
         {
             var enemy = Instantiate(enemyPrefab);
             enemy.Killed += OnEnemyKilled; // once per pooled instance
+            enemy.Fired += OnEnemyFired;
             return enemy;
         }
 
         void OnEnemyKilled(EnemyController enemy) => explosions.Get().Play(enemy.transform.position, explosions.Release);
+
+        void OnEnemyFired(EnemyController enemy)
+        {
+            if (enemyBullets.CountActive >= balance.maxEnemyBullets) return;
+
+            Vector2 muzzle = enemy.transform.position + Vector3.down * MuzzleOffset;
+            var halfSize = new Vector2(cam.orthographicSize * cam.aspect + BulletMargin, cam.orthographicSize + BulletMargin);
+            var area = new Rect((Vector2)cam.transform.position - halfSize, 2f * halfSize);
+            enemyBullets.Get().Launch(muzzle, player.position, balance.enemyBulletSpeed, area, enemyBullets.Release);
+        }
 
         void Update()
         {
@@ -86,7 +108,8 @@ namespace PlaneRaper
 
             var position = new Vector2(center.x + entry.x * halfRange, center.y + cam.orthographicSize + OffscreenMargin);
             float minY = center.y - cam.orthographicSize - OffscreenMargin;
-            pool.Get().Init(data, position, minY, difficulty.SpeedMultiplier(runSeconds), pool.Release);
+            float holdY = center.y + cam.orthographicSize * 2f / 3f; // middle of the upper third
+            pool.Get().Init(data, position, minY, holdY, difficulty.SpeedMultiplier(runSeconds), pool.Release);
         }
     }
 }

@@ -27,5 +27,7 @@ MonoBehaviour:
   maxEnemySpeedMultiplier: 1.3
   difficultyRampSeconds: 180
   maxAliveEnemies: 20
+  enemyBulletSpeed: 5
+  maxEnemyBullets: 12
   comboWindowSeconds: 2.5
   feverDurationSeconds: 6
