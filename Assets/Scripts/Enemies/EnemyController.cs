@@ -13,6 +13,7 @@ namespace PlaneRaper
 
         EnemyDataSO data;
         int health;
+        float speed;
         float startX;
         float age;
         float minY;
@@ -25,12 +26,13 @@ namespace PlaneRaper
             box = GetComponent<BoxCollider2D>();
         }
 
-        public void Init(EnemyDataSO data, Vector2 position, float minY, Action<EnemyController> release)
+        public void Init(EnemyDataSO data, Vector2 position, float minY, float speedMultiplier, Action<EnemyController> release)
         {
             this.data = data;
             this.minY = minY;
             this.release = release;
             health = data.maxHealth;
+            speed = data.speed * speedMultiplier;
             startX = position.x;
             age = 0f;
             active = true;
@@ -45,7 +47,7 @@ namespace PlaneRaper
             age += Time.deltaTime;
             float x = startX;
             if (data.movement == EnemyDataSO.MovementType.Sine) x += data.sineAmplitude * Mathf.Sin(age * data.sineFrequency);
-            float y = transform.position.y - data.speed * Time.deltaTime;
+            float y = transform.position.y - speed * Time.deltaTime;
 
             transform.position = new Vector3(x, y, 0f);
             if (y < minY) Release();

@@ -22,5 +22,10 @@ MonoBehaviour:
   slowMoMaxSeconds: 1.5
   slowMoTransitionSeconds: 0.1
   slowMoCooldownSeconds: 4
+  waveGapStartSeconds: 2
+  waveGapEndSeconds: 0.8
+  maxEnemySpeedMultiplier: 1.3
+  difficultyRampSeconds: 180
+  maxAliveEnemies: 20
   comboWindowSeconds: 2.5
   feverDurationSeconds: 6

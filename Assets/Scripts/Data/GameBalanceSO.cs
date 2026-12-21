@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace PlaneRaper
 {
-    // Central tuning values from GDD 2.2, 2.3, 2.4, 3.3 and 3.5. All are starting values to be tuned in playtests.
+    // Central tuning values from GDD 2.2, 2.3, 2.4, 3.2, 3.3 and 3.5. All are starting values to be tuned in playtests.
     [CreateAssetMenu(menuName = "PlaneRaper/Game Balance", fileName = "GameBalance")]
     public class GameBalanceSO : ScriptableObject
     {
@@ -21,6 +21,13 @@ namespace PlaneRaper
         [Min(0f)] public float slowMoMaxSeconds = 1.5f; // real time, not scaled
         [Min(0.01f)] public float slowMoTransitionSeconds = 0.1f; // real time to ease into / out of slow-motion
         [Min(0f)] public float slowMoCooldownSeconds = 4f;
+
+        [Header("Difficulty")]
+        [Min(0f)] public float waveGapStartSeconds = 2f; // keep below comboWindowSeconds (GDD 4.4)
+        [Min(0f)] public float waveGapEndSeconds = 0.8f;
+        [Min(1f)] public float maxEnemySpeedMultiplier = 1.3f;
+        [Min(1f)] public float difficultyRampSeconds = 180f; // run time until the caps are reached
+        [Min(1)] public int maxAliveEnemies = 20;
 
         [Header("Combo / Fever")]
         [Min(0f)] public float comboWindowSeconds = 2.5f;

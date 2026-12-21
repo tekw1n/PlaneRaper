@@ -705,12 +705,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2a8152a93ff7a431990e846997df2dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PlaneRaper::PlaneRaper.WaveDirector
+  balance: {fileID: 11400000, guid: 1f7d641adbbfe309f9713840b2d274da, type: 2}
   enemyPrefab: {fileID: 500006, guid: 17cb5ff0b86abf1799d65fde416feab7, type: 3}
-  enemies:
-  - {fileID: 11400000, guid: 82d0f02ecc957675d9bedcc93c96dc86, type: 2}
-  - {fileID: 11400000, guid: fbf4132fc01c5ff9ca4439c6ccbb31f6, type: 2}
-  - {fileID: 11400000, guid: 62d47271f631be62ab789a0d87b86922, type: 2}
-  spawnIntervalSeconds: 1.2
+  patterns:
+  - {fileID: 11400000, guid: 7178a922fde1dd0a39c3dd47567d1716, type: 2}
+  - {fileID: 11400000, guid: 3a6de77394372c400863593b76e8171a, type: 2}
+  - {fileID: 11400000, guid: f2250f363c043c895ba438ec174da13c, type: 2}
+  - {fileID: 11400000, guid: 6a76c1cf446fa7c21a70f2e274b2ecc7, type: 2}
+  - {fileID: 11400000, guid: 42f9b706950f437798bed0d693252204, type: 2}
   edgePadding: 0.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
