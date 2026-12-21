@@ -12,7 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a019c09a959ca20c5b12671e302c81f6, type: 3}
   m_Name: Striker
   m_EditorClassIdentifier: PlaneRaper::PlaneRaper.EnemyDataSO
-  sprite: {fileID: 21300000, guid: f316f005bd6a598d5aa60ed11dde5748, type: 3}
+  frames:
+  - {fileID: 21300000, guid: f316f005bd6a598d5aa60ed11dde5748, type: 3}
+  - {fileID: 21300000, guid: 4f0460a824ac44243b3eaf71e648cda4, type: 3}
+  - {fileID: 21300000, guid: 12c6562f5feb7169fb0303653a13168f, type: 3}
+  - {fileID: 21300000, guid: aee4cb12e3cb77a0782c71ddf6c1a0c2, type: 3}
+  hitSprite: {fileID: 21300000, guid: a1cc20fe88b032851bff54b325570d74, type: 3}
+  hitboxSize: {x: 1.25, y: 1.0}
   maxHealth: 3
   speed: 3.5
   movement: 0

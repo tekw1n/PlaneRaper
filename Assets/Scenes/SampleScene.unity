@@ -380,6 +380,7 @@ GameObject:
   - component: {fileID: 1991249551}
   - component: {fileID: 1991249552}
   - component: {fileID: 1991249553}
+  - component: {fileID: 1991249554}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -399,7 +400,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bbde6d190c12666888a356c174040254, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PlaneRaper::PlaneRaper.PlayerMovement
-  padding: 0.5
+  padding: 0.75
 --- !u!114 &1991249550
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -427,6 +428,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PlaneRaper::PlaneRaper.HealthController
   balance: {fileID: 11400000, guid: 1f7d641adbbfe309f9713840b2d274da, type: 2}
+--- !u!114 &1991249554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1991249544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eeb594be287a587869985f58f8daee4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PlaneRaper::PlaneRaper.PlayerVisual
+  levelFrames:
+  - {fileID: 21300000, guid: 07917ef8faee950329357fcfa8649ec3, type: 3}
+  - {fileID: 21300000, guid: 9bed0cd63bb269940acc45e117eba95d, type: 3}
+  - {fileID: 21300000, guid: d6784ceb5b8e7f6478f1c7effcf551ef, type: 3}
+  - {fileID: 21300000, guid: f80507464feab3d93bc13a38fa0cc17d, type: 3}
+  bankLeftFrames:
+  - {fileID: 21300000, guid: be60e013032420177aa8bdaebe633fbd, type: 3}
+  - {fileID: 21300000, guid: 02a4b8a93888bf9f9aba34fc4c8954d8, type: 3}
+  - {fileID: 21300000, guid: 6091f5d4ebf35c86cafc90ab1d3eb2b1, type: 3}
+  - {fileID: 21300000, guid: b9e590eab2cb07fe68872fb1245238f5, type: 3}
 --- !u!61 &1991249552
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -543,7 +566,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 07917ef8faee950329357fcfa8649ec3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -661,6 +684,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PlaneRaper::PlaneRaper.GameSession
   player: {fileID: 1991249551}
   time: {fileID: 2000003}
+  explosionPrefab: {fileID: 600004, guid: 6d0e2fa13532673988d25ab412c62c1c, type: 3}
 --- !u!1 &2200001
 GameObject:
   m_ObjectHideFlags: 0
@@ -707,13 +731,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: PlaneRaper::PlaneRaper.WaveDirector
   balance: {fileID: 11400000, guid: 1f7d641adbbfe309f9713840b2d274da, type: 2}
   enemyPrefab: {fileID: 500006, guid: 17cb5ff0b86abf1799d65fde416feab7, type: 3}
+  explosionPrefab: {fileID: 600004, guid: 6d0e2fa13532673988d25ab412c62c1c, type: 3}
   patterns:
   - {fileID: 11400000, guid: 7178a922fde1dd0a39c3dd47567d1716, type: 2}
   - {fileID: 11400000, guid: 3a6de77394372c400863593b76e8171a, type: 2}
   - {fileID: 11400000, guid: f2250f363c043c895ba438ec174da13c, type: 2}
   - {fileID: 11400000, guid: 6a76c1cf446fa7c21a70f2e274b2ecc7, type: 2}
   - {fileID: 11400000, guid: 42f9b706950f437798bed0d693252204, type: 2}
-  edgePadding: 0.5
+  edgePadding: 0.75
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

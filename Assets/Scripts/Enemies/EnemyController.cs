@@ -7,6 +7,7 @@ namespace PlaneRaper
     public class EnemyController : MonoBehaviour
     {
         const int ContactDamage = 1; // GDD 2.4
+        const float HitFlashSeconds = 0.05f; // GDD 3.8
 
         SpriteRenderer sprite;
         BoxCollider2D box;
@@ -16,9 +17,13 @@ namespace PlaneRaper
         float speed;
         float startX;
         float age;
+        float flashLeft;
         float minY;
         Action<EnemyController> release;
         bool active;
+
+        // Raised on a kill only, not when the enemy leaves the screen.
+        public event Action<EnemyController> Killed;
 
         void Awake()
         {
@@ -35,11 +40,12 @@ namespace PlaneRaper
             speed = data.speed * speedMultiplier;
             startX = position.x;
             age = 0f;
+            flashLeft = 0f;
             active = true;
 
             transform.position = position;
-            sprite.sprite = data.sprite;
-            box.size = data.sprite.bounds.size;
+            sprite.sprite = data.frames[0];
+            box.size = data.hitboxSize;
         }
 
         void Update()
@@ -50,6 +56,8 @@ namespace PlaneRaper
             float y = transform.position.y - speed * Time.deltaTime;
 
             transform.position = new Vector3(x, y, 0f);
+            flashLeft -= Time.deltaTime;
+            sprite.sprite = flashLeft > 0f ? data.hitSprite : SpriteLoop.At(data.frames, age);
             if (y < minY) Release();
         }
 
@@ -58,7 +66,10 @@ namespace PlaneRaper
             if (!active) return;
 
             health -= amount;
-            if (health <= 0) Release();
+            flashLeft = HitFlashSeconds;
+            if (health > 0) return;
+            Killed?.Invoke(this);
+            Release();
         }
 
         void OnTriggerEnter2D(Collider2D other)
