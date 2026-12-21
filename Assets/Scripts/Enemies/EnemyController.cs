@@ -16,6 +16,7 @@ namespace PlaneRaper
         int health;
         float speed;
         float startX;
+        float swayDirection;
         float age;
         float flashLeft;
         float minY;
@@ -39,6 +40,7 @@ namespace PlaneRaper
             health = data.maxHealth;
             speed = data.speed * speedMultiplier;
             startX = position.x;
+            swayDirection = position.x > 0f ? -1f : 1f; // sway inward first, so mirrored pairs close in on each other
             age = 0f;
             flashLeft = 0f;
             active = true;
@@ -52,7 +54,7 @@ namespace PlaneRaper
         {
             age += Time.deltaTime;
             float x = startX;
-            if (data.movement == EnemyDataSO.MovementType.Sine) x += data.sineAmplitude * Mathf.Sin(age * data.sineFrequency);
+            if (data.movement == EnemyDataSO.MovementType.Sine) x += swayDirection * data.sineAmplitude * Mathf.Sin(age * data.sineFrequency);
             float y = transform.position.y - speed * Time.deltaTime;
 
             transform.position = new Vector3(x, y, 0f);
