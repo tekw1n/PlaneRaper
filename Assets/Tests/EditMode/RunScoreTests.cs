@@ -116,6 +116,7 @@ namespace PlaneRaper.Tests
         [TestCase("Weaver", 150, 2)]
         [TestCase("Striker", 200, 2)]
         [TestCase("Shooter", 300, 3)]
+        [TestCase("Reactor", 250, 3)]
         public void EnemyValuesMatchTheDesign(string enemy, int score, int credits)
         {
             var data = AssetDatabase.LoadAssetAtPath<EnemyDataSO>($"Assets/Data/Enemies/{enemy}.asset");

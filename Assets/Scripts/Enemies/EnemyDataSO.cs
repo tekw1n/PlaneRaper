@@ -14,6 +14,7 @@ namespace PlaneRaper
         [Min(1)] public int maxHealth = 1;
         [Min(0)] public int score = 100; // before combo bonuses (GDD 4.1)
         [Min(0)] public int credits = 1;
+        [Min(0)] public int blastDamage; // shockwave on death, 0 for none (GDD 3.6)
         [Min(0f)] public float speed = 5f; // world units per second, downward
         public MovementType movement;
         [Min(0f)] public float sineAmplitude = 2f; // world units, Sine only

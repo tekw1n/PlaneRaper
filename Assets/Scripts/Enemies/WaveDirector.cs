@@ -29,7 +29,7 @@ namespace PlaneRaper
         float waveSeconds;
         int nextEntry;
 
-        public event System.Action<EnemyDataSO> EnemyKilled;
+        public event System.Action<EnemyController> EnemyKilled; // raised before the enemy returns to the pool
 
         void Awake()
         {
@@ -66,7 +66,7 @@ namespace PlaneRaper
         void OnEnemyKilled(EnemyController enemy)
         {
             explosions.Get().Play(enemy.transform.position, explosions.Release);
-            EnemyKilled?.Invoke(enemy.Data);
+            EnemyKilled?.Invoke(enemy);
         }
 
         void OnEnemyFired(EnemyController enemy)

@@ -8,15 +8,20 @@ namespace PlaneRaper
     public class CameraShake : MonoBehaviour
     {
         const float Seconds = 0.3f; // real time, so the hitstop does not freeze it
-        const float Strength = 6f; // pixels
         const float PixelsPerUnit = 32f;
 
         Vector3 basePosition;
         float left;
+        float strength; // pixels at the start
 
         void Awake() => basePosition = transform.position;
 
-        public void Play() => left = Seconds;
+        public void Play(float pixels)
+        {
+            if (left > 0f && pixels < strength * left / Seconds) return; // a small shake must not cut a big one short
+            strength = pixels;
+            left = Seconds;
+        }
 
         void Update()
         {
@@ -28,7 +33,7 @@ namespace PlaneRaper
         {
             if (left <= 0f) return;
 
-            Vector2 pixels = Random.insideUnitCircle.normalized * (Strength * left / Seconds);
+            Vector2 pixels = Random.insideUnitCircle.normalized * (strength * left / Seconds);
             transform.position = basePosition + new Vector3(Mathf.Round(pixels.x), Mathf.Round(pixels.y)) / PixelsPerUnit;
         }
     }
