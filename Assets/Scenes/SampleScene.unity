@@ -376,6 +376,7 @@ GameObject:
   - component: {fileID: 1991249549}
   - component: {fileID: 1991249548}
   - component: {fileID: 1991249545}
+  - component: {fileID: 1991249550}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -396,6 +397,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PlaneRaper::PlaneRaper.PlayerMovement
   padding: 0.5
+--- !u!114 &1991249550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1991249544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d02a648dba408783ca479525932fd023, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PlaneRaper::PlaneRaper.PlayerWeapon
+  balance: {fileID: 11400000, guid: 1f7d641adbbfe309f9713840b2d274da, type: 2}
+  bulletPrefab: {fileID: 400004, guid: 239a80354f73824eb87608084a358a9d, type: 3}
 --- !u!212 &1991249548
 SpriteRenderer:
   m_ObjectHideFlags: 0

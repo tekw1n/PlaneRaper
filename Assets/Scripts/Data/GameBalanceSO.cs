@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace PlaneRaper
 {
-    // Central tuning values from GDD 2.3, 2.4, 3.3 and 3.5. All are starting values to be tuned in playtests.
+    // Central tuning values from GDD 2.2, 2.3, 2.4, 3.3 and 3.5. All are starting values to be tuned in playtests.
     [CreateAssetMenu(menuName = "PlaneRaper/Game Balance", fileName = "GameBalance")]
     public class GameBalanceSO : ScriptableObject
     {
@@ -10,6 +10,10 @@ namespace PlaneRaper
         [Min(1)] public int startHealth = 3;
         [Min(1)] public int maxHealth = 5;
         [Min(0f)] public float invulnerabilitySeconds = 0.8f;
+
+        [Header("Player weapon")]
+        [Min(0.01f)] public float fireIntervalSeconds = 0.2f;
+        [Min(0f)] public float bulletSpeed = 20f; // world units per second
 
         [Header("Tactical slow-motion")]
         [Range(0.05f, 1f)] public float slowMoTimeScale = 0.25f;
