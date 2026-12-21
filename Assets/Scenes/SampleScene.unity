@@ -749,11 +749,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c0ed528dff6c3d758a01c92bc9b3753e, type: 2}
   - {fileID: 11400000, guid: e1fc570aa37bf997c877269a4cab6d3b, type: 2}
   - {fileID: 11400000, guid: f9e95ddb878c7793d86031381fc85158, type: 2}
-  - {fileID: 11400000, guid: c0ed528dff6c3d758a01c92bc9b3753e, type: 2}
-  - {fileID: 11400000, guid: e1fc570aa37bf997c877269a4cab6d3b, type: 2}
-  - {fileID: 11400000, guid: f9e95ddb878c7793d86031381fc85158, type: 2}
   - {fileID: 11400000, guid: ac74b097fb5044d4a80a1326398e44bb, type: 2}
   - {fileID: 11400000, guid: 62dd2589e6a5655feb38e8a1c40f2168, type: 2}
+  - {fileID: 11400000, guid: d40a87027d9aed2ab9c1a30467245287, type: 2}
+  - {fileID: 11400000, guid: 8833ee41cb9c96cc0b72f3b1b19af654, type: 2}
   edgePadding: 0.75
 --- !u!1 &2300001
 GameObject:
@@ -1876,6 +1875,53 @@ MonoBehaviour:
   balance: {fileID: 11400000, guid: 1f7d641adbbfe309f9713840b2d274da, type: 2}
   time: {fileID: 2000003}
   shake: {fileID: 519420034}
+--- !u!1 &2500001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2500002}
+  - component: {fileID: 2500003}
+  m_Layer: 0
+  m_Name: ChainReactionController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2500002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2500001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2500003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2500001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09da80d611b2decc0b1b91b908e40c87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PlaneRaper::PlaneRaper.ChainReactionController
+  waves: {fileID: 2200003}
+  shockwavePrefab: {fileID: 800004, guid: 4477add4c6494734c8559514ad580dc0, type: 3}
+  shake: {fileID: 519420034}
 --- !u!1 &2410001
 GameObject:
   m_ObjectHideFlags: 0
@@ -2143,6 +2189,7 @@ SceneRoots:
   - {fileID: 2100002}
   - {fileID: 2200002}
   - {fileID: 2400002}
+  - {fileID: 2500002}
   - {fileID: 2300002}
   - {fileID: 2310002}
   - {fileID: 2320002}

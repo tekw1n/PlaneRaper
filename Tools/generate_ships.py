@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the placeholder ship, hit-flash, shot, explosion and Fever sprites into Assets/Art. Needs Pillow.
+"""Draws the placeholder ship, hit-flash, shot, explosion, Reactor and Fever sprites into Assets/Art. Needs Pillow.
 
 Ships are symmetric: polygon points are (distance from the centre line, distance from the nose).
 Each panel gets a dark outline, a dithered five-tone ramp and a lit upper edge.
@@ -251,6 +251,52 @@ def draw_explosion(frame, count, size=48):
     return img
 
 
+def draw_reactor(frame, count, size=48):
+    """Round, wingless bomb: a steel cage with six clamps around a pulsing radioactive core (GDD 4.1)."""
+    img = Image.new("RGBA", (size, size))
+    px, c = img.load(), size / 2 - 0.5
+    steel, lime = RAMPS["steel"], RAMPS["lime"]
+    pulse = 0.5 - 0.5 * math.cos(frame * math.tau / count)
+    core = 7 + 3.5 * pulse
+    for y in range(size):
+        for x in range(size):
+            dx, dy = x - c, y - c
+            d, a = math.hypot(dx, dy), math.atan2(dy, dx)
+            light = (BAYER[y % 4][x % 4] + 0.5) / 16 - 0.5 - (dx + 2 * dy) / 26  # lit from the upper left
+            clamp = abs((a / math.tau * 6) % 1 - 0.5) * math.tau / 6 * d < 3.4
+            tone = lambda base: max(0, min(4, round(base + light)))
+            if d < core:
+                px[x, y] = ((255, 255, 255) if d < core * 0.45 else lime[4] if d < core * 0.75 else lime[3]) + (255,)
+            elif d < 12:
+                glow = (12 - d) / (12 - core) + pulse - 0.4
+                px[x, y] = (lime[1 if glow < 0.45 else 2] if glow > (BAYER[y % 4][x % 4] + 0.5) / 16 else OUTLINE) + (255,)
+            elif clamp and d < 22.5:
+                edge = d > 21.3 or d < 13 or abs((a / math.tau * 6) % 1 - 0.5) * math.tau / 6 * d > 2.4
+                px[x, y] = (OUTLINE if edge else RAMPS["orange"][tone(2)] if d > 17 else steel[tone(3)]) + (255,)
+            elif d < 18.5:
+                px[x, y] = (OUTLINE if d > 17.5 or d < 13 else steel[tone(1.6)]) + (255,)
+    return img
+
+
+def draw_shockwave(frame, count, radius=96):
+    """Blast ring at its true size: radius is Shockwave.radius in pixels, reached in the last frame."""
+    size = 2 * radius + 4
+    img = Image.new("RGBA", (size, size))
+    px, c, lime = img.load(), size / 2 - 0.5, RAMPS["lime"]
+    t = (frame + 1) / count
+    r, width, fade = radius * t, 20 * (1 - 0.55 * t), 1 - 0.75 * max(0, t - 0.4) / 0.6
+    for y in range(size):
+        for x in range(size):
+            d = math.hypot(x - c, y - c)
+            if d > r or d < r - width:
+                continue
+            k = 1 - (r - d) / width  # 1 at the front, 0 at the tail
+            if min(1, 0.15 + k * 1.3) * fade <= (BAYER[y % 4][x % 4] + 0.5) / 16:
+                continue
+            px[x, y] = ((255, 255, 255) if k > 0.88 else lime[4] if k > 0.7 else lime[3] if k > 0.45 else lime[2]) + (255,)
+    return img
+
+
 def draw_aura(frame, size=88):
     """Energy shell around the ship: soft dithered glow, a bright rim and arcs that run around it (GDD 3.5)."""
     img = Image.new("RGBA", (size, size))
@@ -316,6 +362,11 @@ def main(out):
         draw_orb(16, (6.6, 7.2, 7.8, 7.2)[i]).save(out / f"EnemyBullet_{i}.png")
     for i in range(7):
         draw_explosion(i, 7).save(out / f"Explosion_{i}.png")
+    for i in range(12):
+        draw_reactor(i, 12).save(out / f"Reactor_{i}.png")
+    silhouette(draw_reactor(0, 12)).save(out / "ReactorHit.png")
+    for i in range(8):
+        draw_shockwave(i, 8).save(out / f"Shockwave_{i}.png")
     for i in range(FRAMES):
         draw_aura(i).save(out / f"FeverAura_{i}.png")
     draw_laser().save(out / "FeverBullet.png")

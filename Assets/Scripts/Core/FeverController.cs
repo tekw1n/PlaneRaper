@@ -6,6 +6,7 @@ namespace PlaneRaper
     public class FeverController : MonoBehaviour
     {
         const float HitstopSeconds = 0.06f; // GDD 3.5
+        const float ShakePixels = 6f;
 
         [SerializeField] GameBalanceSO balance;
         [SerializeField] TimeController time;
@@ -23,7 +24,7 @@ namespace PlaneRaper
         {
             if (!state.AddKill(combo)) return;
             time.Hitstop(HitstopSeconds);
-            shake.Play();
+            shake.Play(ShakePixels);
         }
 
         void Update() => state.Tick(Time.deltaTime);

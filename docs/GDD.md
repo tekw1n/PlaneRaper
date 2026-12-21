@@ -141,6 +141,14 @@ Yüksek kombo, oyuncuyu daha fazla risk almaya teşvik etmeli; ancak tek bir hat
 * Reaktör vurulduğunda geniş bir şok dalgası yayar. Alan içindeki düşmanlar yok edilir veya türlerine göre yüksek hasar alır.
 * Patlama başka bir reaktöre ulaşırsa o reaktör de tetiklenir ve domino etkisi oluşturur.
 * Zincirleme patlama skor, kombo ve Fever ilerlemesine katkı sağlar. Tek bir patlamanın ödülü, kombo ve kredi ekonomisini bozmayacak şekilde sınırlandırılır.
+* Patlama ek bonus vermez: her düşman yalnızca bir kez ve kendi normal ödülünü verir. Böylece tek bir zincirin ödülü ekrandaki düşman sayısıyla (en fazla 20) sınırlıdır.
+
+#### Standart Reaktör kuralları (MVP)
+
+* İki vuruşta patlar. Şok dalgası `0.4 sn` içinde 3 birim yarıçapa büyür ve düşmana, halka ona ulaştığı anda 5 hasar verir. Bu, mevcut bütün standart düşmanları yok eder; daha dayanıklı türler ağır hasarla kurtulur.
+* Dalga oyuncu gemisine zarar vermez ve düşman mermilerini silmez. Ekranın üst kenarından henüz girmemiş düşmanları da etkilemez.
+* Ekrandan çıkan Reaktör patlamaz.
+* 28. saniyeden itibaren eskortlu tek Reaktör, 50. saniyeden itibaren birbirini tetikleyebilen üçlü dizilim gelebilir. Reaktör dalgaları, patlamanın dışında kalan Scout'larla biter; aksi halde erken temizlenen dalga kombo süresini aşan bir boşluk bırakır.
 
 #### Reaktör varyasyonları
 
