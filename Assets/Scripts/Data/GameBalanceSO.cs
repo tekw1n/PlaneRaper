@@ -29,6 +29,10 @@ namespace PlaneRaper
         [Min(1f)] public float difficultyRampSeconds = 180f; // run time until the caps are reached
         [Min(1)] public int maxAliveEnemies = 20;
 
+        [Header("Enemy bullets")]
+        [Min(0.1f)] public float enemyBulletSpeed = 5f; // world units per second; constant, so shots stay readable at any difficulty
+        [Min(1)] public int maxEnemyBullets = 12; // shots over the cap are skipped
+
         [Header("Combo / Fever")]
         [Min(0f)] public float comboWindowSeconds = 2.5f;
         [Min(0f)] public float feverDurationSeconds = 6f;

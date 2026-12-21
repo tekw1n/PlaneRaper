@@ -381,7 +381,7 @@ GameObject:
   - component: {fileID: 1991249552}
   - component: {fileID: 1991249553}
   - component: {fileID: 1991249554}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -732,6 +732,8 @@ MonoBehaviour:
   balance: {fileID: 11400000, guid: 1f7d641adbbfe309f9713840b2d274da, type: 2}
   enemyPrefab: {fileID: 500006, guid: 17cb5ff0b86abf1799d65fde416feab7, type: 3}
   explosionPrefab: {fileID: 600004, guid: 6d0e2fa13532673988d25ab412c62c1c, type: 3}
+  enemyBulletPrefab: {fileID: 700004, guid: 49e745404e04ae2478ff3dcea51cf679, type: 3}
+  player: {fileID: 1991249549}
   patterns:
   - {fileID: 11400000, guid: 7178a922fde1dd0a39c3dd47567d1716, type: 2}
   - {fileID: 11400000, guid: 3a6de77394372c400863593b76e8171a, type: 2}
@@ -744,6 +746,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c0ed528dff6c3d758a01c92bc9b3753e, type: 2}
   - {fileID: 11400000, guid: e1fc570aa37bf997c877269a4cab6d3b, type: 2}
   - {fileID: 11400000, guid: f9e95ddb878c7793d86031381fc85158, type: 2}
+  - {fileID: 11400000, guid: ac74b097fb5044d4a80a1326398e44bb, type: 2}
+  - {fileID: 11400000, guid: 62dd2589e6a5655feb38e8a1c40f2168, type: 2}
   edgePadding: 0.75
 --- !u!1 &2300001
 GameObject:

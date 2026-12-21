@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a019c09a959ca20c5b12671e302c81f6, type: 3}
+  m_Name: Shooter
+  m_EditorClassIdentifier: PlaneRaper::PlaneRaper.EnemyDataSO
+  frames:
+  - {fileID: 21300000, guid: e3bfded78ec461c28b364bd324bda2e7, type: 3}
+  - {fileID: 21300000, guid: 2bbec0c67db93e2f09b80dc630db8044, type: 3}
+  - {fileID: 21300000, guid: b4f925f45588181aebf11e944e350084, type: 3}
+  - {fileID: 21300000, guid: 86533739374cd1e31a6364f7e55d3953, type: 3}
+  hitSprite: {fileID: 21300000, guid: 102efff20a832a945b0d993a18c979bb, type: 3}
+  hitboxSize: {x: 1.2, y: 1}
+  maxHealth: 3
+  speed: 3
+  movement: 2
+  sineAmplitude: 2
+  sineFrequency: 2
+  holdFrames:
+  - {fileID: 21300000, guid: 1fe714f363b1fafec9fc611a587c48a0, type: 3}
+  - {fileID: 21300000, guid: 2d6860e3f8c57e9a08e089eb9fe4c029, type: 3}
+  - {fileID: 21300000, guid: c7a763891de46ab0baba235723859b58, type: 3}
+  - {fileID: 21300000, guid: 367377eaab43e979198b317794604283, type: 3}
+  holdSeconds: 1.8
+  shotsPerHold: 2
