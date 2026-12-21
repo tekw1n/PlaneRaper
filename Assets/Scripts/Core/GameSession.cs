@@ -4,12 +4,19 @@ using UnityEngine.SceneManagement;
 
 namespace PlaneRaper
 {
-    // Run lifecycle. Game over hides the ship; the next fresh touch restarts instantly (GDD pillar 1).
+    // Run lifecycle. Game over hides the ship; after a short lockout the next fresh touch restarts instantly (GDD pillar 1).
     public class GameSession : MonoBehaviour
     {
+        const int TargetFps = 60; // GDD 10.1; Unity defaults to 30 on mobile
+        const float RestartLockoutSeconds = 0.5f; // real time, so a dodge touch at the moment of death does not restart
+
         [SerializeField] HealthController player;
+        [SerializeField] TimeController time;
 
         bool gameOver;
+        float restartAllowedAt;
+
+        void Awake() => Application.targetFrameRate = TargetFps;
 
         void OnEnable() => player.Died += OnPlayerDied;
         void OnDisable() => player.Died -= OnPlayerDied;
@@ -17,13 +24,15 @@ namespace PlaneRaper
         void OnPlayerDied()
         {
             gameOver = true;
+            restartAllowedAt = Time.unscaledTime + RestartLockoutSeconds;
+            time.EndRun();
             player.gameObject.SetActive(false);
         }
 
         void Update()
         {
             var pointer = Pointer.current;
-            if (gameOver && pointer != null && pointer.press.wasPressedThisFrame) Restart();
+            if (gameOver && Time.unscaledTime >= restartAllowedAt && pointer != null && pointer.press.wasPressedThisFrame) Restart();
         }
 
         public void Restart() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);

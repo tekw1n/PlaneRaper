@@ -6,10 +6,10 @@ namespace PlaneRaper.Editor
     // GDD 8.1: pixel art must be crisp, lossless and share one PPU. Enforced for every texture under Assets/Art.
     public class PixelArtImporter : AssetPostprocessor
     {
-        const int PixelsPerUnit = 16;
+        const int PixelsPerUnit = 32;
 
         // Bump when the rules below change so Unity reimports existing textures.
-        public override uint GetVersion() => 2;
+        public override uint GetVersion() => 3;
 
         void OnPreprocessTexture()
         {

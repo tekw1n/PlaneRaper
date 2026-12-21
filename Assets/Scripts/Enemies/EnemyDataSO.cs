@@ -12,7 +12,7 @@ namespace PlaneRaper
         [Min(1)] public int maxHealth = 1;
         [Min(0f)] public float speed = 5f; // world units per second, downward
         public MovementType movement;
-        [Min(0f)] public float sineAmplitude = 3f; // world units, Sine only
+        [Min(0f)] public float sineAmplitude = 2f; // world units, Sine only
         [Min(0f)] public float sineFrequency = 2f; // radians per second, Sine only
     }
 }

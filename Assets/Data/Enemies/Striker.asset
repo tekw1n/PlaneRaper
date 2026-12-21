@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PlaneRaper::PlaneRaper.EnemyDataSO
   sprite: {fileID: 21300000, guid: f316f005bd6a598d5aa60ed11dde5748, type: 3}
   maxHealth: 3
-  speed: 5
+  speed: 3.5
   movement: 0
-  sineAmplitude: 3
+  sineAmplitude: 2
   sineFrequency: 2

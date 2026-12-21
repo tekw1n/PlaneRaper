@@ -8,5 +8,13 @@ One-handed, portrait, 16-bit arcade space shooter for Android and iOS (design co
 
 ## Roadmap
 
-MVP (GDD 10.5): core setup, drag movement, auto-fire, tactical slow-motion, health, enemies and waves,
-combo and score, fever, reactor chain explosions, HUD and game over. Later phases follow GDD 10.4.
+MVP (GDD 10.5):
+
+- [x] Core setup, drag movement, auto-fire, tactical slow-motion, health, basic enemies
+- [ ] Wave patterns and difficulty ramp
+- [ ] Shooter enemy and enemy bullets
+- [ ] Combo and score, fever, reactor chain explosions
+- [ ] HUD, game over screen and placeholder SFX
+- [ ] Playtest on an Android device
+
+Later phases follow GDD 10.4, starting with Near Miss.
