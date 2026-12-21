@@ -9,7 +9,7 @@ namespace PlaneRaper.Editor
         const int PixelsPerUnit = 32;
 
         // Bump when the rules below change so Unity reimports existing textures.
-        public override uint GetVersion() => 3;
+        public override uint GetVersion() => 4;
 
         void OnPreprocessTexture()
         {
@@ -21,6 +21,14 @@ namespace PlaneRaper.Editor
             importer.spritePixelsPerUnit = PixelsPerUnit;
             importer.filterMode = FilterMode.Point;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
+
+            if (!assetPath.StartsWith("Assets/Art/Background/")) return;
+
+            // Tiled sprite renderers need a full rectangle, not a mesh that hugs the opaque pixels.
+            var settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            settings.spriteMeshType = SpriteMeshType.FullRect;
+            importer.SetTextureSettings(settings);
         }
     }
 }
