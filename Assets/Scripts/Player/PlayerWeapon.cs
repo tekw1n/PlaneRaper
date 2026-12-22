@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Pool;
@@ -18,6 +19,8 @@ namespace PlaneRaper
         Camera cam;
         float nextFireTime;
 
+        public event Action Fired;
+
         void Awake()
         {
             cam = Camera.main;
@@ -37,6 +40,7 @@ namespace PlaneRaper
             nextFireTime = Time.time + balance.fireIntervalSeconds / (fever.IsActive ? balance.feverFireRateMultiplier : 1f);
             float maxY = cam.transform.position.y + cam.orthographicSize; // the top edge, so enemies cannot die before they are visible
             pool.Get().Launch(fever.IsActive ? feverBulletSprite : bulletSprite, transform.position, balance.bulletSpeed, balance.bulletDamage, maxY, pool.Release);
+            Fired?.Invoke();
         }
     }
 }

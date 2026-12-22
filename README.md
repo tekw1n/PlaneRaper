@@ -17,7 +17,7 @@ MVP (GDD 10.5):
 - [x] Fever
 - [x] Reactor chain explosions
 - [x] HUD, pause and game over screens
-- [ ] Placeholder SFX
+- [x] Placeholder SFX
 - [ ] Playtest on an Android device
 
 Later phases follow GDD 10.4, starting with Near Miss.

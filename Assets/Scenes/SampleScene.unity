@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 519420030}
   - component: {fileID: 519420033}
   - component: {fileID: 519420034}
+  - component: {fileID: 519420035}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -4140,6 +4141,94 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2037311497}
   m_CullTransparentMesh: 1
+--- !u!1 &280803117
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 280803119}
+  - component: {fileID: 280803118}
+  m_Layer: 0
+  m_Name: SfxPlayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &280803118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 280803117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a97a06aa2dfa1411a18b062f61a0fb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PlaneRaper::PlaneRaper.SfxPlayer
+  weapon: {fileID: 1991249550}
+  player: {fileID: 1991249551}
+  waves: {fileID: 2200003}
+  combo: {fileID: 2034716829}
+  fever: {fileID: 2400003}
+  time: {fileID: 2000003}
+  muffle: {fileID: 519420035}
+  shot: {fileID: 8300000, guid: 4f2779bf73baedd0784b007e40e4c028, type: 3}
+  feverShot: {fileID: 8300000, guid: 92c633602df0b31a9a82b5f936702340, type: 3}
+  explosions:
+  - {fileID: 8300000, guid: df1eea71ed915a97295d65ee0b819f17, type: 3}
+  - {fileID: 8300000, guid: b7eb8311b6e32004cbb82a810cc2721a, type: 3}
+  - {fileID: 8300000, guid: 9f59835735c0894279e996826b6f0b0b, type: 3}
+  shockwave: {fileID: 8300000, guid: 5778395b8c9317f71a22523ccefe612d, type: 3}
+  hurt: {fileID: 8300000, guid: d7d94004f88fcedabb42fc5ce570811d, type: 3}
+  feverStart: {fileID: 8300000, guid: 40a269101f44885e1b5e7718fe6b546b, type: 3}
+  slowMoIn: {fileID: 8300000, guid: 36c8c42ce00033a338f2578d72629e83, type: 3}
+  slowMoOut: {fileID: 8300000, guid: dca906e9f7ac1fc3595ff8d4d1a362c3, type: 3}
+  gameOver: {fileID: 8300000, guid: 8e17df99a98b1c0eb8ad996a4e8d4023, type: 3}
+--- !u!4 &280803119
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 280803117}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!169 &519420035
+AudioLowPassFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 0
+  serializedVersion: 3
+  m_LowpassResonanceQ: 1
+  lowpassLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.040472943
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -4160,3 +4249,4 @@ SceneRoots:
   - {fileID: 2034716830}
   - {fileID: 1725463113}
   - {fileID: 1531930248}
+  - {fileID: 280803119}
