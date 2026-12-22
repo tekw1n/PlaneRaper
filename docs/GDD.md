@@ -41,6 +41,7 @@
 
 * Oyuncu parmağını ekranın herhangi bir noktasına koyup kaydırdığında gemi, parmağın hareket vektörüyle (delta pozisyon) birebir ve gecikmesiz hareket eder.
 * Gemi parmağın tam altına ışınlanmaz; böylece parmak gemiyi ve gelen mermileri kapatmaz.
+* Yeni dokunuş geminin üstüne veya hemen yanına gelirse gemi 0.2 saniyede parmağın 2.5 birim önüne kayar. Uzağa dokunmak gemiyi oynatmaz.
 * Gemi ekran sınırlarının dışına çıkamaz; kenarlarda güvenli pay (padding) bulunur.
 * Hareket, farklı ekran boyutlarında aynı hissi verecek şekilde ekran çözünürlüğüne ve referans alana göre normalize edilir.
 
@@ -79,7 +80,7 @@
 
 Oyun zorluğu tek bir değere veya yalnızca öldürülen düşman sayısına bağlı olmamalıdır. İyi oynayan oyuncunun daha fazla düşman öldürmesi, oyunun kontrolsüz biçimde zorlaşmasına ve başarının cezalandırılmasına neden olabilir.
 
-* **Hayatta kalma süresi:** Zorluğun ana ilerleme girdisidir. Süre arttıkça dalga yoğunluğu, düşman türü çeşitliliği ve saldırı desenleri kademeli olarak gelişir.
+* **Hayatta kalma süresi:** Zorluğun ana ilerleme girdisidir. Süre arttıkça dalga yoğunluğu, düşman türü çeşitliliği ve saldırı desenleri kademeli olarak gelişir. Dalga aralığı ve düşman hızı 120 saniyede üst sınırına ulaşır (ilk telefon testinde 180 saniye kolay geldi).
 * **Skor eşikleri:** Yeni düşman varyasyonlarını, mini-boss ve boss karşılaşmalarını tetiklemek için kullanılır.
 * **Oyuncu performansı:** Hasar almadan geçirilen süre, kombo istikrarı ve yok etme verimliliği zorluk ayarına sınırlı ve yumuşatılmış katkı sağlar.
 * **Sınırlar:** Aynı anda ekranda bulunabilecek düşman ve düşman mermisi sayısı için üst sınır belirlenir. Zorluk artışı ani sıçramalar yerine yumuşak geçişlerle gerçekleşir.

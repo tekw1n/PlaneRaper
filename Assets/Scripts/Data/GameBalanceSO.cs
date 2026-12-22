@@ -34,7 +34,7 @@ namespace PlaneRaper
         [Min(0f)] public float waveGapStartSeconds = 2f; // keep below comboWindowSeconds (GDD 4.4)
         [Min(0f)] public float waveGapEndSeconds = 0.8f;
         [Min(1f)] public float maxEnemySpeedMultiplier = 1.3f;
-        [Min(1f)] public float difficultyRampSeconds = 180f; // run time until the caps are reached
+        [Min(1f)] public float difficultyRampSeconds = 120f; // run time until the caps are reached
         [Min(1)] public int maxAliveEnemies = 20;
 
         [Header("Enemy bullets")]

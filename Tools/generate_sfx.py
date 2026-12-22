@@ -12,7 +12,7 @@ import numpy as np
 OUT = Path(__file__).resolve().parent.parent / "Assets" / "Audio" / "Sfx"
 RATE = 44100
 PEAK = {
-    "Shot": 0.16, "FeverShot": 0.18, "Explosion_0": 0.42, "Explosion_1": 0.42, "Explosion_2": 0.42, "Shockwave": 0.75,
+    "Shot": 0.12, "FeverShot": 0.13, "Explosion_0": 0.42, "Explosion_1": 0.42, "Explosion_2": 0.42, "Shockwave": 0.75,
     "Hurt": 0.5, "Fever": 0.7, "SlowMoIn": 0.35, "SlowMoOut": 0.3, "GameOver": 0.6,
 }
 NOTE = {n: 440 * 2 ** ((i - 9) / 12) for i, n in enumerate(["C4", "C#4", "D4", "D#4", "E4", "F4", "F#4", "G4", "G#4", "A4", "A#4", "B4"])}
@@ -81,8 +81,9 @@ def explosion(seed, clock, length):
 def sounds():
     c, e, g, a, f = (NOTE[n] for n in ("C4", "E4", "G4", "A4", "F4"))
     soft_pulse = lambda freq: 0.7 * square(freq, 0.25) + 0.5 * triangle(freq)
-    yield "Shot", low_pass(square(sweep(1250, 420, 0.08, 2), 0.25) * decay(0.08, 0.018), 4500)
-    yield "FeverShot", low_pass((square(sweep(2100, 520, 0.11, 2), 0.5) + square(sweep(2130, 530, 0.11, 2), 0.25)) * decay(0.11, 0.025), 7000)
+    soft_shot = lambda freq: triangle(freq) + 0.2 * square(freq)  # heard all the time, so mostly round
+    yield "Shot", low_pass(soft_shot(sweep(900, 340, 0.09, 2)) * decay(0.09, 0.02, 0.006), 2600)
+    yield "FeverShot", low_pass((soft_shot(sweep(1500, 440, 0.12, 2)) + soft_shot(sweep(1520, 447, 0.12, 2))) * decay(0.12, 0.026, 0.005), 3800)
     for i, (clock, length) in enumerate(((9000, 0.32), (7000, 0.36), (11000, 0.28))):
         yield f"Explosion_{i}", explosion(i + 1, clock, length)
     slide = sweep(150, 38, 0.9, 2)
