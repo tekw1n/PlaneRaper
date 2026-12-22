@@ -485,10 +485,10 @@ Arayüz minimalist, tek elle ulaşılabilir ve yalnızca gerekli bilgileri göst
 
 ### 9.2. Oyun İçi HUD
 
-* **Sol üst:** Can ikonları veya enerji barı.
+* **Sol üst:** Kalp biçiminde can ikonları. Kaybedilen can boş kalp olarak kalır.
 * **Orta üst:** Büyük ve net skor sayacı; hemen altında aktif kombo göstergesi (`x2`'den itibaren). Kombo süresi azaldıkça yazı solar.
 * **Sağ üst:** Toplanan kredi ve duraklatma butonu.
-* **Kenar / alt çizgi:** Fever doluluk barı ve ağır çekim cooldown göstergesi.
+* **Kenar / alt çizgi:** Fever doluluk barı, sağ altta kum saatli ağır çekim halkası. Halka kullanım sırasında boşalır, bekleme süresinde gri renkte dolar.
 * **Geçici bildirim alanı:** Near Miss, kombo eşikleri, silah evrimi ve sektör geçişleri için kısa bildirimler.
 * **Boss HUD:** Boss karşılaşmasında üst bölümde boss can barı ve adı görünür.
 * HUD, ekranın önemli oyun alanını kapatmamalı ve tek elle erişimi zorlaştırmamalıdır.
@@ -509,15 +509,18 @@ Arayüz minimalist, tek elle ulaşılabilir ve yalnızca gerekli bilgileri göst
 
 ### 9.5. Duraklatma Ekranı
 
-* Devam et, yeniden başlat ve ana menüye dön seçenekleri bulunur.
+* Devam et, yeniden başlat ve ana menüye dön seçenekleri bulunur. Ana menü seçeneği, ana menü yapıldığında eklenir.
+* Duraklatma ve devam etme parmak ekrana değdiği anda çalışır. Böylece duraklatma dokunuşu ateş veya ağır çekim sayılmaz; devam edildiğinde de parmak zaten ekrandadır ve gemi hemen yönetilebilir.
+* Uygulama arka plana alındığında oyun kendiliğinden duraklar.
 * Duraklatma sırasında oyun dünyası, düşmanlar, mermiler ve zamanlayıcılar tamamen durur.
-* Ağır çekim aktifken duraklatma yapılırsa oyun normal bir duraklatma durumuna geçer; devam edildiğinde ağır çekimin durumu kontrollü biçimde yeniden değerlendirilir.
+* Ağır çekim aktifken duraklatma yapılırsa oyun normal bir duraklatma durumuna geçer; devam edildiğinde ağır çekimin durumu kontrollü biçimde yeniden değerlendirilir. Duraklatma ağır çekim süresini harcamaz; devam dokunuşu, her dokunuş gibi ağır çekimi bitirir.
 
 ### 9.6. Oyun Sonu (Game Over) Ekranı
 
 * Elde edilen skor, kişisel rekor, kazanılan kredi ve maç içi başarımlar gösterilir.
 * Yeni rekor kırıldıysa konfeti / parlama efekti kullanılır.
 * **Tekrar Oyna**, **Hangar** ve **Ana Menü** butonları bulunur.
+* MVP'de Hangar ve Ana Menü yoktur; ekranın herhangi bir yerine dokunmak yeni maçı başlatır. Panel, 0.5 saniyelik dokunuş kilidi bittiğinde görünür. Skor, kişisel rekor, öldürme sayısı, en yüksek kombo ve kredi gösterilir; yeni rekor yanıp sönen `NEW RECORD!` yazısıyla kutlanır.
 * Yeni bir yükseltme veya açılabilir içerik için yeterli kredi varsa Hangar butonunda ufak bildirim parıltısı çıkar.
 * Maç özeti, oyuncuya Near Miss sayısı, ulaşılan en yüksek kombo, yok edilen düşman sayısı ve tetiklenen zincirleme reaksiyonlar gibi kısa istatistikler sunabilir.
 

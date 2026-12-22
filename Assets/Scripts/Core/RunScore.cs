@@ -12,6 +12,8 @@ namespace PlaneRaper
         public int Score { get; private set; }
         public int Credits { get; private set; }
         public int Combo { get; private set; }
+        public int BestCombo { get; private set; }
+        public int Kills { get; private set; }
 
         /// <summary>1 right after a kill, 0 without a combo.</summary>
         public float ComboTimeNormalized => Combo > 0 ? comboLeft / balance.comboWindowSeconds : 0f;
@@ -23,7 +25,9 @@ namespace PlaneRaper
         {
             if (ended) return false;
 
+            Kills++;
             Combo++;
+            if (Combo > BestCombo) BestCombo = Combo;
             comboLeft = balance.comboWindowSeconds;
             Score += multiplier * (score * (100 + ScoreBonusPercent(Combo)) / 100);
             if (Combo == balance.cosmicCombo) Score += multiplier * balance.cosmicScoreBonus;

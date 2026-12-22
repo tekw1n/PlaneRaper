@@ -16,7 +16,8 @@ MVP (GDD 10.5):
 - [x] Combo, score and credits with a minimal HUD
 - [x] Fever
 - [x] Reactor chain explosions
-- [ ] HUD, game over screen and placeholder SFX
+- [x] HUD, pause and game over screens
+- [ ] Placeholder SFX
 - [ ] Playtest on an Android device
 
 Later phases follow GDD 10.4, starting with Near Miss.

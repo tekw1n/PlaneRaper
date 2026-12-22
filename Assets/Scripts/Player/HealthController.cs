@@ -14,6 +14,8 @@ namespace PlaneRaper
         HealthState health;
         SpriteRenderer sprite;
 
+        public int Health => health.Current;
+
         public event Action Damaged; // landed hits only, not the ones ignored while invulnerable
         public event Action Died;
 

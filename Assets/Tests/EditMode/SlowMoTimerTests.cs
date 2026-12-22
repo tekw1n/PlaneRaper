@@ -41,6 +41,19 @@ namespace PlaneRaper.Tests
         }
 
         [Test]
+        public void RemainingDrainsWhileActive()
+        {
+            var timer = Armed();
+            Assert.AreEqual(0f, timer.RemainingNormalized);
+            timer.Tick(false, 0.016f);
+            Assert.AreEqual(1f, timer.RemainingNormalized, 0.001f);
+            timer.Tick(false, Max / 2f);
+            Assert.AreEqual(0.5f, timer.RemainingNormalized, 0.001f);
+            timer.Tick(false, Max);
+            Assert.AreEqual(0f, timer.RemainingNormalized);
+        }
+
+        [Test]
         public void TouchingAgainEndsItEarlyAndStartsCooldown()
         {
             var timer = Armed();

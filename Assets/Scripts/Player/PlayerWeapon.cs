@@ -10,6 +10,7 @@ namespace PlaneRaper
         [SerializeField] GameBalanceSO balance;
         [SerializeField] Bullet bulletPrefab;
         [SerializeField] FeverController fever;
+        [SerializeField] TimeController time;
         [SerializeField] Sprite bulletSprite;
         [SerializeField] Sprite feverBulletSprite;
 
@@ -31,7 +32,7 @@ namespace PlaneRaper
         void Update()
         {
             var pointer = Pointer.current;
-            if (pointer == null || !pointer.press.isPressed || Time.time < nextFireTime) return;
+            if (time.IsPaused || pointer == null || !pointer.press.isPressed || Time.time < nextFireTime) return;
 
             nextFireTime = Time.time + balance.fireIntervalSeconds / (fever.IsActive ? balance.feverFireRateMultiplier : 1f);
             float maxY = cam.transform.position.y + cam.orthographicSize; // the top edge, so enemies cannot die before they are visible

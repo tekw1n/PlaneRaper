@@ -6,6 +6,7 @@ namespace PlaneRaper
     // GDD 2.1: 1:1 relative drag. The ship follows the pointer delta; it never teleports under the finger.
     public class PlayerMovement : MonoBehaviour
     {
+        [SerializeField] TimeController time;
         [SerializeField, Min(0f)] float padding = 0.5f; // world units kept free at the screen edges
 
         Camera cam;
@@ -14,6 +15,8 @@ namespace PlaneRaper
 
         void Update()
         {
+            if (time.IsPaused) return; // dragging does not depend on game time
+
             var pointer = Pointer.current; // mouse in the editor, touchscreen on device
             if (pointer == null || !pointer.press.isPressed) return;
 
