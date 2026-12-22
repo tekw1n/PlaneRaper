@@ -19,6 +19,9 @@ namespace PlaneRaper
 
         public bool IsActive => activeLeft > 0f;
 
+        /// <summary>1 when it starts, 0 when it is used up or not running.</summary>
+        public float RemainingNormalized => IsActive ? activeLeft / maxSeconds : 0f;
+
         /// <summary>1 right after use, 0 when ready.</summary>
         public float CooldownNormalized => cooldownSeconds > 0f ? cooldownLeft / cooldownSeconds : 0f;
 

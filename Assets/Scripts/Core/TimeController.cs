@@ -16,7 +16,9 @@ namespace PlaneRaper
 
         public bool IsPaused => paused;
         public bool IsSlowMoActive => !runEnded && slowMo.IsActive;
-        public float SlowMoCooldownNormalized => slowMo.CooldownNormalized;
+
+        /// <summary>Gauge of the HUD: drains from 1 to 0 in use, then refills during the cooldown. 1 when ready.</summary>
+        public float SlowMoCharge => slowMo.IsActive ? slowMo.RemainingNormalized : 1f - slowMo.CooldownNormalized;
 
         void Awake() => slowMo = new SlowMoTimer(balance.slowMoMaxSeconds, balance.slowMoCooldownSeconds);
 

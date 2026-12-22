@@ -3,12 +3,14 @@ using UnityEngine.UI;
 
 namespace PlaneRaper
 {
-    // GDD 9.2: score, combo and credits at the top edge, the Fever bar at the bottom, plus short messages (GDD 3.3, 3.5).
+    // GDD 9.2: health, score, combo and credits at the top edge, the Fever bar and slow-motion gauge at the bottom,
+    // plus short messages (GDD 3.3, 3.5).
     public class HudView : MonoBehaviour
     {
         const float MessageSeconds = 1f;
         const float MessageBlinkSeconds = 0.1f;
         const float FeverPulseSeconds = 0.12f;
+        const int HealthIcons = 5; // hearts drawn in the health sprites
         const float FadedAlpha = 0.35f; // combo text right before the combo runs out
 
         static readonly (int combo, string text)[] Messages =
@@ -18,13 +20,19 @@ namespace PlaneRaper
 
         [SerializeField] ComboManager combo;
         [SerializeField] FeverController fever;
+        [SerializeField] HealthController player;
+        [SerializeField] TimeController time;
         [SerializeField] Text scoreText;
         [SerializeField] Text comboText;
         [SerializeField] Text messageText;
         [SerializeField] Text creditsText;
         [SerializeField] Image feverFill;
+        [SerializeField] Image healthSlots; // empty hearts
+        [SerializeField] Image healthFill;
+        [SerializeField] Image slowMoFill;
         [SerializeField] Color messageColor = Color.yellow;
         [SerializeField] Color chargeColor = Color.cyan;
+        [SerializeField] Color rechargeColor = Color.gray; // slow-motion not ready yet
 
         int shownScore = -1;
         int shownCredits = -1;
@@ -32,12 +40,17 @@ namespace PlaneRaper
         bool shownFever;
         float messageLeft;
 
+        void Start() => healthSlots.fillAmount = (float)player.Health / HealthIcons;
+
         void Update()
         {
             var run = combo.Run;
             if (run.Score != shownScore) scoreText.text = (shownScore = run.Score).ToString("D6");
             if (run.Credits != shownCredits) creditsText.text = "CR " + (shownCredits = run.Credits);
             if (run.Combo != shownCombo) ShowCombo(run.Combo);
+            healthFill.fillAmount = (float)player.Health / HealthIcons;
+            slowMoFill.fillAmount = time.SlowMoCharge;
+            slowMoFill.color = time.IsSlowMoActive || time.SlowMoCharge >= 1f ? chargeColor : rechargeColor;
             ShowFever(); // after the combo, so FEVER! wins when one kill earns both messages
 
             var color = comboText.color;

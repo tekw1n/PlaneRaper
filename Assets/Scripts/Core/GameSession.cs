@@ -17,6 +17,9 @@ namespace PlaneRaper
         bool gameOver;
         float restartAllowedAt;
 
+        public bool IsGameOver => gameOver;
+        public bool CanRestart => gameOver && Time.unscaledTime >= restartAllowedAt;
+
         void Awake() => Application.targetFrameRate = TargetFps;
 
         void OnEnable() => player.Died += OnPlayerDied;
@@ -34,7 +37,7 @@ namespace PlaneRaper
         void Update()
         {
             var pointer = Pointer.current;
-            if (gameOver && Time.unscaledTime >= restartAllowedAt && pointer != null && pointer.press.wasPressedThisFrame) Restart();
+            if (CanRestart && pointer != null && pointer.press.wasPressedThisFrame) Restart();
         }
 
         public void Restart() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);

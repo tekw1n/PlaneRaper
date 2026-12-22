@@ -89,6 +89,20 @@ namespace PlaneRaper.Tests
         }
 
         [Test]
+        public void SummaryKeepsTheBestComboAndEveryKill()
+        {
+            KillUntil(7);
+            run.BreakCombo();
+            KillUntil(3);
+            Assert.AreEqual(7, run.BestCombo);
+            Assert.AreEqual(10, run.Kills);
+
+            run.End();
+            run.AddKill(100, 1);
+            Assert.AreEqual(10, run.Kills);
+        }
+
+        [Test]
         public void MultiplierDoublesScoreCreditsAndCosmicBonus()
         {
             run.AddKill(150, 3, 2);
