@@ -92,7 +92,7 @@ Zorluk ayarları `DifficultyProfile` / `DifficultyDirector` üzerinden merkezi o
 
 * Arka arkaya düşman yok ettikçe kombo sayacı artar (`x2`, `x3`, ... `x50+`).
 * Başlangıç kombo zamanlayıcısı hedefi **2.5 saniyedir**. Bu süre içinde yeni bir düşman yok edilmezse kombo sıfırlanır. Zamanlayıcı oyun zamanıyla akar; böylece ağır çekim kombo süresini tüketmez.
-* Her kombo artışında patlama ses efektinin perdesi (pitch) kademeli olarak yükselir. Sesin rahatsız edici tizliğe çıkmaması için üst pitch sınırı ve birkaç farklı ses varyasyonu bulunur.
+* Her kombo artışında patlama ses efektinin perdesi (pitch) kademeli olarak yükselir. Sesin rahatsız edici tizliğe çıkmaması için üst pitch sınırı ve birkaç farklı ses varyasyonu bulunur. Her 3 öldürmede yarım ses tizleşir; `x21`'de 7 yarım seste (1.5 kat) durur. Kombo kopunca başa döner. Reaktörün sesi sabittir.
 * Belirli eşiklerde ekranın üst kısmında piksel fontlu parlak metinler belirir:
   * `x10` — `GREAT!`
   * `x25` — `UNSTOPPABLE!`
@@ -459,7 +459,8 @@ Sonsuz modda belirli süre veya skor eşiklerinde yeni sektörlere geçilir. Sek
 * **Sektör müzikleri:** Her sektör için tamamen farklı parça üretmek zorunlu değildir. İlk aşamada ana parçanın varyasyonları ve geçiş katmanları kullanılabilir.
 * **Boss müziği:** Boss karşılaşmalarında ayrı bir müzik katmanı veya özel parça devreye girer.
 * **Ses efektleri (SFX):** Retro atış sesi, komboyla tizleşen patlama sesleri, kredi toplama tınısı, güçlendirme alma jingle'ı, Near Miss uyarısı, silah evrimi ve ağır çekime giriş-çıkış sesleri.
-* **Ses dengesi:** Aynı sesin çok sık tekrarlanması rahatsız edici olmamalıdır. Pitch ve ses seviyesi için üst-alt sınırlar belirlenir.
+* **Ses dengesi:** Aynı sesin çok sık tekrarlanması rahatsız edici olmamalıdır. Pitch ve ses seviyesi için üst-alt sınırlar belirlenir. Sürekli çalan atış sesi en kısık sestir ve her atışta perdesi ±%3 değişir.
+* **MVP sesleri:** Atış, Fever atışı, 3 patlama varyasyonu, Reaktör dalgası, hasar, Fever başlangıcı, ağır çekime giriş-çıkış ve Game Over. Hepsi `Tools/generate_sfx.py` ile üretilir; müzik ve ses ayarları MVP'de yoktur.
 
 ### 8.3. Erişilebilirlik ve Konfor
 
