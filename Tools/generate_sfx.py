@@ -12,8 +12,8 @@ import numpy as np
 OUT = Path(__file__).resolve().parent.parent / "Assets" / "Audio" / "Sfx"
 RATE = 44100
 PEAK = {
-    "Shot": 0.12, "FeverShot": 0.13, "Explosion_0": 0.42, "Explosion_1": 0.42, "Explosion_2": 0.42, "Shockwave": 0.75,
-    "Hurt": 0.5, "Fever": 0.7, "SlowMoIn": 0.35, "SlowMoOut": 0.3, "GameOver": 0.6,
+    "Shot": 0.16, "FeverShot": 0.105, "Explosion_0": 0.42, "Explosion_1": 0.4, "Explosion_2": 0.46, "Shockwave": 0.64,
+    "Hurt": 0.6, "Fever": 0.63, "SlowMoIn": 0.35, "SlowMoOut": 0.3, "GameOver": 0.45,
 }
 NOTE = {n: 440 * 2 ** ((i - 9) / 12) for i, n in enumerate(["C4", "C#4", "D4", "D#4", "E4", "F4", "F#4", "G4", "G#4", "A4", "A#4", "B4"])}
 
@@ -37,6 +37,14 @@ def triangle(freq):
     return 4 * np.abs(np.cumsum(freq) / RATE % 1 - 0.5) - 1
 
 
+def saw(freq):
+    return 2 * (np.cumsum(freq) / RATE % 1) - 1
+
+
+def brass(freq):
+    return saw(0.996 * freq) + saw(1.004 * freq) + 0.8 * square(freq / 2, 0.4)  # detuned pair over a lower octave
+
+
 def noise(freq, seed):
     """Console noise: a new random level at every step of the clock frequency."""
     steps = np.cumsum(freq) / RATE
@@ -57,48 +65,73 @@ def low_pass(x, cutoff):
     return y
 
 
+def drive(x, gain):
+    """Soft clipping. The overtones it adds carry the weight that phone speakers cannot play below 250 Hz."""
+    return np.tanh(gain * x / np.abs(x).max())
+
+
+def mix(*layers):
+    """layers: (samples, start in seconds)."""
+    out = np.zeros(max(int(start * RATE) + len(x) for x, start in layers))
+    for x, start in layers:
+        at = int(start * RATE)
+        out[at:at + len(x)] += x
+    return out
+
+
 def constant(freq, seconds):
     return np.full(int(seconds * RATE), float(freq))
 
 
 def melody(notes, voice, half_life):
     """notes: (frequency, start, length) in seconds."""
-    out = np.zeros(int(max(s + n for _, s, n in notes) * RATE) + 1)
-    for freq, start, length in notes:
-        tone = voice(constant(freq, length)) * decay(length, half_life)
-        at = int(start * RATE)
-        out[at:at + len(tone)] += tone
-    return out
+    return mix(*((voice(constant(freq, length)) * decay(length, half_life), start) for freq, start, length in notes))
 
 
-def explosion(seed, clock, length):
+def explosion(seed, clock, length, half_life, cutoff, echo=0.0):
     # A crunchy burst over a short pitched thump. The thump lets the combo pitch be heard as a rising note.
-    burst = noise(sweep(clock, 500, length, 2), seed) * decay(length, length / 5)
-    thump = triangle(sweep(NOTE["A4"], NOTE["A4"] / 2, length, 3)) * decay(length, 0.05)
-    return low_pass(0.75 * burst + 0.8 * thump, 6500)
+    # It is the same in every variation, or the random pick would scramble the climb.
+    burst = low_pass(noise(sweep(clock, 500, length, 2), seed) * decay(length, half_life), cutoff)
+    burst /= np.abs(burst).max()
+    thump = drive(triangle(sweep(NOTE["A4"], NOTE["A4"] / 2, 0.24, 3)) * decay(0.24, 0.06), 2)
+    layers = [(burst, 0), (0.6 * thump, 0)]
+    if echo:
+        layers.append((echo * low_pass(burst, cutoff / 2), 0.09))
+    return mix(*layers)
 
 
 def sounds():
-    c, e, g, a, f = (NOTE[n] for n in ("C4", "E4", "G4", "A4", "F4"))
-    soft_pulse = lambda freq: 0.7 * square(freq, 0.25) + 0.5 * triangle(freq)
+    c, d_sharp, e, f, g = (NOTE[n] for n in ("C4", "D#4", "E4", "F4", "G4"))
     soft_shot = lambda freq: triangle(freq) + 0.2 * square(freq)  # heard all the time, so mostly round
-    yield "Shot", low_pass(soft_shot(sweep(900, 340, 0.09, 2)) * decay(0.09, 0.02, 0.006), 2600)
-    yield "FeverShot", low_pass((soft_shot(sweep(1500, 440, 0.12, 2)) + soft_shot(sweep(1520, 447, 0.12, 2))) * decay(0.12, 0.026, 0.005), 3800)
-    for i, (clock, length) in enumerate(((9000, 0.32), (7000, 0.36), (11000, 0.28))):
-        yield f"Explosion_{i}", explosion(i + 1, clock, length)
-    slide = sweep(150, 38, 0.9, 2)
-    boom = (triangle(slide) + low_pass(0.5 * square(4 * slide, 0.4), 1500)) * decay(0.9, 0.2)  # overtones for phone speakers
+    body = lambda start, end, seconds: 0.8 * triangle(sweep(start, end, seconds)) * decay(seconds, 0.03, 0.004)
+    yield "Shot", low_pass(soft_shot(sweep(850, 320, 0.09, 2)) * decay(0.09, 0.02, 0.006) + body(430, 300, 0.09), 2400)
+    # Shorter than the 0.1 s between two Fever shots, so that a shot never cuts off the one before it.
+    fever_shot = soft_shot(sweep(1450, 420, 0.088, 1.6)) + soft_shot(sweep(1470, 426, 0.088, 1.6))
+    yield "FeverShot", low_pass(drive(fever_shot * decay(0.088, 0.024, 0.004) + 0.8 * body(560, 360, 0.088), 2), 3400)
+    yield "Explosion_0", explosion(1, 14000, 0.24, 0.03, 9000)  # short and sharp
+    yield "Explosion_1", explosion(2, 4500, 0.42, 0.09, 1300)  # long and warm
+    yield "Explosion_2", explosion(3, 8000, 0.3, 0.025, 3500, echo=1.1)  # double hit
+    slide = sweep(230, 50, 0.9, 2)
+    boom = drive((triangle(slide) + low_pass(0.6 * square(2 * slide, 0.4) + 0.5 * square(4 * slide, 0.4), 1500)) * decay(0.9, 0.2), 2.5)  # overtones for phone speakers
     rush = low_pass(noise(sweep(3000, 9000, 0.9), 9), 1800) * np.sin(np.pi * np.minimum(1, time(0.9) / 0.5)) ** 2
     crack = noise(sweep(12000, 900, 0.9, 3), 5) * decay(0.9, 0.05)
-    yield "Shockwave", boom + 0.8 * rush + 0.5 * crack
-    wobble = sweep(330, 95, 0.4) * (1 + 0.06 * square(constant(28, 0.4)))
-    yield "Hurt", low_pass(square(wobble) * decay(0.4, 0.13) + 0.6 * noise(sweep(5000, 700, 0.4), 3) * decay(0.4, 0.06), 5000)
-    run = [(c, 0, .12), (e, .06, .12), (g, .12, .12), (2 * c, .18, .12), (2 * e, .24, .12), (2 * g, .30, .12)]
-    yield "Fever", low_pass(melody(run + [(4 * c, .36, .6), (2 * g, .36, .6), (2 * e, .36, .6)], soft_pulse, 0.14), 8000)
-    yield "SlowMoIn", triangle(sweep(620, 130, 0.45)) * decay(0.45, 0.2, 0.01)
-    yield "SlowMoOut", triangle(sweep(260, 1040, 0.28)) * decay(0.28, 0.14, 0.01)
-    fall = [(2 * c, 0, .26), (a, .2, .26), (f, .4, .26), (e, .6, .3), (c, .84, .8), (c / 2, .84, .8)]
-    yield "GameOver", low_pass(melody(fall, soft_pulse, 0.2), 5000)
+    spark = noise(sweep(2000, 9000, 0.025), 7) * np.linspace(0, 0.35, int(0.025 * RATE))  # a breath before the hit
+    yield "Shockwave", mix((spark, 0), (boom + 0.8 * rush + 0.5 * low_pass(crack, 6000), 0.035))
+    wobble = sweep(330, 110, 0.36) * (1 + 0.06 * square(constant(28, 0.36)))
+    growl = drive((square(wobble) + 0.9 * square(2.83 * wobble, 0.3)) * decay(0.36, 0.11), 1.8)  # a tritone on top: this one hurts
+    yield "Hurt", low_pass(growl + 0.6 * noise(sweep(5000, 700, 0.36), 3) * decay(0.36, 0.05), 3800)
+    run = [(c, 0, .1), (g, .055, .1), (2 * c, .11, .1), (2 * e, .165, .1)]
+    chord = [(n, .22, .65) for n in (c, g, 2 * c, 2 * e, 2 * g)]
+    ignition = noise(sweep(1500, 14000, 0.24), 11) * np.linspace(0, 1, int(0.24 * RATE)) ** 2
+    yield "Fever", mix((low_pass(drive(melody(run + chord, brass, 0.16), 2), 4500), 0), (0.35 * low_pass(ignition, 5000), 0))
+    glide = sweep(620, 160, 0.4)
+    yield "SlowMoIn", low_pass(triangle(glide) + 0.7 * triangle(1.007 * glide) + 0.2 * square(glide), 1800) * decay(0.4, 0.2, 0.01)
+    glide = sweep(260, 1040, 0.24)
+    rise = low_pass(triangle(glide) + 0.7 * triangle(1.007 * glide) + 0.2 * square(glide), 2600) * decay(0.24, 0.14, 0.01)
+    yield "SlowMoOut", mix((rise, 0), (0.9 * triangle(constant(4 * c, 0.12)) * decay(0.12, 0.035), 0.22))  # locks back in
+    fall = [(g, 0, .2), (f, .13, .2), (d_sharp, .26, .2)] + [(n, .39, .7) for n in (c, d_sharp, g / 2)]
+    power_down = drive(triangle(sweep(420, 90, 0.35)) * decay(0.35, 0.12), 2)
+    yield "GameOver", mix((low_pass(drive(melody(fall, brass, 0.18), 2), 3000), 0), (0.5 * power_down, 0))
 
 
 def save(name, samples, out):
