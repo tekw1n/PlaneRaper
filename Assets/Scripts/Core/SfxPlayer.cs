@@ -23,14 +23,16 @@ namespace PlaneRaper
         [SerializeField] AudioClip[] explosions;
         [SerializeField] AudioClip shockwave;
         [SerializeField] AudioClip hurt;
+        [SerializeField] AudioClip nearMiss;
         [SerializeField] AudioClip feverStart;
         [SerializeField] AudioClip slowMoIn;
         [SerializeField] AudioClip slowMoOut;
         [SerializeField] AudioClip gameOver;
 
-        AudioSource shotVoice, hurtVoice, jingleVoice, slowMoVoice;
+        AudioSource shotVoice, hurtVoice, nearMissVoice, jingleVoice, slowMoVoice;
         AudioSource[] killVoices, blastVoices;
         int nextKillVoice, nextBlastVoice;
+        int heardNearMisses;
         bool killed, blasted;
         bool wasFever, wasSlowMo;
 
@@ -38,6 +40,7 @@ namespace PlaneRaper
         {
             shotVoice = AddVoice();
             hurtVoice = AddVoice();
+            nearMissVoice = AddVoice();
             jingleVoice = AddVoice();
             slowMoVoice = AddVoice();
             slowMoVoice.bypassListenerEffects = true; // the entry sound itself stays clear
@@ -87,6 +90,9 @@ namespace PlaneRaper
             if (killed) Play(killVoices[nextKillVoice++ % killVoices.Length], explosions[Random.Range(0, explosions.Length)], PitchFor(combo.Run.Combo));
             if (blasted) Play(blastVoices[nextBlastVoice++ % blastVoices.Length], shockwave);
             killed = blasted = false;
+
+            if (combo.Run.NearMisses != heardNearMisses) Play(nearMissVoice, nearMiss);
+            heardNearMisses = combo.Run.NearMisses;
 
             if (fever.IsActive && !wasFever) Play(jingleVoice, feverStart);
             wasFever = fever.IsActive;

@@ -13,7 +13,7 @@ OUT = Path(__file__).resolve().parent.parent / "Assets" / "Audio" / "Sfx"
 RATE = 44100
 PEAK = {
     "Shot": 0.16, "FeverShot": 0.105, "Explosion_0": 0.42, "Explosion_1": 0.4, "Explosion_2": 0.46, "Shockwave": 0.64,
-    "Hurt": 0.6, "Fever": 0.63, "SlowMoIn": 0.35, "SlowMoOut": 0.3, "GameOver": 0.45,
+    "Hurt": 0.6, "CloseCall": 0.3, "Fever": 0.63, "SlowMoIn": 0.35, "SlowMoOut": 0.3, "GameOver": 0.45,
 }
 NOTE = {n: 440 * 2 ** ((i - 9) / 12) for i, n in enumerate(["C4", "C#4", "D4", "D#4", "E4", "F4", "F#4", "G4", "G#4", "A4", "A#4", "B4"])}
 
@@ -120,6 +120,8 @@ def sounds():
     wobble = sweep(330, 110, 0.36) * (1 + 0.06 * square(constant(28, 0.36)))
     growl = drive((square(wobble) + 0.9 * square(2.83 * wobble, 0.3)) * decay(0.36, 0.11), 1.8)  # a tritone on top: this one hurts
     yield "Hurt", low_pass(growl + 0.6 * noise(sweep(5000, 700, 0.36), 3) * decay(0.36, 0.05), 3800)
+    glint = [(4 * g, 0, .07), (8 * c, .05, .2)]  # thin and high, clear of the explosions
+    yield "CloseCall", low_pass(melody(glint, lambda freq: triangle(freq) + 0.15 * square(freq, 0.25), 0.045), 7000)
     run = [(c, 0, .1), (g, .055, .1), (2 * c, .11, .1), (2 * e, .165, .1)]
     chord = [(n, .22, .65) for n in (c, g, 2 * c, 2 * e, 2 * g)]
     ignition = noise(sweep(1500, 14000, 0.24), 11) * np.linspace(0, 1, int(0.24 * RATE)) ** 2

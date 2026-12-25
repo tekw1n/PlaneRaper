@@ -600,6 +600,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2410002}
+  - {fileID: 2411002}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2000001
@@ -742,7 +743,7 @@ MonoBehaviour:
   enemyPrefab: {fileID: 500006, guid: 17cb5ff0b86abf1799d65fde416feab7, type: 3}
   explosionPrefab: {fileID: 600004, guid: 6d0e2fa13532673988d25ab412c62c1c, type: 3}
   enemyBulletPrefab: {fileID: 700004, guid: 49e745404e04ae2478ff3dcea51cf679, type: 3}
-  player: {fileID: 1991249549}
+  player: {fileID: 1991249551}
   patterns:
   - {fileID: 11400000, guid: 7178a922fde1dd0a39c3dd47567d1716, type: 2}
   - {fileID: 11400000, guid: 3a6de77394372c400863593b76e8171a, type: 2}
@@ -2037,6 +2038,113 @@ MonoBehaviour:
   - {fileID: 21300000, guid: b20cd7a51f8b8a3ac87cc051ffc06a6e, type: 3}
   - {fileID: 21300000, guid: 894fe625411a7e4b3a024a7cc5d03b11, type: 3}
   - {fileID: 21300000, guid: 6c1fc5438591a3db4a79d7b5ab8ad22d, type: 3}
+--- !u!1 &2411001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2411002}
+  - component: {fileID: 2411003}
+  - component: {fileID: 2411004}
+  m_Layer: 6
+  m_Name: Near Miss Spark
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2411002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2411001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1991249549}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &2411003
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2411001}
+  m_Enabled: 0
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 2
+  m_Sprite: {fileID: 21300000, guid: bd8c951dbbad4e603ae3b478f26a58e4, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
+--- !u!114 &2411004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2411001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d830547e73d218c282ab08c6503c671, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PlaneRaper::PlaneRaper.NearMissSpark
+  combo: {fileID: 2034716829}
+  frames:
+  - {fileID: 21300000, guid: bd8c951dbbad4e603ae3b478f26a58e4, type: 3}
+  - {fileID: 21300000, guid: 430a5815db994917a8902ffa5c6752cc, type: 3}
+  - {fileID: 21300000, guid: 57bedd0b2a5d1556b9c32da5a5af6adb, type: 3}
+  - {fileID: 21300000, guid: 8d82f72e0fd086902aed592c0889b684, type: 3}
+  - {fileID: 21300000, guid: db0494359a0c70a158d6b067c5450b26, type: 3}
 --- !u!1 &2420001
 GameObject:
   m_ObjectHideFlags: 0
@@ -2744,7 +2852,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -172}
-  m_SizeDelta: {x: 280, y: 72}
+  m_SizeDelta: {x: 280, y: 96}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &586454384
 MonoBehaviour:
@@ -2805,6 +2913,8 @@ MonoBehaviour:
   m_Text: 'KILLS 0
 
     BEST COMBO x0
+
+    CLOSE CALLS 0
 
     CREDITS +0'
 --- !u!1 &594315266
@@ -2899,7 +3009,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -268}
+  m_AnchoredPosition: {x: 0, y: -276}
   m_SizeDelta: {x: 280, y: 24}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &817741691
@@ -4185,6 +4295,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 9f59835735c0894279e996826b6f0b0b, type: 3}
   shockwave: {fileID: 8300000, guid: 5778395b8c9317f71a22523ccefe612d, type: 3}
   hurt: {fileID: 8300000, guid: d7d94004f88fcedabb42fc5ce570811d, type: 3}
+  nearMiss: {fileID: 8300000, guid: f1cb5eb724933cf5ab0198273c8bb729, type: 3}
   feverStart: {fileID: 8300000, guid: 40a269101f44885e1b5e7718fe6b546b, type: 3}
   slowMoIn: {fileID: 8300000, guid: 36c8c42ce00033a338f2578d72629e83, type: 3}
   slowMoOut: {fileID: 8300000, guid: dca906e9f7ac1fc3595ff8d4d1a362c3, type: 3}

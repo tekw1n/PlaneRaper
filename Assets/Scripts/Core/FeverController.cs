@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace PlaneRaper
 {
-    // Runs Fever and its opening punch. ComboManager reports the kills, so a kill is scored before it can start Fever.
+    // Runs Fever and its opening punch. ComboManager reports the kills and near misses, so each is scored before it can start Fever.
     public class FeverController : MonoBehaviour
     {
         const float HitstopSeconds = 0.06f; // GDD 3.5
@@ -22,7 +22,16 @@ namespace PlaneRaper
 
         public void AddKill(int combo)
         {
-            if (!state.AddKill(combo)) return;
+            if (state.AddKill(combo)) Punch();
+        }
+
+        public void AddNearMiss()
+        {
+            if (state.AddNearMiss()) Punch();
+        }
+
+        void Punch()
+        {
             time.Hitstop(HitstopSeconds);
             shake.Play(ShakePixels);
         }

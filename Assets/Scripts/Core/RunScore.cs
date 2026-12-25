@@ -14,6 +14,7 @@ namespace PlaneRaper
         public int Combo { get; private set; }
         public int BestCombo { get; private set; }
         public int Kills { get; private set; }
+        public int NearMisses { get; private set; }
 
         /// <summary>1 right after a kill, 0 without a combo.</summary>
         public float ComboTimeNormalized => Combo > 0 ? comboLeft / balance.comboWindowSeconds : 0f;
@@ -32,6 +33,17 @@ namespace PlaneRaper
             Score += multiplier * (score * (100 + ScoreBonusPercent(Combo)) / 100);
             if (Combo == balance.cosmicCombo) Score += multiplier * balance.cosmicScoreBonus;
             Credits += multiplier * credits;
+            return true;
+        }
+
+        // GDD 3.7: a flat bonus that leaves the combo and its timer alone.
+        /// <returns>False when the run is over and the near miss does not count.</returns>
+        public bool AddNearMiss()
+        {
+            if (ended) return false;
+
+            NearMisses++;
+            Score += balance.nearMissScore;
             return true;
         }
 

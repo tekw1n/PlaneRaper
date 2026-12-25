@@ -45,7 +45,7 @@ namespace PlaneRaper
 
             scoreText.text = run.Score.ToString("D6");
             bestText.text = isRecord ? "NEW RECORD!" : "BEST " + best.ToString("D6");
-            statsText.text = $"KILLS {run.Kills}\nBEST COMBO x{run.BestCombo}\nCREDITS +{run.Credits}";
+            statsText.text = $"KILLS {run.Kills}\nBEST COMBO x{run.BestCombo}\nCLOSE CALLS {run.NearMisses}\nCREDITS +{run.Credits}";
             hud.SetActive(false);
             panel.SetActive(true);
         }

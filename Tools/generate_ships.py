@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the placeholder ship, hit-flash, shot, explosion, Reactor and Fever sprites into Assets/Art. Needs Pillow.
+"""Draws the placeholder ship, hit-flash, shot, explosion, Reactor, Fever and near miss sprites into Assets/Art. Needs Pillow.
 
 Ships are symmetric: polygon points are (distance from the centre line, distance from the nose).
 Each panel gets a dark outline, a dithered five-tone ramp and a lit upper edge.
@@ -316,6 +316,23 @@ def draw_aura(frame, size=88):
     return img
 
 
+def draw_glint(frame, count, size=72):
+    """Near miss: four needles of light that fly outwards around the ship, so the ship itself stays visible."""
+    img = Image.new("RGBA", (size, size))
+    px, c, ramp = img.load(), size / 2 - 0.5, RAMPS["cyan"]
+    t = (frame + 1) / count
+    near, far = 14 + 16 * t, 24 + 12 * t
+    for y in range(size):
+        for x in range(size):
+            dx, dy = abs(x - c), abs(y - c)
+            along, across = (dx + dy) / math.sqrt(2), abs(dx - dy) / math.sqrt(2)  # on the diagonals
+            if near < along < far:
+                half = 2.6 * (1 - t * 0.6) * math.sin(math.pi * (along - near) / (far - near))
+                if across < half:
+                    px[x, y] = ((255, 255, 255) if across < half * 0.5 else ramp[3]) + (255,)
+    return img
+
+
 def draw_laser(w=8, h=28):
     """Fever shot: long white core in a cyan sheath. Never magenta, that is the enemy's colour."""
     img = Image.new("RGBA", (w, h))
@@ -369,6 +386,8 @@ def main(out):
         draw_shockwave(i, 8).save(out / f"Shockwave_{i}.png")
     for i in range(FRAMES):
         draw_aura(i).save(out / f"FeverAura_{i}.png")
+    for i in range(5):
+        draw_glint(i, 5).save(out / f"NearMiss_{i}.png")
     draw_laser().save(out / "FeverBullet.png")
     draw_bar(fill=False).save(out / "FeverBar.png")
     draw_bar(fill=True).save(out / "FeverBarFill.png")

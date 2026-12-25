@@ -18,6 +18,8 @@ MVP (GDD 10.5):
 - [x] Reactor chain explosions
 - [x] HUD, pause and game over screens
 - [x] Placeholder SFX
-- [ ] Playtest on an Android device
+- [x] Playtest on an Android device
 
-Later phases follow GDD 10.4, starting with Near Miss.
+After the MVP (phases follow GDD 10.4):
+
+- [x] Near Miss
