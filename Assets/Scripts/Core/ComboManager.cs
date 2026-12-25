@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace PlaneRaper
 {
-    // Feeds kills, hits and game time into the RunScore of the current run.
+    // Feeds kills, near misses, hits and game time into the RunScore of the current run.
     public class ComboManager : MonoBehaviour
     {
         [SerializeField] GameBalanceSO balance;
@@ -17,6 +17,7 @@ namespace PlaneRaper
         void OnEnable()
         {
             waves.EnemyKilled += OnEnemyKilled;
+            waves.NearMissed += OnNearMissed;
             player.Damaged += Run.BreakCombo; // GDD 2.4
             player.Died += Run.End;
         }
@@ -24,6 +25,7 @@ namespace PlaneRaper
         void OnDisable()
         {
             waves.EnemyKilled -= OnEnemyKilled;
+            waves.NearMissed -= OnNearMissed;
             player.Damaged -= Run.BreakCombo;
             player.Died -= Run.End;
         }
@@ -32,6 +34,11 @@ namespace PlaneRaper
         {
             int multiplier = fever.IsActive ? balance.feverRewardMultiplier : 1;
             if (Run.AddKill(enemy.Data.score, enemy.Data.credits, multiplier)) fever.AddKill(Run.Combo);
+        }
+
+        void OnNearMissed()
+        {
+            if (Run.AddNearMiss()) fever.AddNearMiss();
         }
 
         void Update() => Run.Tick(Time.deltaTime); // game time, so slow-motion does not eat the combo

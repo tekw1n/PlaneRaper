@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace PlaneRaper
 {
-    [RequireComponent(typeof(SpriteRenderer))]
+    [RequireComponent(typeof(SpriteRenderer), typeof(BoxCollider2D))]
     public class HealthController : MonoBehaviour
     {
         const float BlinkInterval = 0.08f; // seconds per blink phase while invulnerable
@@ -15,6 +15,8 @@ namespace PlaneRaper
         SpriteRenderer sprite;
 
         public int Health => health.Current;
+        public bool IsInvulnerable => fever.IsActive || health.IsInvulnerable;
+        public Vector2 HitboxSize => GetComponent<BoxCollider2D>().size;
 
         public event Action Damaged; // landed hits only, not the ones ignored while invulnerable
         public event Action Died;

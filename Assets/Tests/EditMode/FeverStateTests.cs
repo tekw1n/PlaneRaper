@@ -59,6 +59,19 @@ namespace PlaneRaper.Tests
         }
 
         [Test]
+        public void NearMissFillsTheBarButNotDuringFever()
+        {
+            balance.feverPointsPerNearMiss = 50;
+            Assert.IsFalse(fever.AddNearMiss());
+            Assert.AreEqual(0.5f, fever.BarNormalized, 0.0001f);
+            Assert.IsTrue(fever.AddNearMiss());
+
+            Assert.IsFalse(fever.AddNearMiss());
+            fever.Tick(balance.feverDurationSeconds);
+            Assert.AreEqual(0f, fever.BarNormalized);
+        }
+
+        [Test]
         public void LastsForItsDuration()
         {
             Assert.IsFalse(fever.IsActive);

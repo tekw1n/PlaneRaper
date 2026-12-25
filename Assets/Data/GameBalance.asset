@@ -29,6 +29,8 @@ MonoBehaviour:
   maxAliveEnemies: 20
   enemyBulletSpeed: 5
   maxEnemyBullets: 12
+  nearMissRadius: 1
+  nearMissScore: 50
   comboWindowSeconds: 2.5
   comboBonuses:
   - combo: 10
@@ -42,5 +44,6 @@ MonoBehaviour:
   feverDurationSeconds: 6
   feverPointsPerKill: 2
   feverMaxComboPoints: 1
+  feverPointsPerNearMiss: 3
   feverRewardMultiplier: 2
   feverFireRateMultiplier: 2

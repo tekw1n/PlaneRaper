@@ -27,7 +27,8 @@ Never close the user's editor; ask them to do it. Add `--filter <name>` to run o
 ```
 
 It plays the real scene in a temporary copy of the project and fails on a compile error, on an error in the console, or when
-the bot scores nothing. It prints the score and two paths. Steps 1 and 2 can run at the same time.
+the bot scores nothing. It prints the score and two paths. After a code change, let step 1
+finish first: a copy taken while Unity compiles loses its scripts and the recording fails with a `NullReferenceException`.
 
 1. Open `sheet.png` with Read and check it yourself: ships, bullets, background, HUD, nothing missing or pink.
 2. Show the video to the user: `ffplay -v error -loop 0 -x 450 -y 800 <gameplay.mp4>` in the background.

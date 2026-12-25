@@ -125,6 +125,24 @@ namespace PlaneRaper.Tests
             Assert.AreEqual(1, run.Credits);
         }
 
+        [Test]
+        public void NearMissPaysAFlatBonusAndLeavesTheComboAlone()
+        {
+            KillUntil(30);
+            run.Tick(balance.comboWindowSeconds / 2f);
+            int before = run.Score;
+            Assert.IsTrue(run.AddNearMiss());
+            Assert.AreEqual(balance.nearMissScore, run.Score - before);
+            Assert.AreEqual(1, run.NearMisses);
+            Assert.AreEqual(30, run.Combo);
+            Assert.AreEqual(0.5f, run.ComboTimeNormalized, 0.001f);
+
+            run.End();
+            Assert.IsFalse(run.AddNearMiss());
+            Assert.AreEqual(1, run.NearMisses);
+            Assert.AreEqual(balance.nearMissScore, run.Score - before);
+        }
+
         // GDD 4.1 table. A missing field would silently fall back to its default.
         [TestCase("Scout", 100, 1)]
         [TestCase("Weaver", 150, 2)]

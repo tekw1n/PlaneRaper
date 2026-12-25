@@ -123,8 +123,8 @@ Yüksek kombo, oyuncuyu daha fazla risk almaya teşvik etmeli; ancak tek bir hat
 ### 3.5. Fever / Overdrive Modu
 
 * Hasar almadan düşman yok etmek, Near Miss yapmak ve kombo zincirini korumak ekran kenarındaki **Fever Barı**nı doldurur.
-* MVP'de bar yalnızca düşman yok etme ve kombo ile dolar; Near Miss katkısı bu mekanik eklendiğinde devreye girer.
-* **Başlangıç dolum değerleri:** Bar 100 puanda dolar. Her öldürme 2 puan, kombo `x10` ve üzerindeyse 3 puan verir. Hatasız oynayan bir test botunda ilk Fever yaklaşık 20. saniyede, sonrakiler yaklaşık 25 saniyede bir gelir.
+* Bar düşman yok etme, kombo ve Near Miss ile dolar.
+* **Başlangıç dolum değerleri:** Bar 100 puanda dolar. Her öldürme 2 puan, kombo `x10` ve üzerindeyse 3 puan verir. Her Near Miss 3 puan verir. Hatasız oynayan bir test botunda ilk Fever yaklaşık 20. saniyede, sonrakiler yaklaşık 25 saniyede bir gelir (Near Miss eklenmeden önce ölçüldü).
 * Bar %100 olduğunda otomatik olarak **6 saniyelik Fever Modu** tetiklenir. Süre oyun zamanıyla akar.
 * Fever başlangıcında:
   * Kısa bir `0.06 sn` hitstop ve kontrollü ekran sarsıntısı gerçekleşir.
@@ -171,6 +171,18 @@ Düşman mermisinin oyuncu gemisine çok yakın geçmesi, çarpışma olmadan ge
 * **Tekrarlanma kontrolü:** Aynı mermi tek geçişte birden fazla Near Miss ödülü veremez. Çok sık tetiklenmesini önlemek için kısa bir oyuncu bazlı bekleme süresi kullanılabilir.
 * **Adalet:** Near Miss ödülü çarpışma alanıyla karıştırılmamalı; oyuncu gerçek hasar almadan kaçmış olmalıdır.
 * **Ağır çekim etkileşimi:** Slow-motion sırasında tespit sistemi tutarlı çalışmalı; aynı mermi ağır çekimde uzun süre yakın kaldığı için tekrar tekrar ödül üretmemelidir.
+
+#### Near Miss kuralları
+
+Değerler başlangıç değerleridir; telefon testlerinde ayarlanır.
+
+* Mermi, merkezi gemi merkezine `1.0` birimden fazla yaklaşıp vurmadan uzaklaştığında ödül verir. Yakınlaşma anında ödül yoktur, çünkü mermi hâlâ vurabilir.
+* Ödül sabit 50 skor ve 3 Fever puanıdır. Kombo bonusu uygulanmaz; kombo artmaz ve süresi yenilenmez. Barı dolduran Near Miss Fever'ı başlatır.
+* Her mermi en fazla bir kez ödül verir. Oyuncu bazlı bekleme süresi yoktur: iki mermiden kaçmak iki ödüldür.
+* Mermi yakındayken gemi bir an bile dokunulmazsa (Fever veya hasar sonrası) o mermi ödül vermez; risk yoksa ödül de yoktur.
+* Hızlı bir kaydırmayla merminin içinden geçmek kaçış sayılmaz ve ödül vermez.
+* Yalnızca düşman mermileri sayılır, düşman gövdesi sayılmaz.
+* Geminin çevresinde kısa bir parıltı çıkar, ince bir ses çalar ve mesaj alanında `CLOSE CALL!` yazar. Yazı, ekrandaki kombo veya `FEVER!` mesajının yerini almaz.
 
 ### 3.8. Dokunsal ve Görsel Geri Bildirimler
 
@@ -461,7 +473,7 @@ Sonsuz modda belirli süre veya skor eşiklerinde yeni sektörlere geçilir. Sek
 * **Boss müziği:** Boss karşılaşmalarında ayrı bir müzik katmanı veya özel parça devreye girer.
 * **Ses efektleri (SFX):** Retro atış sesi, komboyla tizleşen patlama sesleri, kredi toplama tınısı, güçlendirme alma jingle'ı, Near Miss uyarısı, silah evrimi ve ağır çekime giriş-çıkış sesleri.
 * **Ses dengesi:** Aynı sesin çok sık tekrarlanması rahatsız edici olmamalıdır. Pitch ve ses seviyesi için üst-alt sınırlar belirlenir. Sürekli çalan atış sesi en kısık sestir ve her atışta perdesi ±%3 değişir.
-* **MVP sesleri:** Atış, Fever atışı, 3 patlama varyasyonu, Reaktör dalgası, hasar, Fever başlangıcı, ağır çekime giriş-çıkış ve Game Over. Hepsi `Tools/generate_sfx.py` ile üretilir; müzik ve ses ayarları MVP'de yoktur.
+* **MVP sesleri:** Atış, Fever atışı, 3 patlama varyasyonu, Reaktör dalgası, hasar, Fever başlangıcı, ağır çekime giriş-çıkış ve Game Over. Hepsi `Tools/generate_sfx.py` ile üretilir; müzik ve ses ayarları MVP'de yoktur. MVP sonrasında ince ve tiz Near Miss sesi eklendi.
 
 ### 8.3. Erişilebilirlik ve Konfor
 
@@ -522,7 +534,7 @@ Arayüz minimalist, tek elle ulaşılabilir ve yalnızca gerekli bilgileri göst
 * Elde edilen skor, kişisel rekor, kazanılan kredi ve maç içi başarımlar gösterilir.
 * Yeni rekor kırıldıysa konfeti / parlama efekti kullanılır.
 * **Tekrar Oyna**, **Hangar** ve **Ana Menü** butonları bulunur.
-* MVP'de Hangar ve Ana Menü yoktur; ekranın herhangi bir yerine dokunmak yeni maçı başlatır. Panel, 0.5 saniyelik dokunuş kilidi bittiğinde görünür. Skor, kişisel rekor, öldürme sayısı, en yüksek kombo ve kredi gösterilir; yeni rekor yanıp sönen `NEW RECORD!` yazısıyla kutlanır.
+* MVP'de Hangar ve Ana Menü yoktur; ekranın herhangi bir yerine dokunmak yeni maçı başlatır. Panel, 0.5 saniyelik dokunuş kilidi bittiğinde görünür. Skor, kişisel rekor, öldürme sayısı, en yüksek kombo, Near Miss sayısı (`CLOSE CALLS`) ve kredi gösterilir; yeni rekor yanıp sönen `NEW RECORD!` yazısıyla kutlanır.
 * Yeni bir yükseltme veya açılabilir içerik için yeterli kredi varsa Hangar butonunda ufak bildirim parıltısı çıkar.
 * Maç özeti, oyuncuya Near Miss sayısı, ulaşılan en yüksek kombo, yok edilen düşman sayısı ve tetiklenen zincirleme reaksiyonlar gibi kısa istatistikler sunabilir.
 

@@ -14,7 +14,7 @@ namespace PlaneRaper
         [SerializeField] EnemyController enemyPrefab;
         [SerializeField] Explosion explosionPrefab;
         [SerializeField] EnemyBullet enemyBulletPrefab;
-        [SerializeField] Transform player;
+        [SerializeField] HealthController player;
         [SerializeField] WavePatternSO[] patterns;
         [SerializeField, Min(0f)] float edgePadding = 0.5f;
 
@@ -30,6 +30,7 @@ namespace PlaneRaper
         int nextEntry;
 
         public event System.Action<EnemyController> EnemyKilled; // raised before the enemy returns to the pool
+        public event System.Action NearMissed;
 
         void Awake()
         {
@@ -48,7 +49,7 @@ namespace PlaneRaper
                 explosion => Destroy(explosion.gameObject),
                 defaultCapacity: 16, maxSize: 64);
             enemyBullets = new ObjectPool<EnemyBullet>(
-                () => Instantiate(enemyBulletPrefab),
+                CreateEnemyBullet,
                 bullet => bullet.gameObject.SetActive(true),
                 bullet => bullet.gameObject.SetActive(false),
                 bullet => Destroy(bullet.gameObject),
@@ -61,6 +62,13 @@ namespace PlaneRaper
             enemy.Killed += OnEnemyKilled; // once per pooled instance
             enemy.Fired += OnEnemyFired;
             return enemy;
+        }
+
+        EnemyBullet CreateEnemyBullet()
+        {
+            var bullet = Instantiate(enemyBulletPrefab);
+            bullet.NearMissed += () => NearMissed?.Invoke(); // once per pooled instance
+            return bullet;
         }
 
         void OnEnemyKilled(EnemyController enemy)
@@ -76,7 +84,7 @@ namespace PlaneRaper
             Vector2 muzzle = enemy.transform.position + Vector3.down * MuzzleOffset;
             var halfSize = new Vector2(cam.orthographicSize * cam.aspect + BulletMargin, cam.orthographicSize + BulletMargin);
             var area = new Rect((Vector2)cam.transform.position - halfSize, 2f * halfSize);
-            enemyBullets.Get().Launch(muzzle, player.position, balance.enemyBulletSpeed, area, enemyBullets.Release);
+            enemyBullets.Get().Launch(muzzle, player, balance.enemyBulletSpeed, balance.nearMissRadius, area, enemyBullets.Release);
         }
 
         void Update()

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace PlaneRaper
 {
-    // Central tuning values from GDD 2.2, 2.3, 2.4, 3.2, 3.3 and 3.5. All are starting values to be tuned in playtests.
+    // Central tuning values from GDD 2.2, 2.3, 2.4, 3.2, 3.3, 3.5 and 3.7. All are starting values to be tuned in playtests.
     [CreateAssetMenu(menuName = "PlaneRaper/Game Balance", fileName = "GameBalance")]
     public class GameBalanceSO : ScriptableObject
     {
@@ -41,6 +41,10 @@ namespace PlaneRaper
         [Min(0.1f)] public float enemyBulletSpeed = 5f; // world units per second; constant, so shots stay readable at any difficulty
         [Min(1)] public int maxEnemyBullets = 12; // shots over the cap are skipped
 
+        [Header("Near miss")]
+        [Min(0f)] public float nearMissRadius = 1f; // world units between the centres: the wing tip touches the glow of the bullet
+        [Min(0)] public int nearMissScore = 50;
+
         [Header("Combo / Fever")]
         [Min(0.1f)] public float comboWindowSeconds = 2.5f;
         public ComboBonus[] comboBonuses = // the highest reached step applies, so the last one is the cap
@@ -54,6 +58,7 @@ namespace PlaneRaper
         [Min(0f)] public float feverDurationSeconds = 6f; // game time
         [Min(1)] public int feverPointsPerKill = 2; // the bar is full at 100
         [Min(0)] public int feverMaxComboPoints = 1; // extra points per kill, one for every 10 combo up to this cap
+        [Min(0)] public int feverPointsPerNearMiss = 3;
         [Min(1)] public int feverRewardMultiplier = 2; // score and credits
         [Min(1f)] public float feverFireRateMultiplier = 2f;
 
