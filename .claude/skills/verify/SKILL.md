@@ -33,7 +33,8 @@ the bot scores nothing. It prints the score and two paths. Steps 1 and 2 can run
 2. Show the video to the user: `ffplay -v error -loop 0 -x 450 -y 800 <gameplay.mp4>` in the background.
 3. When the user has seen it, stop the player you started and delete the whole `~/.cache/planeraper-video.*` folder of that run.
 
-Recordings start from the same random seed, but the score still varies a little. Shooters come after 22 seconds and pairs after 45, so record longer for those (60 at most).
+Recordings start from the same random seed, but the score still varies a little. The first Reactor comes at about 35 seconds
+and the first Shooter at about 49, so record 60 (the most, about 2 minutes) when the change is about them.
 The video has no sound, and the bot does not dodge or use slow-motion: say so when the change is about one of these.
 
 How the game feels under a finger and how fast it runs can only be checked on a phone. Ask the user.
