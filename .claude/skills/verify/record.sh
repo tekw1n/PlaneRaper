@@ -23,7 +23,7 @@ if ! RECORD_FRAMES=$out/frames RECORD_SECONDS=$seconds LD_LIBRARY_PATH=$HOME/.lo
   -runTests -testPlatform PlayMode -testFilter GameplayRecorder -testResults "$out/results.xml" -logFile "$out/unity.log"; then
   echo "Recording failed, see $out/unity.log" >&2
   grep -E 'error CS|Exception:' "$out/unity.log" | sort -u | head >&2 || true
-  grep -A3 -m3 '<message>' "$out/results.xml" >&2 || true
+  grep -s '<message>' "$out/results.xml" | grep -v 'One or more child tests' >&2 || true
   exit 1
 fi
 grep -oE 'score [0-9]+, combo [0-9]+' "$out/results.xml" | head -1
