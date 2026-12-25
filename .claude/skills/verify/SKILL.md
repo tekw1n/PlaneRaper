@@ -20,7 +20,7 @@ grep -oE '<test-run [^>]*' "$out/results.xml" | grep -oE ' (total|passed|failed|
 Exit 0 and `failed=0` is a pass. No `results.xml` means that the code did not compile or the editor has the project open: read `log.txt`.
 Never close the user's editor; ask them to do it. Add `--filter <name>` to run one test class while you work.
 
-## 2. Gameplay video (any change to gameplay, visuals, HUD or scenes, about 1 minute)
+## 2. Gameplay video (any change to gameplay, visuals, HUD or scenes, 1 to 2 minutes)
 
 ```sh
 .claude/skills/verify/record.sh 12

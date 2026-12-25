@@ -14,6 +14,8 @@ mkdir -p "$out/frames" "$copy/Assets/Recorder"
 
 # Temp holds the lock of an open editor.
 rsync -a --exclude /.git --exclude /Temp --exclude /Logs --exclude /Library/Search "$project/" "$copy/"
+# Its own product name, so the bot's best score never lands in the PlayerPrefs of the real game.
+sed -i 's/^  productName: .*/  productName: PlaneRaperRecorder/' "$copy/ProjectSettings/ProjectSettings.asset"
 cp "$skill/GameplayRecorder.cs" "$copy/Assets/Recorder/"
 echo '{"name":"Recorder","references":["PlaneRaper","Unity.InputSystem","UnityEngine.TestRunner","UnityEditor.TestRunner"],"overrideReferences":true,"precompiledReferences":["nunit.framework.dll"],"autoReferenced":false,"defineConstraints":["UNITY_INCLUDE_TESTS"]}' > "$copy/Assets/Recorder/Recorder.asmdef"
 
