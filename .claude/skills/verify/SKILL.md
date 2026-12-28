@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Check that PlaneRaper works after a change - EditMode tests, and a short gameplay video of the real scene played by a bot. Use before every commit or PR, and when the user asks "çalışıyor mu", "test et", "testleri çalıştır", "video göster", "kontrol et".
+description: Check that PlaneRaper works after a change - EditMode tests, and a short gameplay video of the real scene played by a bot. Use once before a PR, and when the user asks "çalışıyor mu", "test et", "testleri çalıştır", "video göster", "kontrol et".
 ---
 
 # Verify the game
