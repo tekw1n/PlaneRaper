@@ -32,6 +32,9 @@ namespace PlaneRaper
         public event System.Action<EnemyController> EnemyKilled; // raised before the enemy returns to the pool
         public event System.Action NearMissed;
 
+        /// <summary>Speed level that is due by run time. WorldSpeed enters it on the next bar of the music.</summary>
+        public int SpeedLevel => difficulty.SpeedLevel(runSeconds);
+
         void Awake()
         {
             cam = Camera.main;

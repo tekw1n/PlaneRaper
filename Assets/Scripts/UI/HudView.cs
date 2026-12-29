@@ -4,7 +4,7 @@ using UnityEngine.UI;
 namespace PlaneRaper
 {
     // GDD 9.2: health, score, combo and credits at the top edge, the Fever bar and slow-motion gauge at the bottom,
-    // plus short messages (GDD 3.3, 3.5, 3.7).
+    // plus short messages (GDD 3.2, 3.3, 3.5, 3.7).
     public class HudView : MonoBehaviour
     {
         const float MessageSeconds = 1f;
@@ -22,6 +22,7 @@ namespace PlaneRaper
         [SerializeField] FeverController fever;
         [SerializeField] HealthController player;
         [SerializeField] TimeController time;
+        [SerializeField] WorldSpeed speed;
         [SerializeField] Text scoreText;
         [SerializeField] Text comboText;
         [SerializeField] Text messageText;
@@ -40,6 +41,9 @@ namespace PlaneRaper
         int shownNearMisses;
         bool shownFever;
         float messageLeft;
+
+        void OnEnable() => speed.LeveledUp += ShowSpeedUp;
+        void OnDisable() => speed.LeveledUp -= ShowSpeedUp;
 
         void Start() => healthSlots.fillAmount = (float)player.Health / HealthIcons;
 
@@ -73,6 +77,8 @@ namespace PlaneRaper
             shownCombo = count;
             if (message != null) ShowMessage(message);
         }
+
+        void ShowSpeedUp() => ShowMessage("SPEED UP!");
 
         void ShowNearMiss(int count)
         {

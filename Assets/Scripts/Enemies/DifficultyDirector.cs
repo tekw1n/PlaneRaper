@@ -15,6 +15,14 @@ namespace PlaneRaper
 
         public float SpeedMultiplier(float runSeconds) => Mathf.Lerp(1f, balance.maxEnemySpeedMultiplier, Ramp(runSeconds));
 
+        /// <returns>Number of speed levels that are due by now.</returns>
+        public int SpeedLevel(float runSeconds)
+        {
+            int level = 0;
+            while (level < balance.speedLevelSeconds.Length && runSeconds >= balance.speedLevelSeconds[level]) level++;
+            return level;
+        }
+
         /// <param name="roll">Random value in 0..1.</param>
         /// <returns>An unlocked pattern other than the previous one, unless it is the only one. Null when none is unlocked.</returns>
         public WavePatternSO NextPattern(IReadOnlyList<WavePatternSO> patterns, float runSeconds, float roll)

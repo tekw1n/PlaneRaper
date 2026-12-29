@@ -12,6 +12,7 @@ namespace PlaneRaper
         [SerializeField] Bullet bulletPrefab;
         [SerializeField] FeverController fever;
         [SerializeField] TimeController time;
+        [SerializeField] WorldSpeed speed;
         [SerializeField] Sprite bulletSprite;
         [SerializeField] Sprite feverBulletSprite;
 
@@ -37,7 +38,9 @@ namespace PlaneRaper
             var pointer = Pointer.current;
             if (time.IsPaused || pointer == null || !pointer.press.isPressed || Time.time < nextFireTime) return;
 
-            nextFireTime = Time.time + balance.fireIntervalSeconds / (fever.IsActive ? balance.feverFireRateMultiplier : 1f);
+            // During a burst the interval counts from the due time, not from this frame, so the shots do not fall behind the beat.
+            float interval = balance.fireIntervalSeconds / ((fever.IsActive ? balance.feverFireRateMultiplier : 1f) * speed.Tempo);
+            nextFireTime = (Time.time - nextFireTime <= Time.deltaTime ? nextFireTime : Time.time) + interval;
             float maxY = cam.transform.position.y + cam.orthographicSize; // the top edge, so enemies cannot die before they are visible
             pool.Get().Launch(fever.IsActive ? feverBulletSprite : bulletSprite, transform.position, balance.bulletSpeed, balance.bulletDamage, maxY, pool.Release);
             Fired?.Invoke();

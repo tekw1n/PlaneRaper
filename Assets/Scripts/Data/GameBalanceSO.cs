@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace PlaneRaper
 {
-    // Central tuning values from GDD 2.2, 2.3, 2.4, 3.2, 3.3, 3.5 and 3.7. All are starting values to be tuned in playtests.
+    // Central tuning values from GDD 2.2, 2.3, 2.4, 3.2, 3.3, 3.5, 3.7 and 8.1. All are starting values to be tuned in playtests.
     [CreateAssetMenu(menuName = "PlaneRaper/Game Balance", fileName = "GameBalance")]
     public class GameBalanceSO : ScriptableObject
     {
@@ -36,6 +36,13 @@ namespace PlaneRaper
         [Min(1f)] public float maxEnemySpeedMultiplier = 1.3f;
         [Min(1f)] public float difficultyRampSeconds = 120f; // run time until the caps are reached
         [Min(1)] public int maxAliveEnemies = 20;
+
+        [Header("Speed levels")]
+        public float[] speedLevelSeconds = { 20f, 45f, 75f, 105f }; // run time at which each level is due, ascending
+        [Min(0f)] public float tempoPerLevel = 0.03f; // music and fire rate together, so the weapon stays on the beat
+        [Min(0f)] public float worldSpeedPerLevel = 0.6f; // background only
+        [Min(1f)] public float feverWorldSpeed = 1.5f;
+        [Min(0f)] public float speedUpBurst = 3f; // extra background speed right after a new level, fades out
 
         [Header("Enemy bullets")]
         [Min(0.1f)] public float enemyBulletSpeed = 5f; // world units per second; constant, so shots stay readable at any difficulty

@@ -27,6 +27,15 @@ MonoBehaviour:
   maxEnemySpeedMultiplier: 1.3
   difficultyRampSeconds: 120
   maxAliveEnemies: 20
+  speedLevelSeconds:
+  - 20
+  - 45
+  - 75
+  - 105
+  tempoPerLevel: 0.03
+  worldSpeedPerLevel: 0.6
+  feverWorldSpeed: 1.5
+  speedUpBurst: 3
   enemyBulletSpeed: 5
   maxEnemyBullets: 12
   nearMissRadius: 1
