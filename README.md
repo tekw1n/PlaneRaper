@@ -31,3 +31,4 @@ After the playtest of December 2026:
 - [ ] Power-ups and the Plasma Storm evolution
 - [ ] First mini-boss: THE DESTROYER
 - [ ] Permanent progress: credits, Hangar, save
+- [ ] Screen that names the author of the music (required by its licence before any public release)

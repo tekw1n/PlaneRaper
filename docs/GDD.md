@@ -110,7 +110,7 @@ Maç, hızlanmanın duyulduğu ve görüldüğü seviyelere bölünür. Seviye y
 
 * Arka arkaya düşman yok ettikçe kombo sayacı artar (`x2`, `x3`, ... `x50+`).
 * Başlangıç kombo zamanlayıcısı hedefi **2.5 saniyedir**. Bu süre içinde yeni bir düşman yok edilmezse kombo sıfırlanır. Zamanlayıcı oyun zamanıyla akar; böylece ağır çekim kombo süresini tüketmez.
-* Patlama sesi anında çalar; üstüne binen kısa nota müziğin bir sonraki onaltılığına oturur (en fazla 0.1 sn sonra). Kombo arttıkça bu nota müziğin tonundaki majör pentatonik gamda yükselir: her 3 öldürmede bir basamak, `x15`'te bir oktav yukarıda durur, böylece ses rahatsız edici tizliğe çıkmaz. Kombo kopunca başa döner. Patlamanın kendisi üç varyasyonludur ve perdesi yalnızca ±%6 oynar. Reaktörün sesi sabittir.
+* Patlama sesi anında çalar; üstüne binen kısa nota müziğin bir sonraki onaltılığına oturur (en fazla 0.1 sn sonra). Nota her zaman müziğin o ölçüdeki akorundan gelir ve kombo arttıkça akorun altı basamağında yükselir: her 3 öldürmede bir basamak, `x15`'te en üstte durur, böylece ses rahatsız edici tizliğe çıkmaz. Her öldürmede müzik çok kısa geri çekilir. Kombo kopunca başa döner. Patlamanın kendisi üç varyasyonludur ve perdesi yalnızca ±%6 oynar. Reaktörün sesi sabittir.
 * Belirli eşiklerde ekranın üst kısmında piksel fontlu parlak metinler belirir:
   * `x10` — `GREAT!`
   * `x25` — `UNSTOPPABLE!`
@@ -486,13 +486,13 @@ Sonsuz modda belirli süre veya skor eşiklerinde yeni sektörlere geçilir. Sek
 
 ### 8.2. Ses ve Müzik Tasarımı
 
-* **Müzik:** Tempolu, hafif synthwave / 16-bit chiptune arka plan müziği. Aynı uzunlukta dört katman (sakin, tam, zirve, Fever) maç boyunca eşzamanlı çalar; hız seviyesi ve Fever yalnızca hangisinin duyulduğunu değiştirir, geçiş vuruş başında olur. Tempo her hız seviyesinde artar (3.2). Ağır çekimde filtre ile boğulur ve perdesi düşer; duraklatmada durur; ölümde yavaşlayarak söner.
-* **Müzikle senkron:** Atış sesleri ve kombo notaları müziğin onaltılık ızgarasına, Fever sesi vuruş başına, hız seviyesi sesi ölçü başına oturur. Fever başlangıcı, Reaktör dalgası ve hasarda müzik kısa süre kısılır.
-* **Müzik kaynağı:** CC0 lisanslı hazır döngüler `Tools/build_music.py` ile düzenlenir, davul ve bas eklenir. Kaynaklar `Assets/Audio/CREDITS.md` dosyasındadır.
+* **Müzik:** Hava savaşı enerjisi: önde distorsiyonlu gitar ve rock davulu, üstünde 16-bit renkli synth melodisi. Salt chiptune kullanılmaz; eski bir atari makinesi gibi duyulur. Aynı parçanın aynı uzunlukta dört katmanı (sakin, tam, zirve, Fever) maç boyunca eşzamanlı çalar; hız seviyesi ve Fever yalnızca hangisinin duyulduğunu değiştirir, geçiş vuruş başında olur. Tempo her hız seviyesinde artar (3.2). Ağır çekimde filtre ile boğulur ve perdesi düşer; duraklatmada durur; ölümde yavaşlayarak söner.
+* **Müzikle senkron:** Atış sesleri ve kombo notaları müziğin onaltılık ızgarasına, Fever sesi vuruş başına, hız seviyesi sesi ölçü başına oturur. Sesler parçanın akorlarını da izler: silah her atışta o anki akordan bir nota çalar, Fever'da hızlı bir arpeje döner; kombo notası, Fever ve hız seviyesi sesleri de aynı akora uyar. Akor tablosu `Harmony` sınıfındadır ve müzikle birlikte değişir. Öldürmede müzik hafifçe, Fever başlangıcı, Reaktör dalgası ve hasarda belirgin biçimde kısılır.
+* **Müzik kaynağı:** CC BY 4.0 lisanslı "Hot Rod Hot" (Fred Patry), `Tools/build_music.py` ile 150 BPM'e getirilir ve katmanlara ayrılır; davul, bas ve synth eklenir. Kaynaklar `Assets/Audio/CREDITS.md` dosyasındadır. Lisans, eser sahibinin adının oyuncuya gösterilmesini ister: herkese açık ilk sürümden önce oyunda bir künye ekranı bulunmalıdır.
 * **Sektör müzikleri:** Her sektör için tamamen farklı parça üretmek zorunlu değildir. İlk aşamada ana parçanın varyasyonları ve geçiş katmanları kullanılabilir.
 * **Boss müziği:** Boss karşılaşmalarında ayrı bir müzik katmanı veya özel parça devreye girer.
 * **Ses efektleri (SFX):** Retro ama ağır: gövdeli, baslı ve kuyruklu. Atış sesi, üstüne komboyla yükselen nota binen patlama sesleri, kredi toplama tınısı, güçlendirme alma jingle'ı, Near Miss uyarısı, silah evrimi ve ağır çekime giriş-çıkış sesleri.
-* **Ses dengesi:** Aynı sesin çok sık tekrarlanması rahatsız edici olmamalıdır. Pitch ve ses seviyesi için üst-alt sınırlar belirlenir. Sürekli çalan atış sesi en kısık sestir ve her atışta perdesi ±%3 değişir.
+* **Ses dengesi:** Aynı sesin çok sık tekrarlanması rahatsız edici olmamalıdır. Pitch ve ses seviyesi için üst-alt sınırlar belirlenir. Sürekli çalan atış sesi en kısık sestir; patlamaların ve müziğin arkasında bir ritim dokusu olarak kalır.
 * **MVP sesleri:** Atış, Fever atışı, 3 patlama varyasyonu, Reaktör dalgası, hasar, Fever başlangıcı, ağır çekime giriş-çıkış ve Game Over. Hepsi `Tools/generate_sfx.py` ile üretilir; ses ayarları MVP'de yoktur. MVP sonrasında Near Miss sesi, kombo notası ve hız seviyesi sesi eklendi.
 
 ### 8.3. Erişilebilirlik ve Konfor
@@ -587,6 +587,7 @@ Arayüz minimalist, tek elle ulaşılabilir ve yalnızca gerekli bilgileri göst
 | `DifficultyDirector` | Süre, skor ve performansa göre zorluk ayarı |
 | `WorldSpeed` | Hız seviyesi; müzik, atış ve arka planın ortak temposu |
 | `MusicPlayer` | Eşzamanlı müzik katmanları ve ritim ızgarası |
+| `Harmony` | Müziğin akor tablosu; atış, kombo ve olay seslerinin perdesi |
 | `ComboManager` | Kombo sayacı, zamanlayıcı ve eşik ödülleri |
 | `FeverController` | Fever dolumu, tetiklenmesi ve süresi |
 | `NearMissDetector` | Kıl payı kaçış tespiti ve tekrar ödülünü engelleme |
