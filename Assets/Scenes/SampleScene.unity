@@ -4594,7 +4594,7 @@ MonoBehaviour:
   full: {fileID: 8300000, guid: 7fb2008a6df21f8d88f7708cc2e7f7d7, type: 3}
   peak: {fileID: 8300000, guid: 7edb984df37b75582a569567b1bf150f, type: 3}
   feverLayer: {fileID: 8300000, guid: df7b08a11b814405da5cfce61bd5027b, type: 3}
-  volume: 0.36
+  volume: 0.33
 --- !u!4 &2118262460
 Transform:
   m_ObjectHideFlags: 0

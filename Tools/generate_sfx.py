@@ -12,11 +12,11 @@ import numpy as np
 OUT = Path(__file__).resolve().parent.parent / "Assets" / "Audio" / "Sfx"
 RATE = 44100
 PEAK = {
-    "Shot": 0.17, "FeverShot": 0.12, "Explosion_0": 0.36, "Explosion_1": 0.36, "Explosion_2": 0.38, "KillNote": 0.16, "Shockwave": 0.6,
+    "Shot": 0.13, "FeverShot": 0.085, "Explosion_0": 0.42, "Explosion_1": 0.42, "Explosion_2": 0.44, "KillNote": 0.25, "Shockwave": 0.6,
     "Hurt": 0.68, "CloseCall": 0.25, "Fever": 0.48, "SpeedUp": 0.58, "SlowMoIn": 0.3, "SlowMoOut": 0.25, "GameOver": 0.45,
 }
-TUNING = 2 ** (25 / 1200)  # the music is 25 cents above concert pitch, see build_music.py
-NOTE = {n: TUNING * 440 * 2 ** ((i - 9) / 12) for i, n in enumerate(["C4", "C#4", "D4", "D#4", "E4", "F4", "F#4", "G4", "G#4", "A4", "A#4", "B4"])}
+# Names as in C major; "C" sounds as the key note of the music, a D raised from 143 to 150 BPM (about E flat), see build_music.py.
+NOTE = {n: 150 / 143 * 440 * 2 ** ((i - 9 + 2) / 12) for i, n in enumerate(["C4", "C#4", "D4", "D#4", "E4", "F4", "F#4", "G4", "G#4", "A4", "A#4", "B4"])}
 
 
 def time(seconds):
@@ -107,15 +107,17 @@ def sounds():
     soft_shot = lambda freq: triangle(freq) + 0.2 * square(freq)  # heard all the time, so mostly round
     body = lambda start, end, seconds: 0.8 * triangle(sweep(start, end, seconds)) * decay(seconds, 0.03, 0.004)
     zap = square(sweep(2400, 350, 0.045, 1.5), 0.25) * decay(0.045, 0.01, 0.001)  # the edge that cuts through the music
-    yield "Shot", low_pass(mix((soft_shot(sweep(850, 320, 0.09, 2)) * decay(0.09, 0.02, 0.003) + 1.1 * body(320, 150, 0.09), 0), (0.7 * zap, 0)), 4500)
+    # A quick fall onto the key note: SfxPlayer plays the shots as notes of the chord that is sounding.
+    pitched = lambda start, length: np.concatenate([sweep(start, c, 0.02), constant(c, length - 0.02)])
+    yield "Shot", low_pass(mix((soft_shot(pitched(1100, 0.18)) * decay(0.18, 0.05, 0.003) + 0.6 * body(320, 150, 0.18), 0), (0.7 * zap, 0)), 2800)
     # Shorter than the 0.1 s between two Fever shots, so that a shot never cuts off the one before it.
-    fever_shot = soft_shot(sweep(1450, 420, 0.088, 1.6)) + soft_shot(sweep(1470, 426, 0.088, 1.6))
-    yield "FeverShot", low_pass(drive(fever_shot * decay(0.088, 0.024, 0.004) + 0.9 * body(380, 160, 0.088), 2), 4200)
+    fever_shot = 0.4 * square(pitched(1450, 0.088), 0.25) + soft_shot(1.006 * pitched(1450, 0.088))
+    yield "FeverShot", low_pass(drive(fever_shot * decay(0.088, 0.05, 0.004) + 0.6 * body(380, 160, 0.088), 1.5), 3000)
     yield "Explosion_0", explosion(1, 14000, 0.24, 0.03, 9000)  # short and sharp
     yield "Explosion_1", explosion(2, 4500, 0.42, 0.09, 1300)  # long and warm
     yield "Explosion_2", explosion(3, 8000, 0.3, 0.025, 3500, echo=0.9)  # double hit
-    pluck = 2 * c  # the lowest step of the combo scale, SfxPlayer raises it from there
-    yield "KillNote", low_pass(square(constant(pluck, 0.2), 0.25) + 0.8 * triangle(constant(2 * pluck, 0.2)), 5000) * decay(0.2, 0.05)
+    pluck = 2 * c  # an octave above the shots; SfxPlayer moves it over the chord
+    yield "KillNote", low_pass(drive(brass(constant(pluck, 0.32)) + 0.8 * square(constant(2 * pluck, 0.32), 0.25), 1.5), 6500) * decay(0.32, 0.075)  # a lead synth
     slide = sweep(230, 38, 1.3, 2.5)
     boom = drive((triangle(slide) + low_pass(0.6 * square(2 * slide, 0.4) + 0.5 * square(4 * slide, 0.4), 1500)) * decay(1.3, 0.26), 3.5)  # overtones for phone speakers
     rush = low_pass(noise(sweep(3000, 9000, 1.3), 9), 1800) * np.sin(np.pi * np.minimum(1, time(1.3) / 0.6)) ** 2

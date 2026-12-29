@@ -21,7 +21,7 @@ namespace PlaneRaper
         [SerializeField] AudioClip full;
         [SerializeField] AudioClip peak;
         [SerializeField] AudioClip feverLayer;
-        [SerializeField, Range(0f, 1f)] float volume = 0.36f;
+        [SerializeField, Range(0f, 1f)] float volume = 0.33f;
 
         AudioSource[] layers;
         int level;
@@ -32,8 +32,11 @@ namespace PlaneRaper
         float endLeft = EndSeconds;
         bool ended, paused;
 
-        /// <summary>Speed of the music, 1 at the start of a run. Also the factor that keeps other notes in tune with it.</summary>
+        /// <summary>Speed of the music, 1 at the start of a run.</summary>
         public float Tempo { get; private set; } = 1f;
+
+        /// <summary>What the layers play at: the tempo, bent by slow-motion and death. Keeps other notes in tune and on the grid.</summary>
+        public float Pitch => Tempo * slowMo * Mathf.Lerp(0.4f, 1f, endLeft / EndSeconds);
 
         double SongSeconds => (double)layers[0].timeSamples / layers[0].clip.frequency;
 
@@ -69,13 +72,17 @@ namespace PlaneRaper
         }
 
         /// <summary>Steps back for a moment, so a big sound effect lands harder.</summary>
-        public void Duck() => duck = 1f;
+        /// <param name="amount">1 for the full depth.</param>
+        public void Duck(float amount = 1f) => duck = Mathf.Max(duck, amount);
+
+        /// <returns>Position in the song, in sixteenths, of a sound that starts at this audio clock time on the grid.</returns>
+        public int SixteenthAt(double dspTime) => BeatGrid.Nearest(SongSeconds + (dspTime - AudioSettings.dspTime) * Pitch);
 
         /// <returns>Audio clock time of the next grid line.</returns>
-        public double NextTime(int sixteenths) => AudioSettings.dspTime + BeatGrid.DelayToNext(SongSeconds, sixteenths, Tempo);
+        public double NextTime(int sixteenths) => AudioSettings.dspTime + BeatGrid.DelayToNext(SongSeconds, sixteenths, Pitch);
 
         public double NextShotTime(double previous, int sixteenths) =>
-            BeatGrid.NextShotTime(AudioSettings.dspTime, previous, sixteenths, SongSeconds, Tempo);
+            BeatGrid.NextShotTime(AudioSettings.dspTime, previous, sixteenths, SongSeconds, Pitch);
 
         /// <summary>0 calm, 1 full, 2 peak, 3 Fever.</summary>
         public static int LayerFor(int level, bool fever) => fever ? 3 : level >= PeakLevel ? 2 : level >= FullLevel ? 1 : 0;
@@ -94,11 +101,10 @@ namespace PlaneRaper
             slowMo = Mathf.MoveTowards(slowMo, time.IsSlowMoActive ? SlowMoPitch : 1f, dt / PitchEaseSeconds);
             duck = Mathf.MoveTowards(duck, 0f, dt / DuckSeconds);
 
-            float end = endLeft / EndSeconds;
-            float loudness = volume * end * (1f - DuckDepth * duck);
+            float loudness = volume * endLeft / EndSeconds * (1f - DuckDepth * duck);
             for (int i = 0; i < layers.Length; i++)
             {
-                layers[i].pitch = Tempo * slowMo * Mathf.Lerp(0.4f, 1f, end);
+                layers[i].pitch = Pitch;
                 float target = i == playing ? loudness : 0f;
                 layers[i].volume = i == playing && ended ? target : Mathf.MoveTowards(layers[i].volume, target, volume * dt / FadeSeconds);
             }

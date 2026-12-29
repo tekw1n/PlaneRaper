@@ -16,6 +16,14 @@ namespace PlaneRaper.Tests
             Assert.AreEqual(expected, BeatGrid.DelayToNext(song, sixteenths, tempo), Tolerance);
 
         [Test]
+        public void NearestIgnoresRoundingAroundTheLine()
+        {
+            Assert.AreEqual(16, BeatGrid.Nearest(1.6 - 1e-4));
+            Assert.AreEqual(16, BeatGrid.Nearest(1.6 + 1e-4));
+            Assert.AreEqual(0, BeatGrid.Nearest(-1e-4)); // the loop has just started over
+        }
+
+        [Test]
         public void IndexChangesOnTheLine()
         {
             Assert.AreEqual(0, BeatGrid.IndexAt(1.59, BeatGrid.SixteenthsPerBar));

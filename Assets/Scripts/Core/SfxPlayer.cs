@@ -7,9 +7,9 @@ namespace PlaneRaper
     public class SfxPlayer : MonoBehaviour
     {
         const int KillsPerNote = 3;
-        static readonly int[] Scale = { 0, 2, 4, 7, 9, 12 }; // major pentatonic in the key of the music; higher than an octave gets shrill
-        const float ShotPitchRange = 0.03f; // keeps the constant fire from sounding like a machine
+        static readonly int[] ShotRiff = { 2, 1, 3, 1 }; // degrees of the chord, one per shot
         const float ExplosionPitchRange = 0.06f;
+        const float KillDuck = 0.45f; // a kill makes room for its note, a big hit pushes the music all the way down
         const int ShotSixteenths = 2, FeverShotSixteenths = 1; // fire rate of the balance asset on the grid of the music
         const float GameOverDelay = 0.3f; // real time; the last hit rings out first
 
@@ -75,13 +75,17 @@ namespace PlaneRaper
             player.Died -= OnDied;
         }
 
-        /// <summary>The note over the explosions climbs the scale with the combo, up to a cap (GDD 3.3).</summary>
-        public static float PitchFor(int combo) => Mathf.Pow(2f, Scale[Mathf.Min(combo / KillsPerNote, Scale.Length - 1)] / 12f);
+        /// <summary>The note over the explosions climbs the chord of the music with the combo, up to a cap (GDD 3.3).</summary>
+        public static int DegreeFor(int combo) => Mathf.Min(combo / KillsPerNote, Harmony.Degrees - 1);
+
+        /// <summary>The gun plays along: a riff on the chord, in Fever a fast arpeggio over its four upper notes.</summary>
+        public static int ShotDegreeFor(int sixteenth, bool fever) => fever ? 2 + sixteenth % 4 : ShotRiff[sixteenth / ShotSixteenths % ShotRiff.Length];
 
         void OnFired()
         {
             shotTime = music.NextShotTime(shotTime, fever.IsActive ? FeverShotSixteenths : ShotSixteenths);
-            PlayAt(shotTime, shotVoices[nextShotVoice++ % shotVoices.Length], fever.IsActive ? feverShot : shot, Vary(ShotPitchRange));
+            PlayAt(shotTime, shotVoices[nextShotVoice++ % shotVoices.Length], fever.IsActive ? feverShot : shot,
+                NotePitch(shotTime, ShotDegreeFor(music.SixteenthAt(shotTime), fever.IsActive)));
         }
 
         // Played in LateUpdate: the combo is up to date by then, and several kills in one frame make one sound.
@@ -97,7 +101,7 @@ namespace PlaneRaper
             music.Duck();
         }
 
-        void OnLeveledUp() => Play(speedUpVoice, speedUp, music.Tempo); // raised on the first beat of a bar
+        void OnLeveledUp() => Play(speedUpVoice, speedUp, JinglePitch(AudioSettings.dspTime)); // raised on the first beat of a bar
 
         void OnDied()
         {
@@ -111,7 +115,12 @@ namespace PlaneRaper
         {
             // The hit itself must not wait. Only the note over it lands on the beat, at most a tenth of a second later.
             if (killed) Play(killVoices[nextKillVoice++ % killVoices.Length], explosions[Random.Range(0, explosions.Length)], Vary(ExplosionPitchRange));
-            if (killed) PlayAt(music.NextTime(1), noteVoices[nextNoteVoice++ % noteVoices.Length], killNote, PitchFor(combo.Run.Combo) * music.Tempo);
+            if (killed)
+            {
+                music.Duck(KillDuck);
+                double noteTime = music.NextTime(1);
+                PlayAt(noteTime, noteVoices[nextNoteVoice++ % noteVoices.Length], killNote, NotePitch(noteTime, DegreeFor(combo.Run.Combo)));
+            }
             if (blasted)
             {
                 Play(blastVoices[nextBlastVoice++ % blastVoices.Length], shockwave);
@@ -119,12 +128,13 @@ namespace PlaneRaper
             }
             killed = blasted = false;
 
-            if (combo.Run.NearMisses != heardNearMisses) Play(nearMissVoice, nearMiss, music.Tempo);
+            if (combo.Run.NearMisses != heardNearMisses) Play(nearMissVoice, nearMiss, music.Pitch);
             heardNearMisses = combo.Run.NearMisses;
 
             if (fever.IsActive && !wasFever)
             {
-                PlayAt(music.NextTime(BeatGrid.SixteenthsPerBeat), jingleVoice, feverStart, music.Tempo); // together with the Fever layer
+                double beat = music.NextTime(BeatGrid.SixteenthsPerBeat); // together with the Fever layer
+                PlayAt(beat, jingleVoice, feverStart, JinglePitch(beat));
                 music.Duck();
             }
             wasFever = fever.IsActive;
@@ -133,6 +143,10 @@ namespace PlaneRaper
             wasSlowMo = time.IsSlowMoActive;
             muffle.enabled = wasSlowMo; // GDD 2.3
         }
+
+        // Tempo and slow-motion bend the pitch of the music, so every note follows it.
+        float NotePitch(double dspTime, int degree) => Harmony.PitchFor(music.SixteenthAt(dspTime), degree) * music.Pitch;
+        float JinglePitch(double dspTime) => Harmony.JinglePitchFor(music.SixteenthAt(dspTime)) * music.Pitch;
 
         AudioSource AddVoice()
         {

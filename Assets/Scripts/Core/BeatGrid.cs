@@ -15,6 +15,9 @@ namespace PlaneRaper
         public static int IndexAt(double songSeconds, int sixteenths) =>
             (int)Math.Floor(songSeconds / (sixteenths * SixteenthSeconds) + Tolerance);
 
+        /// <returns>The sixteenth a scheduled sound belongs to, also when rounding puts it slightly before the line.</returns>
+        public static int Nearest(double songSeconds) => Math.Max(0, (int)Math.Round(songSeconds / SixteenthSeconds));
+
         /// <returns>Real seconds until the next grid line, 0 on the line itself.</returns>
         public static double DelayToNext(double songSeconds, int sixteenths, double tempo)
         {
