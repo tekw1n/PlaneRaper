@@ -36,6 +36,6 @@ finish first: a copy taken while Unity compiles loses its scripts and the record
 
 Recordings start from the same random seed, but the score still varies a little. The first Reactor comes at about 35 seconds
 and the first Shooter at about 49, so record 60 (the most, about 2 minutes) when the change is about them.
-The video has no sound, and the bot does not dodge or use slow-motion: say so when the change is about one of these.
+The video has sound. The bot does not dodge or use slow-motion: say so when the change is about one of these.
 
 How the game feels under a finger and how fast it runs can only be checked on a phone. Ask the user.
