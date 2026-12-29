@@ -420,6 +420,7 @@ MonoBehaviour:
   bulletPrefab: {fileID: 400004, guid: 239a80354f73824eb87608084a358a9d, type: 3}
   fever: {fileID: 2400003}
   time: {fileID: 2000003}
+  speed: {fileID: 2110842764}
   bulletSprite: {fileID: 21300000, guid: 100b0dc18f8dd67a0a94984ada24a20b, type: 3}
   feverBulletSprite: {fileID: 21300000, guid: 040d6926e81d87b98ba551c5a6c7c48c, type: 3}
 --- !u!114 &1991249551
@@ -858,7 +859,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ba6a89e693ed0a7aab3cecf8eff1d09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PlaneRaper::PlaneRaper.ParallaxLayer
-  speed: 0.1
+  world: {fileID: 2110842764}
+  speed: 0.3
+  fadeIn: {x: 0, y: 0}
   twinkleFrames:
   - {fileID: 21300000, guid: 941fd840732b0ab0d8636039b04bc314, type: 3}
   - {fileID: 21300000, guid: cd2005a2bac3f6425b4df768dd4b7422, type: 3}
@@ -1068,7 +1071,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ba6a89e693ed0a7aab3cecf8eff1d09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PlaneRaper::PlaneRaper.ParallaxLayer
-  speed: 0.2
+  world: {fileID: 2110842764}
+  speed: 0.6
+  fadeIn: {x: 0, y: 0}
   twinkleFrames: []
 --- !u!1 &2330001
 GameObject:
@@ -1170,13 +1175,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c036f57759820521d88d3a8951221456, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PlaneRaper::PlaneRaper.DriftingPlanet
+  world: {fileID: 2110842764}
   planets:
   - {fileID: 2100000, guid: 9c4e17308d898b0958f880e12f5e3e2f, type: 2}
   - {fileID: 2100000, guid: b4c6211e95ee824d1b3b7a3b89ea3717, type: 2}
   - {fileID: 2100000, guid: c1f3f932aac2a7894917e2f177617087, type: 2}
   - {fileID: 2100000, guid: bc0083e7c89221a2cadfe307c2a4f1d9, type: 2}
   - {fileID: 2100000, guid: 56cbd39bb889b24f6aba6bb80cf3f6f6, type: 2}
-  speed: 0.45
+  speed: 0.9
   minGapSeconds: 2
   maxGapSeconds: 8
 --- !u!1 &2340001
@@ -1279,7 +1285,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ba6a89e693ed0a7aab3cecf8eff1d09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PlaneRaper::PlaneRaper.ParallaxLayer
-  speed: 0.4
+  world: {fileID: 2110842764}
+  speed: 1.5
+  fadeIn: {x: 0, y: 0}
   twinkleFrames: []
 --- !u!1 &191581036
 GameObject:
@@ -1604,6 +1612,7 @@ MonoBehaviour:
   fever: {fileID: 2400003}
   player: {fileID: 1991249551}
   time: {fileID: 2000003}
+  speed: {fileID: 2110842764}
   scoreText: {fileID: 776213015}
   comboText: {fileID: 191581037}
   messageText: {fileID: 2023277617}
@@ -4286,6 +4295,8 @@ MonoBehaviour:
   combo: {fileID: 2034716829}
   fever: {fileID: 2400003}
   time: {fileID: 2000003}
+  music: {fileID: 2118262459}
+  speed: {fileID: 2110842764}
   muffle: {fileID: 519420035}
   shot: {fileID: 8300000, guid: 4f2779bf73baedd0784b007e40e4c028, type: 3}
   feverShot: {fileID: 8300000, guid: 92c633602df0b31a9a82b5f936702340, type: 3}
@@ -4293,10 +4304,12 @@ MonoBehaviour:
   - {fileID: 8300000, guid: df1eea71ed915a97295d65ee0b819f17, type: 3}
   - {fileID: 8300000, guid: b7eb8311b6e32004cbb82a810cc2721a, type: 3}
   - {fileID: 8300000, guid: 9f59835735c0894279e996826b6f0b0b, type: 3}
+  killNote: {fileID: 8300000, guid: 3760ea9663aa8715e83a3bce02415439, type: 3}
   shockwave: {fileID: 8300000, guid: 5778395b8c9317f71a22523ccefe612d, type: 3}
   hurt: {fileID: 8300000, guid: d7d94004f88fcedabb42fc5ce570811d, type: 3}
   nearMiss: {fileID: 8300000, guid: f1cb5eb724933cf5ab0198273c8bb729, type: 3}
   feverStart: {fileID: 8300000, guid: 40a269101f44885e1b5e7718fe6b546b, type: 3}
+  speedUp: {fileID: 8300000, guid: 5a501ca81d72c7e138852af6385adf4d, type: 3}
   slowMoIn: {fileID: 8300000, guid: 36c8c42ce00033a338f2578d72629e83, type: 3}
   slowMoOut: {fileID: 8300000, guid: dca906e9f7ac1fc3595ff8d4d1a362c3, type: 3}
   gameOver: {fileID: 8300000, guid: 8e17df99a98b1c0eb8ad996a4e8d4023, type: 3}
@@ -4340,6 +4353,263 @@ AudioLowPassFilter:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &539406315
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 539406318}
+  - component: {fileID: 539406317}
+  - component: {fileID: 539406316}
+  m_Layer: 0
+  m_Name: Background Speed Lines
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &539406316
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 539406315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ba6a89e693ed0a7aab3cecf8eff1d09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PlaneRaper::PlaneRaper.ParallaxLayer
+  world: {fileID: 2110842764}
+  speed: 5
+  fadeIn: {x: 1, y: 3}
+  twinkleFrames: []
+--- !u!212 &539406317
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 539406315}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: -10
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 3ff3a6a73338baad6a9e1838382c6df4, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.8}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 2
+  m_Size: {x: 32, y: 64}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+--- !u!4 &539406318
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 539406315}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2035990792
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2035990794}
+  - component: {fileID: 2035990793}
+  m_Layer: 0
+  m_Name: Haptics
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2035990793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035990792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 963744c2dd81d8f83b2b045b0867af35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PlaneRaper::PlaneRaper.Haptics
+  waves: {fileID: 2200003}
+  player: {fileID: 1991249551}
+  fever: {fileID: 2400003}
+  speed: {fileID: 2110842764}
+--- !u!4 &2035990794
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035990792}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2110842763
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2110842765}
+  - component: {fileID: 2110842764}
+  m_Layer: 0
+  m_Name: WorldSpeed
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2110842764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2110842763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e57fac3822126890e94677c1f784578f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PlaneRaper::PlaneRaper.WorldSpeed
+  balance: {fileID: 11400000, guid: 1f7d641adbbfe309f9713840b2d274da, type: 2}
+  waves: {fileID: 2200003}
+  fever: {fileID: 2400003}
+  player: {fileID: 1991249551}
+  music: {fileID: 2118262459}
+--- !u!4 &2110842765
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2110842763}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2118262458
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2118262460}
+  - component: {fileID: 2118262459}
+  m_Layer: 0
+  m_Name: MusicPlayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2118262459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2118262458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da89a2c5508268bbca0c3eb0669fd2b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PlaneRaper::PlaneRaper.MusicPlayer
+  time: {fileID: 2000003}
+  fever: {fileID: 2400003}
+  player: {fileID: 1991249551}
+  calm: {fileID: 8300000, guid: e3067a4be32df14b6b2d22826e399a59, type: 3}
+  full: {fileID: 8300000, guid: 7fb2008a6df21f8d88f7708cc2e7f7d7, type: 3}
+  peak: {fileID: 8300000, guid: 7edb984df37b75582a569567b1bf150f, type: 3}
+  feverLayer: {fileID: 8300000, guid: df7b08a11b814405da5cfce61bd5027b, type: 3}
+  volume: 0.36
+--- !u!4 &2118262460
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2118262458}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -4357,7 +4627,11 @@ SceneRoots:
   - {fileID: 2320002}
   - {fileID: 2330002}
   - {fileID: 2340002}
+  - {fileID: 539406318}
   - {fileID: 2034716830}
   - {fileID: 1725463113}
   - {fileID: 1531930248}
   - {fileID: 280803119}
+  - {fileID: 2118262460}
+  - {fileID: 2110842765}
+  - {fileID: 2035990794}
