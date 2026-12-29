@@ -88,6 +88,18 @@ def clouds(seed, cells, ramp, cover, lean):
     return img
 
 
+def speed_lines():
+    """Thin streaks that brighten towards their lower end, in the direction of flight."""
+    rnd = np.random.default_rng(7)
+    img = np.zeros((TILE, TILE, 4), np.uint8)
+    for column in rnd.permutation(TILE // 16)[:26]:  # never side by side, which would read as a solid bar
+        x, y, length = column * 16 + rnd.integers(0, 12), rnd.integers(0, TILE), rnd.integers(50, 150)
+        colour = [(150, 190, 255), (190, 220, 255), (170, 150, 255)][rnd.integers(0, 3)]
+        for i in range(length):
+            img[(y + i) % TILE, x:x + 1 + (column % 3 == 0)] = [*colour, int(230 * (i / length) ** 1.3)]
+    return img
+
+
 def shooting_star():
     n = 40
     img = np.zeros((n, n, 4), np.uint8)
@@ -124,6 +136,7 @@ def main(out):
         save(stars(i), f"Stars_{i}")
     save(clouds(5, (3, 4), [(13, 20, 50), (15, 28, 66), (18, 40, 84), (24, 56, 102), (36, 78, 122)], 0.42, 1), "NebulaFar")
     save(clouds(31, (3, 3), [(26, 20, 54), (40, 27, 76), (60, 36, 100), (88, 46, 122), (124, 62, 138), (160, 92, 150)], 0.34, 1), "NebulaNear")
+    save(speed_lines(), "SpeedLines")
     save(shooting_star(), "ShootingStar")
     save(planet_surface(), "PlanetSurface")
 

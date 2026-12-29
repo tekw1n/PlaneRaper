@@ -23,3 +23,12 @@ MVP (GDD 10.5):
 After the MVP (phases follow GDD 10.4):
 
 - [x] Near Miss
+
+After the playtest of December 2026:
+
+- [x] Speed levels, music, heavier sound effects and haptics
+- [ ] Difficulty and pacing: build-up, short peaks and rests, more enemies that shoot, new bullet patterns
+- [ ] Power-ups and the Plasma Storm evolution
+- [ ] First mini-boss: THE DESTROYER
+- [ ] Permanent progress: credits, Hangar, save
+- [ ] Screen that names the author of the music (required by its licence before any public release)

@@ -9,8 +9,9 @@ namespace PlaneRaper
     {
         static readonly int SizeId = Shader.PropertyToID("_Size"); // art pixels
 
+        [SerializeField] WorldSpeed world;
         [SerializeField] Material[] planets;
-        [SerializeField, Min(0f)] float speed = 1f; // world units per second
+        [SerializeField, Min(0f)] float speed = 1f; // world units per second at the start of a run
         [SerializeField, Min(0f)] float minGapSeconds = 3f;
         [SerializeField, Min(0f)] float maxGapSeconds = 10f;
 
@@ -37,7 +38,7 @@ namespace PlaneRaper
                 return;
             }
 
-            transform.position += Vector3.down * (speed * Time.deltaTime);
+            transform.position += Vector3.down * (speed * world.Multiplier * Time.deltaTime);
             if (sprite.bounds.max.y > cam.transform.position.y - cam.orthographicSize) return;
 
             sprite.enabled = false;

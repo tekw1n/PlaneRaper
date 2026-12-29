@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using NUnit.Framework;
 using PlaneRaper;
+using Unity.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
@@ -11,7 +12,7 @@ using UnityEngine.TestTools;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 // Not part of the game: record.sh copies this file into a temporary copy of the project and runs it there in Play mode.
-// A bot holds a finger down and lines the ship up with the nearest enemy, while every frame is written as a JPG.
+// A bot holds a finger down and lines the ship up with the nearest enemy, while every frame is written as a JPG and the sound as raw samples.
 public class GameplayRecorder
 {
     const int Fps = 30, Width = 720, Height = 1280;
@@ -22,6 +23,7 @@ public class GameplayRecorder
     [TearDown]
     public void ResetTime()
     {
+        AudioRenderer.Stop();
         Time.captureDeltaTime = 0f;
         Time.timeScale = 1f;
     }
@@ -51,6 +53,10 @@ public class GameplayRecorder
 
         var ship = Object.FindFirstObjectByType<HealthController>().transform;
         var run = Object.FindFirstObjectByType<ComboManager>().Run;
+        using var sound = new BinaryWriter(File.Create($"{frames}/sound.f32"));
+        File.WriteAllText($"{frames}/sound.rate", AudioSettings.outputSampleRate.ToString());
+        UnityEditor.EditorUtility.audioMasterMute = false; // the editor starts muted in batch mode
+        Assert.IsTrue(AudioRenderer.Start(), "the sound cannot be recorded");
         var clock = Stopwatch.StartNew();
         for (int i = 0; i < count; i++)
         {
@@ -62,6 +68,12 @@ public class GameplayRecorder
             pixels.ReadPixels(new Rect(0, 0, Width, Height), 0, 0);
             RenderTexture.active = null;
             File.WriteAllBytes($"{frames}/{i:0000}.jpg", pixels.EncodeToJPG(92));
+
+            using (var samples = new NativeArray<float>(AudioRenderer.GetSampleCountForCaptureFrame() * 2, Allocator.Temp)) // stereo
+            {
+                AudioRenderer.Render(samples);
+                sound.Write(System.Runtime.InteropServices.MemoryMarshal.AsBytes(samples.AsReadOnlySpan()));
+            }
 
             // captureDeltaTime only fixes game time. Holding the frame keeps effects on unscaled time at their true length too.
             while (clock.Elapsed.TotalSeconds < 1.0 / Fps) System.Threading.Thread.Sleep(1);
