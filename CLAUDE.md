@@ -11,14 +11,14 @@ One-handed, portrait, 16-bit arcade space shooter for Android and iOS. Unity 600
 - `Assets/Scripts/` (`PlaneRaper.asmdef`): `Core`, `Data`, `Enemies`, `Player`, `UI`, `Visuals`.
 - `Assets/Data/`: ScriptableObjects. `GameBalance.asset` holds the tuning values, `Enemies/` and `Waves/` the content.
 - `Assets/Tests/EditMode/`: unit tests. `Assets/Scenes/SampleScene.unity` is the only scene.
-- `Tools/generate_*.py`: draw or synthesize the ships, background, HUD, font and sound effects.
+- `Tools/generate_*.py`: draw or synthesize the ships, background, HUD, font and sound effects. `Tools/build_music.py` arranges the music.
 
 ## Rules
 - Tuning values belong in `GameBalanceSO` or the data assets, not in code.
 - Bullets, enemies, explosions and shockwaves come from an `ObjectPool`. Do not `Instantiate` or `Destroy` during a run.
 - `TimeController` is the only owner of `Time.timeScale`. Things that must run in real time use `Time.unscaledDeltaTime`.
 - Put logic with branches in plain classes that EditMode tests can reach, like `SlowMoTimer` or `FeverState`.
-- Do not edit generated PNG, WAV or TTF files by hand: change the script in `Tools/` and run it again.
+- Do not edit generated PNG, WAV, OGG or TTF files by hand: change the script in `Tools/` and run it again.
 - Textures under `Assets/Art/` get their import settings from `Assets/Editor/PixelArtImporter.cs` (32 pixels per unit, point filter).
 
 ## Checks

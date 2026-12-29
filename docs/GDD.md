@@ -48,6 +48,7 @@
 ### 2.2. Otomatik Ateş Sistemi
 
 * Parmak ekrana temas ettiği sürece gemi otomatik olarak ateş eder.
+* Atış aralığı başlangıçta 0.2 sn'dir. Bu, 150 BPM'lik müzikte bir sekizlik notadır; Fever'da 0.1 sn ile onaltılığa iner. Atış hızı her hız seviyesinde müzikle aynı oranda artar (3.2), böylece silah hep ritimde kalır.
 * Ekstra ateş tuşu bulunmaz; oyuncu tüm odağını kaçmaya, konum almaya ve güçlendirme toplamaya verir.
 * Oyuncu parmağını kaldırdığında otomatik ateş durur ve Tactical Slow-Motion devreye girer. Ağır çekim bekleme süresindeyse yalnızca ateş durur.
 
@@ -89,11 +90,27 @@ Oyun zorluğu tek bir değere veya yalnızca öldürülen düşman sayısına ba
 
 Zorluk ayarları `DifficultyProfile` / `DifficultyDirector` üzerinden merkezi olarak yönetilmelidir. Değerler maç sırasında aniden değişmemeli; kısa geçiş süreleriyle uygulanmalıdır.
 
+#### Hız seviyeleri
+
+Maç, hızlanmanın duyulduğu ve görüldüğü seviyelere bölünür. Seviye yalnızca hayatta kalma süresine bağlıdır:
+
+| Seviye | Başlangıç | Müzik ve atış temposu | Arka plan hızı | Müzik katmanı |
+| :--- | :--- | :--- | :--- | :--- |
+| 0 | 0. sn | x1.00 | x1.0 | Sakin |
+| 1 | 20. sn | x1.03 | x1.6 | Tam |
+| 2 | 45. sn | x1.06 | x2.2 | Tam |
+| 3 | 75. sn | x1.09 | x2.8 | Zirve |
+| 4 | 105. sn | x1.12 | x3.4 | Zirve |
+
+* Yeni seviye, süresi dolunca müziğin bir sonraki ölçü başında devreye girer. O anda `SPEED UP!` yazısı, geçiş sesi, titreşim ve arka planda kısa bir hız patlaması birlikte gelir.
+* Fever sırasında arka plan ayrıca 1.5 kat hızlanır ve Fever müzik katmanı çalar.
+* Hız seviyeleri düşman hızını ve dalga aralığını değiştirmez; onları yukarıdaki zorluk eğrisi yönetir.
+
 ### 3.3. Kombo ve Ses Tırmanışı
 
 * Arka arkaya düşman yok ettikçe kombo sayacı artar (`x2`, `x3`, ... `x50+`).
 * Başlangıç kombo zamanlayıcısı hedefi **2.5 saniyedir**. Bu süre içinde yeni bir düşman yok edilmezse kombo sıfırlanır. Zamanlayıcı oyun zamanıyla akar; böylece ağır çekim kombo süresini tüketmez.
-* Her kombo artışında patlama ses efektinin perdesi (pitch) kademeli olarak yükselir. Sesin rahatsız edici tizliğe çıkmaması için üst pitch sınırı ve birkaç farklı ses varyasyonu bulunur. Her 3 öldürmede yarım ses tizleşir; `x21`'de 7 yarım seste (1.5 kat) durur. Kombo kopunca başa döner. Reaktörün sesi sabittir.
+* Patlama sesi anında çalar; üstüne binen kısa nota müziğin bir sonraki onaltılığına oturur (en fazla 0.1 sn sonra). Kombo arttıkça bu nota müziğin tonundaki majör pentatonik gamda yükselir: her 3 öldürmede bir basamak, `x15`'te bir oktav yukarıda durur, böylece ses rahatsız edici tizliğe çıkmaz. Kombo kopunca başa döner. Patlamanın kendisi üç varyasyonludur ve perdesi yalnızca ±%6 oynar. Reaktörün sesi sabittir.
 * Belirli eşiklerde ekranın üst kısmında piksel fontlu parlak metinler belirir:
   * `x10` — `GREAT!`
   * `x25` — `UNSTOPPABLE!`
@@ -186,7 +203,7 @@ Değerler başlangıç değerleridir; telefon testlerinde ayarlanır.
 
 ### 3.8. Dokunsal ve Görsel Geri Bildirimler
 
-* **Haptic:** Normal öldürmede çok hafif titreşim; zincirleme patlama ve Fever başlangıcında orta şiddette darbe; hasar almada keskin çift titreşim.
+* **Haptic:** Normal öldürmede çok hafif titreşim; zincirleme patlama, Fever başlangıcı ve yeni hız seviyesinde orta şiddette darbe; hasar almada keskin çift titreşim. Şimdilik yalnızca Android 8 ve üstünde çalışır; daha eski Android sürümlerinde yalnızca hasar titreşir.
 * **Vuruş geri bildirimi:** Hasar alan düşman `0.05 sn` boyunca bembeyaz parlar (white flash) ve çok hafif geriye seker.
 * **Parçacık efektleri:** Düşmanlar patladığında renk paletine uygun pikselli enkaz kareleri saçılır. Düşen krediler gemiye doğru mıknatıs gibi çekilir.
 * **Ekran sarsıntısı:** Sadece önemli olaylarda kullanılır. Sürekli sarsıntı, nişan ve kaçış okunabilirliğini bozmamalıdır.
@@ -455,12 +472,13 @@ Sonsuz modda belirli süre veya skor eşiklerinde yeni sektörlere geçilir. Sek
 ### 8.1. Görsel Dil ve Renk Paleti
 
 * **Referans estetik:** 16-bit yüksek kontrastlı retro uzay pixel art; zifiri siyah yerine derin gece laciverti zemin (`#0A0D24`), morumsu nebula kuşakları, dithering geçişli sıcak (turuncu-sarı) ve soğuk (elektrik mavisi-mor) gezegenler ile çok renkli minik yıldızlar.
-* **3 katmanlı parallax arka plan:**
-  1. *En arka katman:* Sabit koyu uzay zemini ve çok yavaş akan uzak yıldızlar.
+* **4 katmanlı parallax arka plan:**
+  1. *En arka katman:* Sabit koyu uzay zemini ve yavaş akan uzak yıldızlar.
   2. *Orta katman:* Düşük parlaklıkta (opacity düşürülmüş) yavaş kayan nebula bulutları.
   3. *Ön-arka katman:* Arada bir ekrandan süzülen büyük gezegenler.
+  4. *Hız çizgileri:* Maç başında görünmez; arka plan hızlandıkça belirginleşen ince çizgiler. Gemi, düşman ve mermilerin arkasında kalır.
   * Katmanlar aşağı doğru farklı hızlarda kayar ve oyun zamanını kullanır; ağır çekimde arka plan da yavaşlar.
-  * Arka plan canlıdır: yıldızlar yanıp söner, gezegenler kendi ekseninde döner ve seyrek olarak kayan yıldız geçer. Akış yavaş ve sakindir; dikkat oyunda kalmalıdır.
+  * Arka plan canlıdır: yıldızlar yanıp söner, gezegenler kendi ekseninde döner ve seyrek olarak kayan yıldız geçer. Akış sakin başlar ve her hız seviyesinde belirgin biçimde hızlanır (3.2); okunabilirlik kuralı en yüksek hızda da geçerlidir.
 * **Sektör görselleri:** Her sektörün renk kimliği farklı olmalı; oyuncu gemisi, düşmanlar ve mermiler her arka plandan ayrışmalıdır.
 * **Okunabilirlik kuralı:** Arka plandaki gezegen ve nebulaların doygunluğu / parlaklığı yaklaşık %30–40 kısılır. Ön plandaki gemi, düşman ve özellikle parlak mermiler anında seçilebilmelidir.
 * **Piksel tutarlılığı:** Sprite'lar `Filter Mode: Point (no filter)` ve uygun sıkıştırmasız / kayıpsız içe aktarma ayarlarıyla net görünür. Unity Pixel Perfect Camera kullanılır. Gemiler 34-50 piksel genişliğindedir; motor alevi 4 karelik döngüyle (kare başına 0.05 sn) canlanır, oyuncu gemisi yana giderken yatar. Referans çözünürlük 360x640, birim başına 32 pikseldir; bu genişlik 720, 1080 ve 1440 piksellik ekranlara tam bölündüğü için oyun alanı bu ekranlarda aynı genişlikte kalır.
@@ -468,12 +486,14 @@ Sonsuz modda belirli süre veya skor eşiklerinde yeni sektörlere geçilir. Sek
 
 ### 8.2. Ses ve Müzik Tasarımı
 
-* **Müzik:** Tempolu, hafif synthwave / 16-bit chiptune arka plan müziği. Fever modunda müzik daha enerjik bir katmana geçer; ağır çekimde filtre ile yumuşar.
+* **Müzik:** Tempolu, hafif synthwave / 16-bit chiptune arka plan müziği. Aynı uzunlukta dört katman (sakin, tam, zirve, Fever) maç boyunca eşzamanlı çalar; hız seviyesi ve Fever yalnızca hangisinin duyulduğunu değiştirir, geçiş vuruş başında olur. Tempo her hız seviyesinde artar (3.2). Ağır çekimde filtre ile boğulur ve perdesi düşer; duraklatmada durur; ölümde yavaşlayarak söner.
+* **Müzikle senkron:** Atış sesleri ve kombo notaları müziğin onaltılık ızgarasına, Fever sesi vuruş başına, hız seviyesi sesi ölçü başına oturur. Fever başlangıcı, Reaktör dalgası ve hasarda müzik kısa süre kısılır.
+* **Müzik kaynağı:** CC0 lisanslı hazır döngüler `Tools/build_music.py` ile düzenlenir, davul ve bas eklenir. Kaynaklar `Assets/Audio/CREDITS.md` dosyasındadır.
 * **Sektör müzikleri:** Her sektör için tamamen farklı parça üretmek zorunlu değildir. İlk aşamada ana parçanın varyasyonları ve geçiş katmanları kullanılabilir.
 * **Boss müziği:** Boss karşılaşmalarında ayrı bir müzik katmanı veya özel parça devreye girer.
-* **Ses efektleri (SFX):** Retro atış sesi, komboyla tizleşen patlama sesleri, kredi toplama tınısı, güçlendirme alma jingle'ı, Near Miss uyarısı, silah evrimi ve ağır çekime giriş-çıkış sesleri.
+* **Ses efektleri (SFX):** Retro ama ağır: gövdeli, baslı ve kuyruklu. Atış sesi, üstüne komboyla yükselen nota binen patlama sesleri, kredi toplama tınısı, güçlendirme alma jingle'ı, Near Miss uyarısı, silah evrimi ve ağır çekime giriş-çıkış sesleri.
 * **Ses dengesi:** Aynı sesin çok sık tekrarlanması rahatsız edici olmamalıdır. Pitch ve ses seviyesi için üst-alt sınırlar belirlenir. Sürekli çalan atış sesi en kısık sestir ve her atışta perdesi ±%3 değişir.
-* **MVP sesleri:** Atış, Fever atışı, 3 patlama varyasyonu, Reaktör dalgası, hasar, Fever başlangıcı, ağır çekime giriş-çıkış ve Game Over. Hepsi `Tools/generate_sfx.py` ile üretilir; müzik ve ses ayarları MVP'de yoktur. MVP sonrasında ince ve tiz Near Miss sesi eklendi.
+* **MVP sesleri:** Atış, Fever atışı, 3 patlama varyasyonu, Reaktör dalgası, hasar, Fever başlangıcı, ağır çekime giriş-çıkış ve Game Over. Hepsi `Tools/generate_sfx.py` ile üretilir; ses ayarları MVP'de yoktur. MVP sonrasında Near Miss sesi, kombo notası ve hız seviyesi sesi eklendi.
 
 ### 8.3. Erişilebilirlik ve Konfor
 
@@ -565,6 +585,8 @@ Arayüz minimalist, tek elle ulaşılabilir ve yalnızca gerekli bilgileri göst
 | `EnemyController` | Düşman hareketi, hasarı ve yok edilmesi |
 | `WaveDirector` | Dalga kalıpları ve spawn zamanlaması |
 | `DifficultyDirector` | Süre, skor ve performansa göre zorluk ayarı |
+| `WorldSpeed` | Hız seviyesi; müzik, atış ve arka planın ortak temposu |
+| `MusicPlayer` | Eşzamanlı müzik katmanları ve ritim ızgarası |
 | `ComboManager` | Kombo sayacı, zamanlayıcı ve eşik ödülleri |
 | `FeverController` | Fever dolumu, tetiklenmesi ve süresi |
 | `NearMissDetector` | Kıl payı kaçış tespiti ve tekrar ödülünü engelleme |
