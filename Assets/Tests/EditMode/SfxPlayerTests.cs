@@ -13,8 +13,8 @@ namespace PlaneRaper.Tests
 
             for (int combo = 1; combo < 300; combo++) Assert.GreaterOrEqual(SfxPlayer.PitchFor(combo), SfxPlayer.PitchFor(combo - 1));
 
-            Assert.AreEqual(1.5f, SfxPlayer.PitchFor(21), 0.01f);
-            Assert.AreEqual(SfxPlayer.PitchFor(21), SfxPlayer.PitchFor(1000));
+            Assert.AreEqual(2f, SfxPlayer.PitchFor(15), 0.001f);
+            Assert.AreEqual(SfxPlayer.PitchFor(15), SfxPlayer.PitchFor(1000));
         }
     }
 }
